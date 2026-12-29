@@ -916,10 +916,10 @@ function updateHeaderClockAndTimer() {
   if (autoBadge) {
     if (state.autoTimeSync && manualSelectedPeriod === null) {
       autoBadge.textContent = '시각 자동 연동';
-      autoBadge.className = 'cursor-pointer px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-600 text-white shadow-2xs whitespace-nowrap';
+      autoBadge.className = 'cursor-pointer px-3.5 py-1 rounded-full text-xs font-black bg-white text-[#1E293B] border-2 border-[#1E293B] whitespace-nowrap flex-shrink-0';
     } else {
       autoBadge.textContent = '수동 선택 (클릭 시 자동)';
-      autoBadge.className = 'cursor-pointer px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700 whitespace-nowrap';
+      autoBadge.className = 'cursor-pointer px-3.5 py-1 rounded-full text-xs font-black bg-[#FFCA3A] text-[#1E293B] border-2 border-[#1E293B] whitespace-nowrap flex-shrink-0';
     }
   }
 
@@ -928,13 +928,13 @@ function updateHeaderClockAndTimer() {
   if (soundLabel) {
     soundLabel.textContent = state.soundEnabled ? '자동종 ON' : '무음 OFF';
     soundLabel.className = state.soundEnabled
-      ? 'px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-600 text-white whitespace-nowrap'
+      ? 'px-2 py-0.5 rounded-full text-[10px] font-black bg-[#1982C4] text-white whitespace-nowrap'
       : 'px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-600 whitespace-nowrap';
   }
   if (soundBtn) {
     soundBtn.className = state.soundEnabled
-      ? 'w-full py-2 px-2.5 rounded-xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap'
-      : 'w-full py-2 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 opacity-80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap';
+      ? 'w-full py-1.5 px-2.5 rounded-xl bg-[#E0F2FE]/70 hover:bg-[#BAE6FD]/70 border border-[#1982C4]/40 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap'
+      : 'w-full py-1.5 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 opacity-80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap';
   }
 
   // Pre-Class Alert Toggle Button state (inside hamburger menu)
@@ -942,8 +942,8 @@ function updateHeaderClockAndTimer() {
   const txtPreAlert = document.getElementById('preAlertToggleText');
   if (btnPreAlert) {
     btnPreAlert.className = state.preClassAlertEnabled
-      ? 'flex-1 py-1.5 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap shadow-2xs'
-      : 'flex-1 py-1.5 px-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-extrabold cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap';
+      ? 'flex-1 py-1.5 px-2.5 rounded-xl bg-[#FFCA3A] hover:bg-[#F5BE2E] text-[#1E293B] border border-[#1E293B] text-xs font-black cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap'
+      : 'flex-1 py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 border border-slate-300 text-xs font-extrabold cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap';
   }
   if (txtPreAlert) {
     txtPreAlert.textContent = state.preClassAlertEnabled ? '30초전 알림 ON' : '30초전 알림 OFF';
@@ -1081,16 +1081,16 @@ function renderRoutineSection() {
       const isSel = tab.key === activeRoutineTab;
       return `
         <button onclick="selectRoutineTab('${tab.key}'); closeRoutineTabMenu();"
-          class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs md:text-sm font-extrabold cursor-pointer transition whitespace-nowrap ${
+          class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs md:text-sm font-black cursor-pointer transition whitespace-nowrap ${
             isSel
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'bg-[#F8FAFC] text-slate-700 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80'
+              ? 'bg-[#1E293B] text-white border-2 border-[#1E293B]'
+              : 'bg-[#FFFDF7] text-[#1E293B] hover:bg-[#FFFBEB] border border-slate-200 hover:border-[#1E293B]'
           }">
           <div class="flex items-center gap-2 min-w-0">
             ${renderSoftIcon(tab.icon, tab.grad, 'w-6 h-6', 13)}
             <span class="whitespace-nowrap">${escapeHtml(tab.label)}</span>
           </div>
-          ${isSel ? '<span class="text-xs font-black">✓</span>' : ''}
+          ${isSel ? '<span class="text-xs font-black text-[#FFCA3A]">✓</span>' : ''}
         </button>
       `;
     }).join('');
@@ -1113,12 +1113,12 @@ function renderRoutineSection() {
       ? '우측 상단 편집 아이콘(✎)에서 표시할 항목을 선택해 주세요'
       : '우측 상단 편집 아이콘(✎)으로 이 시간대 할 일을 추가해 보세요';
     gridEl.innerHTML = `
-      <div class="col-span-full py-8 text-center rounded-2xl bg-[#F8FAFC] border border-dashed border-slate-200 flex flex-col items-center justify-center gap-1.5 my-auto">
+      <div class="col-span-full py-8 text-center rounded-2xl bg-[#FFFDF7] border-2 border-dashed border-slate-300 flex flex-col items-center justify-center gap-1.5 my-auto">
         <div class="inline-block mb-1">${renderSoftIcon('sprout', 'grad-mint-blue', 'w-10 h-10', 20)}</div>
-        <div class="text-sm md:text-base font-black text-slate-800 whitespace-nowrap truncate">${emptyTitle}</div>
-        <p class="text-xs font-bold text-slate-400 whitespace-nowrap truncate">${emptyDesc}</p>
+        <div class="text-sm md:text-base font-black text-[#1E293B] whitespace-nowrap truncate">${emptyTitle}</div>
+        <p class="text-xs font-bold text-slate-500 whitespace-nowrap truncate">${emptyDesc}</p>
         <button onclick="openRoutineManagerModal()"
-          class="mt-2 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black cursor-pointer transition shadow-2xs">
+          class="pop-btn pop-btn-coral mt-2 px-4 py-1.5 rounded-xl text-xs font-black cursor-pointer">
           ✎ 할 일 편집 열기
         </button>
       </div>
@@ -1131,22 +1131,22 @@ function renderRoutineSection() {
     const isTodaySpecial = task.repeat === 'today';
     const highlight = task.highlight || 0;
     const highlightClass = highlight === 1 ? 'task-highlight-amber' : highlight === 2 ? 'task-highlight-rose' : '';
-    const badgeBg = highlight === 1 ? 'bg-amber-500 text-white' : highlight === 2 ? 'bg-rose-500 text-white' : 'bg-blue-600 text-white';
+    const badgeBg = highlight === 2 ? 'bg-[#1E293B] text-[#FFCA3A]' : 'bg-[#FF595E] text-white';
 
     return `
-      <div class="bento-tile flex-1 min-h-[54px] px-4 py-2.5 flex items-center justify-between gap-3.5 bg-white border border-slate-200/90 rounded-2xl ${
-        isTodaySpecial ? 'bg-gradient-to-r from-blue-50/40 to-white border-blue-200' : ''
+      <div class="bento-tile flex-1 min-h-[54px] px-4 py-2.5 flex items-center justify-between gap-3.5 ${
+        isTodaySpecial && !highlightClass ? 'bg-[#FFFDF7]' : ''
       } ${highlightClass}">
         <div class="flex items-center gap-3.5 min-w-0 flex-1">
-          <span class="w-8 h-8 rounded-xl ${badgeBg} font-black text-sm md:text-base flex items-center justify-center flex-shrink-0 shadow-2xs">
+          <span class="w-9 h-9 rounded-full ${badgeBg} font-black text-sm md:text-base flex items-center justify-center flex-shrink-0">
             ${idx + 1}
           </span>
           ${renderSoftIcon(task.icon || 'star', task.grad || 'grad-purple-blue', 'w-11 h-11', 22)}
-          <span class="routine-task-title font-black text-slate-900 flex-1 min-w-0 leading-tight py-0.5">
+          <span class="routine-task-title font-black text-[#1E293B] flex-1 min-w-0 leading-tight py-0.5">
             ${escapeHtml(task.title)}
           </span>
           ${isTodaySpecial ? `
-            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-blue-600 border border-blue-200 whitespace-nowrap flex-shrink-0">
+            <span class="px-2.5 py-1 rounded-full text-xs font-black bg-[#E0F2FE] text-[#1982C4] whitespace-nowrap flex-shrink-0">
               오늘
             </span>
           ` : ''}
@@ -3468,10 +3468,10 @@ function renderHeroActivityCheckPanel() {
   const menuBadge = document.getElementById('menuCheckIncompleteBadge');
   if (menuBadge) {
     if (incompleteList.length === 0 && total > 0) {
-      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap';
+      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-[#06D6A0] text-[#1E293B] whitespace-nowrap';
       menuBadge.textContent = '전원 완료!';
     } else {
-      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-50 text-rose-600 border border-rose-200 whitespace-nowrap';
+      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-[#FF595E] text-white whitespace-nowrap';
       menuBadge.textContent = `미완료 ${incompleteList.length}명`;
     }
   }

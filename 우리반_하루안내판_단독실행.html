@@ -4,20 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="화이트 & 블루 Bento Grid와 소프트 파스텔 그라데이션 아이콘을 적용한 초등 1·2학년 교실 시간표 및 할 일 보드" />
-  <title>우리 반 하루 안내판 — Bento White & Blue Edition</title>
+  <title>우리 반 하루 안내판 — Festival Pop Edition</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
 :root {
-  --bg-canvas: #F3F7FC;
+  --bg-canvas: #FFFDF7;
   --bg-bento: #FFFFFF;
-  --bg-bento-subtle: #F8FAFC;
-  --bg-blue-tint: #EFF6FF;
-  --border-crisp: #E2E8F0;
-  --border-blue: #BFDBFE;
-  --primary-blue: #2563EB;
-  --primary-blue-dark: #1D4ED8;
-  --text-main: #0F172A;
+  --bg-bento-subtle: #FFFDF7;
+  --bg-blue-tint: #E0F2FE;
+  --border-ink: #1E293B;
+  --border-crisp: #CBD5E1;
+  --pop-coral: #FF595E;
+  --pop-gold: #FFCA3A;
+  --pop-blue: #1982C4;
+  --pop-mint: #06D6A0;
+  --text-main: #1E293B;
   --text-sub: #64748B;
 }
 
@@ -31,6 +33,8 @@ body {
   font-family: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.025em;
   background-color: var(--bg-canvas);
+  background-image: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 12.2L17.8 15L15 17.8L12.2 15Z' fill='%23CBD5E1' fill-opacity='0.52'/%3E%3C/svg%3E");
+  background-size: 30px 30px;
   color: var(--text-main);
   overflow-x: hidden;
   margin: 0;
@@ -93,31 +97,75 @@ body {
   padding: clamp(0.95rem, 1.8vh, 1.4rem) clamp(1rem, 1.6vw, 1.5rem) !important;
 }
 
-/* ================= BENTO CARD & TILE BASE ================= */
+/* ================= FESTIVAL POP NEO-BRUTALIST CARDS & BUTTONS ================= */
 .bento-card {
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 24px;
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04),
-              0 2px 6px -1px rgba(37, 99, 235, 0.03);
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 2px solid #1E293B;
+  border-radius: 22px;
+  box-shadow: 0 12px 26px -14px rgba(30, 41, 59, 0.22);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.18s ease,
+              border-color 0.18s ease;
+}
+
+.pop-header-card {
+  box-shadow: 5px 5px 0 #FFCA3A !important;
+}
+
+.pop-dropdown {
+  border: 2px solid #1E293B !important;
+  box-shadow: 5px 5px 0 #1E293B !important;
+}
+
+.pop-btn {
+  border: 2px solid #1E293B;
+  box-shadow: 0 3px 0 #1E293B;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.pop-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #1E293B;
+}
+
+.pop-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1E293B;
+}
+
+.pop-btn-coral {
+  background: #FF595E;
+  color: #FFFFFF;
+}
+
+.pop-btn-coral:hover {
+  background: #F0474D;
+}
+
+.pop-btn-white {
+  background: #FFFFFF;
+  color: #1E293B;
+}
+
+.pop-btn-white:hover {
+  background: #FFFBEB;
 }
 
 .bento-tile {
   background: #FFFFFF;
-  border: 1.5px solid #E6EEF8;
+  border: 1.5px solid #CBD5E1;
   border-radius: 18px;
-  box-shadow: 0 4px 14px -3px rgba(30, 58, 138, 0.05);
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.18s ease,
-              border-color 0.18s ease,
-              background-color 0.18s ease;
+  box-shadow: none;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.16s ease,
+              border-color 0.16s ease,
+              background-color 0.16s ease;
 }
 
 .bento-tile:hover {
   transform: translateY(-2px);
-  border-color: #BFDBFE;
-  box-shadow: 0 8px 20px -5px rgba(37, 99, 235, 0.10);
+  border-color: #1E293B;
+  box-shadow: 4px 4px 0 #FFCA3A;
 }
 
 .bento-tile:active {
@@ -125,10 +173,9 @@ body {
 }
 
 .bento-period-active {
-  background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%) !important;
-  border: 2px solid #3B82F6 !important;
-  box-shadow: 0 8px 22px -5px rgba(37, 99, 235, 0.18),
-              inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  background: #FFFBEB !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 4px 4px 0 #FFCA3A !important;
 }
 
 .bento-period-done {
@@ -234,7 +281,8 @@ body {
   align-items: center !important;
   justify-content: center !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 14px var(--icon-shadow, rgba(96, 165, 250, 0.4)), inset 0 1px 2px rgba(255, 255, 255, 0.5) !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 3px 3px 0 #1E293B !important;
   flex-shrink: 0 !important;
   padding: 0 2px !important;
 }
@@ -363,46 +411,46 @@ body {
   gap: 0.45rem;
   padding: clamp(0.35rem, 0.6vh, 0.5rem) clamp(0.65rem, 0.95vw, 1rem);
   border-radius: 14px;
-  border: 1.5px solid #E2E8F0;
-  background: #F8FAFC;
-  color: #334155;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #periodListContainer .timeline-chip:hover {
   transform: translateY(-1px);
-  border-color: #93C5FD;
-  background: #EFF6FF;
+  border-color: #1E293B;
+  background: #FFFBEB;
 }
 
 #periodListContainer .timeline-chip-active {
-  background: #2563EB !important;
-  border-color: #2563EB !important;
+  background: #1E293B !important;
+  border: 2px solid #1E293B !important;
   color: #FFFFFF !important;
-  box-shadow: 0 8px 18px -5px rgba(37, 99, 235, 0.45) !important;
-  transform: scale(1.03);
+  box-shadow: 0 3px 0 #FFCA3A !important;
+  transform: translateY(-1px);
 }
 
 #periodListContainer .timeline-chip-next {
-  background: #EFF6FF !important;
-  border-color: #60A5FA !important;
-  color: #1D4ED8 !important;
+  background: #FFFBEB !important;
+  border: 2px solid #FFCA3A !important;
+  color: #1E293B !important;
 }
 
 #periodListContainer .timeline-chip-lunch {
-  background: #ECFEFF;
-  border-color: #A5F3FC;
-  color: #0E7490;
+  background: #ECFDF5;
+  border-color: #06D6A0;
+  color: #065F46;
 }
 
 #periodListContainer .timeline-chip-lunch.timeline-chip-active {
-  background: #0891B2 !important;
-  border-color: #0891B2 !important;
+  background: #1E293B !important;
+  border: 2px solid #1E293B !important;
   color: #FFFFFF !important;
-  box-shadow: 0 8px 18px -5px rgba(8, 145, 178, 0.45) !important;
+  box-shadow: 0 3px 0 #06D6A0 !important;
 }
 
 #periodListContainer .timeline-chip .timeline-num {
@@ -418,7 +466,7 @@ body {
 }
 
 #periodListContainer .timeline-arrow {
-  color: #CBD5E1;
+  color: #94A3B8;
   font-weight: 900;
   font-size: 0.8rem;
   flex-shrink: 0;
@@ -436,10 +484,11 @@ body {
   padding: clamp(0.35rem, 0.75vh, 0.65rem) clamp(0.9rem, 1.4vw, 1.35rem) !important;
 }
 #routineCardsGrid .bento-tile > div:first-child > span:first-child {
-  width: clamp(2.2rem, 2.5vw, 2.85rem) !important;
-  height: clamp(2.2rem, 2.5vw, 2.85rem) !important;
+  width: clamp(2.25rem, 2.55vw, 2.9rem) !important;
+  height: clamp(2.25rem, 2.55vw, 2.9rem) !important;
   font-size: clamp(1.1rem, 1.3vw, 1.5rem) !important;
-  border-radius: 12px !important;
+  border-radius: 9999px !important;
+  border: 2px solid #1E293B !important;
 }
 #routineCardsGrid .bento-tile .soft-icon-tile {
   width: clamp(2.2rem, 2.6vw, 2.9rem) !important;
@@ -515,15 +564,15 @@ body {
 
 /* ================= 1. TASK HIGHLIGHT STYLES ================= */
 .task-highlight-amber {
-  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%) !important;
-  border: 2px solid #F59E0B !important;
-  box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.22) !important;
+  background: #FFFBEB !important;
+  border: 2.5px solid #1E293B !important;
+  box-shadow: 4px 4px 0 #FFCA3A !important;
 }
 
 .task-highlight-rose {
-  background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%) !important;
-  border: 2px solid #F43F5E !important;
-  box-shadow: 0 8px 20px -4px rgba(244, 63, 94, 0.22) !important;
+  background: #FFF1F2 !important;
+  border: 2.5px solid #1E293B !important;
+  box-shadow: 4px 4px 0 #FF595E !important;
 }
 
 /* ================= 2. CHALKBOARD & NOTEBOOK NOTICE THEMES ================= */
@@ -600,35 +649,60 @@ body {
   </style>
 </head>
 <body class="antialiased">
-  <div id="app" class="w-full flex flex-col justify-between overflow-hidden">
+  <!-- Decorative Festival Pop Backdrop (Pointer-events-none, outer margins only) -->
+  <div id="festivalBackdrop" aria-hidden="true" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <svg class="w-full h-full" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Top-left golden yellow circle -->
+      <circle cx="-18" cy="118" r="158" fill="#FFCA3A" fill-opacity="0.38" />
+      <!-- Top-right mint green circle -->
+      <circle cx="1458" cy="112" r="168" fill="#06D6A0" fill-opacity="0.32" />
+      <!-- Bottom-left coral pink curved hill -->
+      <ellipse cx="145" cy="940" rx="340" ry="130" fill="#FF6B6B" fill-opacity="0.28" />
+      <!-- Bottom-right sky blue curved hill -->
+      <ellipse cx="1310" cy="945" rx="340" ry="145" fill="#1982C4" fill-opacity="0.26" />
+      <!-- Subtle top streamers -->
+      <path d="M58 -10 C92 26, 128 48, 165 62" stroke="#FF595E" stroke-opacity="0.35" stroke-width="9" stroke-linecap="round" />
+      <path d="M1382 -10 C1346 28, 1312 52, 1275 68" stroke="#1982C4" stroke-opacity="0.35" stroke-width="9" stroke-linecap="round" />
+      <!-- Minimal outer-margin floating confetti -->
+      <rect x="66" y="320" width="22" height="22" rx="6" transform="rotate(-14 66 320)" fill="#1982C4" fill-opacity="0.35" />
+      <polygon points="74,585 96,605 64,622" fill="#FFCA3A" fill-opacity="0.45" />
+      <rect x="1352" y="344" width="20" height="20" rx="5" transform="rotate(18 1352 344)" fill="#FF6B6B" fill-opacity="0.38" />
+      <polygon points="1376,580 1406,596 1384,618" fill="#06D6A0" fill-opacity="0.42" />
+      <!-- Small outlined pop stars peeking along margins -->
+      <path d="M236 128 L242 146 L260 152 L242 158 L236 176 L230 158 L212 152 L230 146 Z" fill="#FFCA3A" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" opacity="0.7" />
+      <path d="M1208 132 L1213 147 L1228 152 L1213 157 L1208 172 L1203 157 L1188 152 L1203 147 Z" fill="#FF6B6B" stroke="#1E293B" stroke-width="2" stroke-linejoin="round" opacity="0.7" />
+    </svg>
+  </div>
+
+  <div id="app" class="relative z-10 w-full flex flex-col justify-between overflow-hidden">
 
     <!-- Toast Notification -->
-    <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-blue-600 text-white font-bold text-sm shadow-xl border border-blue-400 whitespace-nowrap truncate">
+    <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#1E293B] text-white font-black text-sm border-2 border-[#1E293B] whitespace-nowrap truncate" style="box-shadow: 4px 4px 0 #FFCA3A;">
       알림 메시지
     </div>
 
-    <!-- ================= PROPOSAL 2: HORIZONTAL DAY FLOW LAYOUT ================= -->
+    <!-- ================= PROPOSAL 2: HORIZONTAL DAY FLOW (FESTIVAL POP EDITION) ================= -->
     <div class="main-stage-shell flex flex-col flex-1 min-h-0">
 
       <!-- ================= TOP BAR: DATE + HORIZONTAL DAY TIMELINE + HAMBURGER MENU ================= -->
-      <header id="timelineTopBar" class="bento-card relative px-4 py-2.5 xl:px-5 xl:py-3 flex items-center justify-between gap-3 flex-shrink-0">
-        <!-- Left: Calendar Icon + Class Name + Date -->
+      <header id="timelineTopBar" class="bento-card pop-header-card relative px-4 py-2.5 xl:px-5 xl:py-3 flex items-center justify-between gap-3 flex-shrink-0">
+        <!-- Left: Calendar Icon + Class Name Pill + Date -->
         <div class="flex items-center gap-2 min-w-0 flex-shrink-0">
           <div id="headerCalendarIcon" class="flex-shrink-0"></div>
           <button id="btnEditClassName" onclick="openClassNameEditor()" title="학급 이름 바꾸기"
-            class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100 text-xs font-extrabold cursor-pointer transition whitespace-nowrap flex-shrink-0">
-            <span id="classNameDisplay" class="truncate max-w-[76px]">1학년 1반</span>
-            <span class="opacity-60 text-[10px]">✎</span>
+            class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#1982C4] hover:bg-[#156ea6] text-white text-xs font-black cursor-pointer transition whitespace-nowrap flex-shrink-0 shadow-2xs">
+            <span id="classNameDisplay" class="truncate max-w-[78px]">1학년 1반</span>
+            <span class="opacity-80 text-[10px]">✎</span>
           </button>
           <div id="classNameInputWrap" class="hidden items-center gap-1 flex-shrink-0">
             <input id="classNameInput" type="text" maxlength="16"
-              class="w-20 px-1.5 py-0.5 rounded-lg bg-white border-2 border-blue-500 text-xs font-extrabold text-slate-900"
+              class="w-20 px-1.5 py-0.5 rounded-lg bg-white border-2 border-[#1E293B] text-xs font-extrabold text-[#1E293B]"
               onkeydown="if(event.key==='Enter') saveClassName()" />
-            <button onclick="saveClassName()" class="px-1.5 py-0.5 rounded-lg bg-blue-600 text-white text-xs font-bold cursor-pointer whitespace-nowrap">저장</button>
+            <button onclick="saveClassName()" class="px-2 py-0.5 rounded-lg bg-[#FF595E] text-white text-xs font-black cursor-pointer whitespace-nowrap border border-[#1E293B]">저장</button>
           </div>
-          <div class="hidden sm:flex items-center gap-1.5 pl-1 border-l border-slate-200 flex-shrink-0">
-            <span id="dateDisplay" class="text-sm font-black text-slate-800 whitespace-nowrap">12월 29일</span>
-            <span id="dayOfWeekBadge" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-600 whitespace-nowrap">화요일</span>
+          <div class="hidden sm:flex items-center gap-1.5 pl-2 border-l-2 border-slate-200 flex-shrink-0">
+            <span id="dateDisplay" class="text-sm font-black text-[#1E293B] whitespace-nowrap">12월 29일</span>
+            <span id="dayOfWeekBadge" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-[#E0F2FE] text-[#1982C4] whitespace-nowrap">화요일</span>
           </div>
         </div>
 
@@ -636,18 +710,18 @@ body {
         <div id="periodListContainer" class="flex-1 min-w-0 flex items-center justify-center gap-1.5 xl:gap-2 overflow-x-auto no-scrollbar py-0.5">
         </div>
 
-        <!-- Right: Timetable Edit Icon + Teacher Hamburger Menu -->
-        <div class="flex items-center gap-1.5 flex-shrink-0">
+        <!-- Right: Timetable Edit Icon + Teacher Hamburger Menu (Chunky 3D Pop Buttons) -->
+        <div class="flex items-center gap-2 flex-shrink-0">
           <button onclick="openTimetableManagerModal()" title="오늘의 시간표 편집" aria-label="오늘의 시간표 편집"
-            class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-2xs flex items-center justify-center cursor-pointer transition flex-shrink-0">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            class="pop-btn pop-btn-coral w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer flex-shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M12 20h9"></path>
               <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
             </svg>
           </button>
 
           <button id="btnClockHamburger" onclick="toggleClockMenu(event)" title="교실 도구 및 선생님 메뉴" aria-label="교실 도구 및 선생님 메뉴" aria-expanded="false" aria-controls="clockHamburgerMenu"
-            class="w-9 h-9 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-blue-300 flex items-center justify-center text-slate-700 hover:text-blue-700 cursor-pointer transition flex-shrink-0 shadow-2xs">
+            class="pop-btn pop-btn-white w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer flex-shrink-0">
             <svg id="hamburgerIconOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <line x1="4" y1="7" x2="20" y2="7"></line>
               <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -661,89 +735,89 @@ body {
         </div>
 
         <!-- Teacher Hamburger Dropdown Menu (교실 도구 · 알림 · 미리보기 · 설정/백업 통합 수납) -->
-        <div id="clockHamburgerMenu" class="hidden absolute right-3 top-14 z-40 w-72 p-3 rounded-2xl bg-white border border-slate-200 shadow-2xl flex flex-col gap-1.5">
+        <div id="clockHamburgerMenu" class="hidden pop-dropdown absolute right-3 top-14 z-40 w-72 p-3 rounded-2xl bg-white flex flex-col gap-1.5">
           <div class="px-2 pt-0.5 pb-0.5 text-[11px] font-black text-slate-400">교실 도구</div>
           <button onclick="closeClockMenu(); openNoticeBoardModal()" title="칠판 알림장 및 판서"
-            class="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border border-emerald-200/80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
+            class="w-full py-2 px-2.5 rounded-xl bg-[#ECFDF5] hover:bg-[#D1FAE5] border border-[#06D6A0]/60 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
             <div class="flex items-center gap-2">
               <div id="dockNoticeIcon" class="flex-shrink-0"></div>
-              <span class="text-xs font-black text-emerald-900">알림장</span>
+              <span class="text-xs font-black text-[#1E293B]">알림장</span>
             </div>
-            <span class="text-[11px] font-bold text-emerald-600">판서/공책</span>
+            <span class="text-[11px] font-extrabold text-emerald-700">판서/공책</span>
           </button>
 
           <button onclick="closeClockMenu(); openStudentCheckModal()" title="학생 활동 및 과제 확인 팝업"
-            class="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-indigo-50 to-blue-50 hover:from-indigo-100 hover:to-blue-100 border border-indigo-200/80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
+            class="w-full py-2 px-2.5 rounded-xl bg-[#E0F2FE] hover:bg-[#BAE6FD] border border-[#1982C4]/40 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
             <div class="flex items-center gap-2">
               <div id="dockCheckIcon" class="flex-shrink-0"></div>
-              <span class="text-xs font-black text-indigo-900">활동확인</span>
+              <span class="text-xs font-black text-[#1E293B]">활동확인</span>
             </div>
-            <span id="menuCheckIncompleteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-50 text-rose-600 border border-rose-200">미완료 20명</span>
+            <span id="menuCheckIncompleteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#FF595E] text-white">미완료 20명</span>
           </button>
 
           <button onclick="closeClockMenu(); openActivityTimerModal()" title="활동 타이머 및 효과음"
-            class="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-rose-50 to-orange-50 hover:from-rose-100 hover:to-orange-100 border border-rose-200/80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
+            class="w-full py-2 px-2.5 rounded-xl bg-[#FFFBEB] hover:bg-[#FEF3C7] border border-[#FFCA3A] flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
             <div class="flex items-center gap-2">
               <div id="dockTimerIcon" class="flex-shrink-0"></div>
-              <span class="text-xs font-black text-rose-900">타이머</span>
+              <span class="text-xs font-black text-[#1E293B]">타이머</span>
             </div>
-            <span class="text-[11px] font-bold text-rose-600">팝업</span>
+            <span class="text-[11px] font-extrabold text-amber-700">팝업</span>
           </button>
 
-          <div class="h-px bg-slate-100 my-0.5"></div>
+          <div class="h-px bg-slate-200/80 my-0.5"></div>
           <div class="px-2 pb-0.5 text-[11px] font-black text-slate-400">소리 및 30초 알림</div>
 
           <button onclick="playSchoolChime(true); closeClockMenu()" title="종소리 울리기"
-            class="w-full py-1.5 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-blue-200 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
+            class="w-full py-1.5 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#FFFBEB] border border-slate-200 hover:border-[#1E293B] flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
             <div class="flex items-center gap-2">
               <div id="ctrlBellIcon" class="flex-shrink-0"></div>
-              <span class="text-xs font-black text-slate-700">종소리 울리기</span>
+              <span class="text-xs font-black text-[#1E293B]">종소리 울리기</span>
             </div>
             <span class="text-[11px] font-bold text-slate-400">🔔</span>
           </button>
 
           <button id="btnSoundToggle" onclick="toggleSoundEnabled()" title="자동 종소리 토글"
-            class="w-full py-1.5 px-2.5 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
+            class="w-full py-1.5 px-2.5 rounded-xl bg-[#E0F2FE]/60 border border-[#1982C4]/40 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
             <div class="flex items-center gap-2">
               <div id="ctrlSoundIcon" class="flex-shrink-0"></div>
-              <span class="text-xs font-black text-slate-700">자동 종소리</span>
+              <span class="text-xs font-black text-[#1E293B]">자동 종소리</span>
             </div>
-            <span id="soundToggleLabel" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-600 text-white whitespace-nowrap">자동종 ON</span>
+            <span id="soundToggleLabel" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-[#1982C4] text-white whitespace-nowrap">자동종 ON</span>
           </button>
 
           <div class="flex items-center gap-1.5">
             <button id="btnPreAlertToggle" onclick="togglePreClassAlert()"
-              class="flex-1 py-1.5 px-2.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap">
+              class="flex-1 py-1.5 px-2.5 rounded-xl bg-[#FFCA3A] text-[#1E293B] border border-[#1E293B] text-xs font-black cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap">
               <span>🔔</span>
               <span id="preAlertToggleText">30초전 알림 ON</span>
             </button>
             <button onclick="closeClockMenu(); triggerPreClassAlertPreview()" title="30초 전 준비 알림 미리보기"
-              class="py-1.5 px-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs font-extrabold cursor-pointer transition whitespace-nowrap">
+              class="py-1.5 px-2.5 rounded-xl bg-[#FFFDF7] hover:bg-[#FFFBEB] text-[#1E293B] border border-[#1E293B] text-xs font-black cursor-pointer transition whitespace-nowrap">
               미리보기
             </button>
           </div>
 
-          <div class="h-px bg-slate-100 my-0.5"></div>
+          <div class="h-px bg-slate-200/80 my-0.5"></div>
           <div class="px-2 pb-0.5 text-[11px] font-black text-slate-400">시간대 미리보기</div>
           <div class="grid grid-cols-5 gap-1">
-            <button onclick="simulateTimeSlot('morning'); closeClockMenu()" class="py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-[11px] font-extrabold text-slate-700 cursor-pointer transition">등교</button>
-            <button onclick="simulateTimeSlot('period1'); closeClockMenu()" class="py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-[11px] font-extrabold text-slate-700 cursor-pointer transition">수업</button>
-            <button onclick="simulateTimeSlot('break1'); closeClockMenu()" class="py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-[11px] font-extrabold text-slate-700 cursor-pointer transition">쉬는</button>
-            <button onclick="simulateTimeSlot('lunch'); closeClockMenu()" class="py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-[11px] font-extrabold text-slate-700 cursor-pointer transition">점심</button>
-            <button onclick="simulateTimeSlot('afterschool'); closeClockMenu()" class="py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-blue-400 hover:text-blue-600 text-[11px] font-extrabold text-slate-700 cursor-pointer transition">하교</button>
+            <button onclick="simulateTimeSlot('morning'); closeClockMenu()" class="py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-[#1E293B] hover:bg-[#FFFBEB] text-[11px] font-black text-[#1E293B] cursor-pointer transition">등교</button>
+            <button onclick="simulateTimeSlot('period1'); closeClockMenu()" class="py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-[#1E293B] hover:bg-[#FFFBEB] text-[11px] font-black text-[#1E293B] cursor-pointer transition">수업</button>
+            <button onclick="simulateTimeSlot('break1'); closeClockMenu()" class="py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-[#1E293B] hover:bg-[#FFFBEB] text-[11px] font-black text-[#1E293B] cursor-pointer transition">쉬는</button>
+            <button onclick="simulateTimeSlot('lunch'); closeClockMenu()" class="py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-[#1E293B] hover:bg-[#FFFBEB] text-[11px] font-black text-[#1E293B] cursor-pointer transition">점심</button>
+            <button onclick="simulateTimeSlot('afterschool'); closeClockMenu()" class="py-1 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-[#1E293B] hover:bg-[#FFFBEB] text-[11px] font-black text-[#1E293B] cursor-pointer transition">하교</button>
           </div>
 
-          <div class="h-px bg-slate-100 my-0.5"></div>
+          <div class="h-px bg-slate-200/80 my-0.5"></div>
           <div class="grid grid-cols-2 gap-1.5">
             <button onclick="closeClockMenu(); openSettingsModal('timetable')" title="선생님 설정"
-              class="py-1.5 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-blue-200 flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap">
+              class="py-1.5 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#E0F2FE]/60 border border-slate-200 hover:border-[#1E293B] flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap">
               <div id="ctrlSettingsIcon" class="flex-shrink-0"></div>
-              <span class="text-xs font-black text-slate-700">설정</span>
+              <span class="text-xs font-black text-[#1E293B]">설정</span>
             </button>
             <button onclick="closeClockMenu(); openSettingsModal('backup')" title="JSON 백업 및 복원"
-              class="py-1.5 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-blue-200 flex items-center justify-center gap-1 cursor-pointer transition whitespace-nowrap">
+              class="py-1.5 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-[#E0F2FE]/60 border border-slate-200 hover:border-[#1E293B] flex items-center justify-center gap-1 cursor-pointer transition whitespace-nowrap">
               <span class="text-xs">💾</span>
-              <span class="text-xs font-black text-slate-700">백업/복원</span>
+              <span class="text-xs font-black text-[#1E293B]">백업/복원</span>
             </button>
           </div>
         </div>
@@ -753,20 +827,20 @@ body {
       <div class="main-stage-grid grid grid-cols-1 lg:grid-cols-12 flex-1 min-h-0 items-stretch">
 
         <!-- LEFT STAGE (lg:col-span-5): Current Activity Hero + Giant Clock & Remaining Bar -->
-        <section id="heroScheduleCard" class="lg:col-span-5 bento-card hero-card-pad bg-gradient-to-b from-[#EFF6FF] via-white to-white border-blue-200 min-h-0 flex flex-col justify-between items-center text-center gap-3 overflow-hidden">
-          <!-- Top Status Pill (Clean, minimal) -->
+        <section id="heroScheduleCard" class="lg:col-span-5 bento-card hero-card-pad bg-white min-h-0 flex flex-col justify-between items-center text-center gap-3 overflow-hidden">
+          <!-- Top Status Pill (Dark-outlined pill + Soft Sky Info Pill matching reference) -->
           <div class="w-full flex items-center justify-between gap-2 flex-shrink-0">
             <div class="flex items-center gap-1.5 min-w-0">
               <span id="autoModeBadge" onclick="toggleAutoMode()"
-                class="cursor-pointer px-3 py-1 rounded-full text-xs font-extrabold bg-blue-600 text-white shadow-2xs whitespace-nowrap flex-shrink-0">
+                class="cursor-pointer px-3.5 py-1 rounded-full text-xs font-black bg-white text-[#1E293B] border-2 border-[#1E293B] whitespace-nowrap flex-shrink-0" style="box-shadow: 0 2px 0 #1E293B;">
                 시각 자동 연동
               </span>
               <button id="btnRestoreRealTime" onclick="restoreRealTimeClock()"
-                class="hidden px-2.5 py-1 rounded-full bg-rose-500 hover:bg-rose-600 text-white text-xs font-black cursor-pointer whitespace-nowrap flex-shrink-0 transition shadow-2xs">
+                class="hidden pop-btn pop-btn-coral px-3 py-1 rounded-full text-xs font-black cursor-pointer whitespace-nowrap flex-shrink-0">
                 현재시각 복귀
               </button>
             </div>
-            <span id="currentSlotTimeRange" class="text-xs md:text-sm font-bold text-slate-400 tabular-nums whitespace-nowrap truncate">
+            <span id="currentSlotTimeRange" class="px-3 py-1 rounded-full bg-[#E0F2FE] text-[#1982C4] text-xs font-black tabular-nums whitespace-nowrap truncate">
               09:00 ~ 09:40
             </span>
           </div>
@@ -776,8 +850,8 @@ body {
             <!-- Circular SVG Progress wrapping #currentStatusIconSlot -->
             <div class="relative w-20 h-20 xl:w-24 xl:h-24 flex-shrink-0 flex items-center justify-center">
               <svg class="w-full h-full -rotate-90" viewBox="0 0 60 60">
-                <circle cx="30" cy="30" r="26" fill="none" stroke="#DBEAFE" stroke-width="4.5" />
-                <circle id="timerCirclePath" cx="30" cy="30" r="26" fill="none" stroke="#2563EB" stroke-width="4.5"
+                <circle cx="30" cy="30" r="26" fill="none" stroke="#FEF3C7" stroke-width="5" />
+                <circle id="timerCirclePath" cx="30" cy="30" r="26" fill="none" stroke="#FF595E" stroke-width="5"
                   stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="40" class="transition-all duration-500" />
               </svg>
               <div id="currentStatusIconSlot" class="absolute inset-0 flex items-center justify-center"></div>
@@ -786,35 +860,35 @@ body {
             <!-- Period Squircle + Extra-large Headline -->
             <div class="w-full flex items-center justify-center gap-3 min-w-0 px-1">
               <div id="currentPeriodBadgeSlot" class="flex-shrink-0 hidden"></div>
-              <h1 id="currentStatusHeadline" class="font-black text-slate-900 tracking-tight leading-snug whitespace-nowrap py-0.5 min-w-0 max-w-full overflow-hidden">
+              <h1 id="currentStatusHeadline" class="font-black text-[#1E293B] tracking-tight leading-snug whitespace-nowrap py-0.5 min-w-0 max-w-full overflow-hidden">
                 '국어'
               </h1>
             </div>
 
             <!-- Subline -->
-            <div id="currentStatusSubline" class="w-full font-bold text-blue-600 whitespace-nowrap px-1 max-w-full overflow-hidden">
+            <div id="currentStatusSubline" class="w-full font-extrabold text-[#1982C4] whitespace-nowrap px-1 max-w-full overflow-hidden">
               바른 자세로 앉아 선생님과 친구들의 이야기에 귀 기울여요
             </div>
           </div>
 
-          <!-- Bottom: Giant Classroom Clock + Remaining Time Progress Bar -->
-          <div class="w-full rounded-2xl bg-white border border-blue-100/90 p-3.5 xl:p-5 shadow-xs flex flex-col gap-3 flex-shrink-0">
+          <!-- Bottom: Giant Classroom Clock + Remaining Time Progress Bar (Neo-Brutalist Yellow Shadow Box) -->
+          <div id="clockPopCard" class="w-full rounded-2xl bg-[#FFFDF7] border-2 border-[#1E293B] p-3.5 xl:p-5 flex flex-col gap-3 flex-shrink-0" style="box-shadow: 4px 4px 0 #FFCA3A;">
             <div id="clockDisplayBox" class="w-full flex items-center justify-center gap-3 overflow-hidden">
-              <span id="clockDisplay" class="font-black text-slate-900 tracking-tighter tabular-nums leading-none whitespace-nowrap">09:00</span>
+              <span id="clockDisplay" class="font-black text-[#1E293B] tracking-tighter tabular-nums leading-none whitespace-nowrap">09:00</span>
               <div class="flex flex-col items-start justify-center gap-1 flex-shrink-0">
-                <span id="ampmDisplay" class="px-2.5 py-0.5 rounded-lg bg-blue-50 text-blue-700 font-black whitespace-nowrap leading-none border border-blue-100">오전</span>
+                <span id="ampmDisplay" class="px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#1982C4] font-black whitespace-nowrap leading-none">오전</span>
                 <span id="secondsDisplay" class="font-extrabold text-slate-400 tabular-nums whitespace-nowrap leading-none pl-0.5">:00</span>
               </div>
             </div>
 
             <!-- Remaining Time Bar -->
-            <div id="clockRemainingBar" class="w-full pt-2.5 border-t border-slate-100 flex items-center gap-3">
+            <div id="clockRemainingBar" class="w-full pt-2.5 border-t border-slate-200/90 flex items-center gap-3">
               <div class="flex items-center gap-1.5 flex-shrink-0">
-                <span class="text-xs font-extrabold text-slate-400 whitespace-nowrap">남은 시간</span>
-                <span id="remainingTimeText" class="font-black text-blue-600 tabular-nums whitespace-nowrap">24분 15초</span>
+                <span class="text-xs font-extrabold text-slate-500 whitespace-nowrap">남은 시간</span>
+                <span id="remainingTimeText" class="font-black text-[#FF595E] tabular-nums whitespace-nowrap">24분 15초</span>
               </div>
-              <div class="flex-1 min-w-[60px] h-3 rounded-full bg-blue-100 overflow-hidden">
-                <div id="timerBarFill" class="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500" style="width: 65%;"></div>
+              <div class="flex-1 min-w-[60px] h-3.5 rounded-full bg-white border-2 border-[#1E293B] overflow-hidden p-0.5">
+                <div id="timerBarFill" class="h-full rounded-full bg-gradient-to-r from-[#FF595E] to-[#FFCA3A] transition-all duration-500" style="width: 65%;"></div>
               </div>
             </div>
           </div>
@@ -823,27 +897,27 @@ body {
         <!-- RIGHT STAGE (lg:col-span-7): Clean Spacious To-Do List -->
         <section id="routineTodoCard" class="lg:col-span-7 bento-card hero-card-pad relative min-h-0 flex flex-col justify-between gap-3 transition-all duration-200">
           <!-- Single-line Header: Title + Edit Icon Button + Time-slot Hamburger Menu -->
-          <div id="routineCardHeader" class="flex items-center justify-between gap-2.5 pb-2.5 border-b border-slate-100 whitespace-nowrap flex-shrink-0">
+          <div id="routineCardHeader" class="flex items-center justify-between gap-2.5 pb-2.5 border-b-2 border-slate-100 whitespace-nowrap flex-shrink-0">
             <div class="flex items-center gap-2.5 min-w-0 flex-1">
               <div id="sectionRoutineIcon" class="flex-shrink-0"></div>
-              <h2 id="routineBoardTitle" class="text-xl md:text-2xl font-black text-slate-900 tracking-tight whitespace-nowrap truncate">
+              <h2 id="routineBoardTitle" class="text-xl md:text-2xl font-black text-[#1E293B] tracking-tight whitespace-nowrap truncate">
                 지금 우리가 할 일
               </h2>
-              <span id="routineHiddenBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap flex-shrink-0">
+              <span id="routineHiddenBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-black bg-[#E0F2FE] text-[#1982C4] whitespace-nowrap flex-shrink-0">
                 숨김
               </span>
             </div>
 
-            <div class="flex items-center gap-1.5 flex-shrink-0">
+            <div class="flex items-center gap-2 flex-shrink-0">
               <button onclick="openRoutineManagerModal()" title="우리가 할 일 전체 편집" aria-label="우리가 할 일 전체 편집"
-                class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-xs flex items-center justify-center cursor-pointer transition flex-shrink-0">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                class="pop-btn pop-btn-coral w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer flex-shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M12 20h9"></path>
                   <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
                 </svg>
               </button>
               <button id="btnRoutineTabHamburger" onclick="toggleRoutineTabMenu(event)" title="시간대 선택 (등교 후 ~ 하교 전)" aria-label="시간대 선택 메뉴" aria-expanded="false" aria-controls="routineTabHamburgerMenu"
-                class="w-9 h-9 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-blue-300 flex items-center justify-center text-slate-700 hover:text-blue-700 cursor-pointer transition flex-shrink-0 shadow-2xs">
+                class="pop-btn pop-btn-white w-9 h-9 rounded-xl flex items-center justify-center cursor-pointer flex-shrink-0">
                 <svg id="routineHamburgerOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                   <line x1="4" y1="7" x2="20" y2="7"></line>
                   <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -858,7 +932,7 @@ body {
           </div>
 
           <!-- Routine Time-slot Hamburger Dropdown Menu (등교 후 ~ 하교 전) -->
-          <div id="routineTabHamburgerMenu" class="hidden absolute right-4 top-16 z-40 w-56 p-2.5 rounded-2xl bg-white border border-slate-200 shadow-2xl flex flex-col gap-1.5">
+          <div id="routineTabHamburgerMenu" class="hidden pop-dropdown absolute right-4 top-16 z-40 w-56 p-2.5 rounded-2xl bg-white flex flex-col gap-1.5">
             <div class="px-2 pt-0.5 pb-1 text-[11px] font-black text-slate-400">할 일 시간대 선택</div>
             <div id="routineTabsContainer" class="flex flex-col gap-1.5">
             </div>
@@ -2741,10 +2815,10 @@ function updateHeaderClockAndTimer() {
   if (autoBadge) {
     if (state.autoTimeSync && manualSelectedPeriod === null) {
       autoBadge.textContent = '시각 자동 연동';
-      autoBadge.className = 'cursor-pointer px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-600 text-white shadow-2xs whitespace-nowrap';
+      autoBadge.className = 'cursor-pointer px-3.5 py-1 rounded-full text-xs font-black bg-white text-[#1E293B] border-2 border-[#1E293B] whitespace-nowrap flex-shrink-0';
     } else {
       autoBadge.textContent = '수동 선택 (클릭 시 자동)';
-      autoBadge.className = 'cursor-pointer px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-200 text-slate-700 whitespace-nowrap';
+      autoBadge.className = 'cursor-pointer px-3.5 py-1 rounded-full text-xs font-black bg-[#FFCA3A] text-[#1E293B] border-2 border-[#1E293B] whitespace-nowrap flex-shrink-0';
     }
   }
 
@@ -2753,13 +2827,13 @@ function updateHeaderClockAndTimer() {
   if (soundLabel) {
     soundLabel.textContent = state.soundEnabled ? '자동종 ON' : '무음 OFF';
     soundLabel.className = state.soundEnabled
-      ? 'px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-600 text-white whitespace-nowrap'
+      ? 'px-2 py-0.5 rounded-full text-[10px] font-black bg-[#1982C4] text-white whitespace-nowrap'
       : 'px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-600 whitespace-nowrap';
   }
   if (soundBtn) {
     soundBtn.className = state.soundEnabled
-      ? 'w-full py-2 px-2.5 rounded-xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap'
-      : 'w-full py-2 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 opacity-80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap';
+      ? 'w-full py-1.5 px-2.5 rounded-xl bg-[#E0F2FE]/70 hover:bg-[#BAE6FD]/70 border border-[#1982C4]/40 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap'
+      : 'w-full py-1.5 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 opacity-80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap';
   }
 
   // Pre-Class Alert Toggle Button state (inside hamburger menu)
@@ -2767,8 +2841,8 @@ function updateHeaderClockAndTimer() {
   const txtPreAlert = document.getElementById('preAlertToggleText');
   if (btnPreAlert) {
     btnPreAlert.className = state.preClassAlertEnabled
-      ? 'flex-1 py-1.5 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap shadow-2xs'
-      : 'flex-1 py-1.5 px-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-extrabold cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap';
+      ? 'flex-1 py-1.5 px-2.5 rounded-xl bg-[#FFCA3A] hover:bg-[#F5BE2E] text-[#1E293B] border border-[#1E293B] text-xs font-black cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap'
+      : 'flex-1 py-1.5 px-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-500 border border-slate-300 text-xs font-extrabold cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap';
   }
   if (txtPreAlert) {
     txtPreAlert.textContent = state.preClassAlertEnabled ? '30초전 알림 ON' : '30초전 알림 OFF';
@@ -2906,16 +2980,16 @@ function renderRoutineSection() {
       const isSel = tab.key === activeRoutineTab;
       return `
         <button onclick="selectRoutineTab('${tab.key}'); closeRoutineTabMenu();"
-          class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs md:text-sm font-extrabold cursor-pointer transition whitespace-nowrap ${
+          class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs md:text-sm font-black cursor-pointer transition whitespace-nowrap ${
             isSel
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'bg-[#F8FAFC] text-slate-700 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80'
+              ? 'bg-[#1E293B] text-white border-2 border-[#1E293B]'
+              : 'bg-[#FFFDF7] text-[#1E293B] hover:bg-[#FFFBEB] border border-slate-200 hover:border-[#1E293B]'
           }">
           <div class="flex items-center gap-2 min-w-0">
             ${renderSoftIcon(tab.icon, tab.grad, 'w-6 h-6', 13)}
             <span class="whitespace-nowrap">${escapeHtml(tab.label)}</span>
           </div>
-          ${isSel ? '<span class="text-xs font-black">✓</span>' : ''}
+          ${isSel ? '<span class="text-xs font-black text-[#FFCA3A]">✓</span>' : ''}
         </button>
       `;
     }).join('');
@@ -2938,12 +3012,12 @@ function renderRoutineSection() {
       ? '우측 상단 편집 아이콘(✎)에서 표시할 항목을 선택해 주세요'
       : '우측 상단 편집 아이콘(✎)으로 이 시간대 할 일을 추가해 보세요';
     gridEl.innerHTML = `
-      <div class="col-span-full py-8 text-center rounded-2xl bg-[#F8FAFC] border border-dashed border-slate-200 flex flex-col items-center justify-center gap-1.5 my-auto">
+      <div class="col-span-full py-8 text-center rounded-2xl bg-[#FFFDF7] border-2 border-dashed border-slate-300 flex flex-col items-center justify-center gap-1.5 my-auto">
         <div class="inline-block mb-1">${renderSoftIcon('sprout', 'grad-mint-blue', 'w-10 h-10', 20)}</div>
-        <div class="text-sm md:text-base font-black text-slate-800 whitespace-nowrap truncate">${emptyTitle}</div>
-        <p class="text-xs font-bold text-slate-400 whitespace-nowrap truncate">${emptyDesc}</p>
+        <div class="text-sm md:text-base font-black text-[#1E293B] whitespace-nowrap truncate">${emptyTitle}</div>
+        <p class="text-xs font-bold text-slate-500 whitespace-nowrap truncate">${emptyDesc}</p>
         <button onclick="openRoutineManagerModal()"
-          class="mt-2 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black cursor-pointer transition shadow-2xs">
+          class="pop-btn pop-btn-coral mt-2 px-4 py-1.5 rounded-xl text-xs font-black cursor-pointer">
           ✎ 할 일 편집 열기
         </button>
       </div>
@@ -2956,22 +3030,22 @@ function renderRoutineSection() {
     const isTodaySpecial = task.repeat === 'today';
     const highlight = task.highlight || 0;
     const highlightClass = highlight === 1 ? 'task-highlight-amber' : highlight === 2 ? 'task-highlight-rose' : '';
-    const badgeBg = highlight === 1 ? 'bg-amber-500 text-white' : highlight === 2 ? 'bg-rose-500 text-white' : 'bg-blue-600 text-white';
+    const badgeBg = highlight === 2 ? 'bg-[#1E293B] text-[#FFCA3A]' : 'bg-[#FF595E] text-white';
 
     return `
-      <div class="bento-tile flex-1 min-h-[54px] px-4 py-2.5 flex items-center justify-between gap-3.5 bg-white border border-slate-200/90 rounded-2xl ${
-        isTodaySpecial ? 'bg-gradient-to-r from-blue-50/40 to-white border-blue-200' : ''
+      <div class="bento-tile flex-1 min-h-[54px] px-4 py-2.5 flex items-center justify-between gap-3.5 ${
+        isTodaySpecial && !highlightClass ? 'bg-[#FFFDF7]' : ''
       } ${highlightClass}">
         <div class="flex items-center gap-3.5 min-w-0 flex-1">
-          <span class="w-8 h-8 rounded-xl ${badgeBg} font-black text-sm md:text-base flex items-center justify-center flex-shrink-0 shadow-2xs">
+          <span class="w-9 h-9 rounded-full ${badgeBg} font-black text-sm md:text-base flex items-center justify-center flex-shrink-0">
             ${idx + 1}
           </span>
           ${renderSoftIcon(task.icon || 'star', task.grad || 'grad-purple-blue', 'w-11 h-11', 22)}
-          <span class="routine-task-title font-black text-slate-900 flex-1 min-w-0 leading-tight py-0.5">
+          <span class="routine-task-title font-black text-[#1E293B] flex-1 min-w-0 leading-tight py-0.5">
             ${escapeHtml(task.title)}
           </span>
           ${isTodaySpecial ? `
-            <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-blue-600 border border-blue-200 whitespace-nowrap flex-shrink-0">
+            <span class="px-2.5 py-1 rounded-full text-xs font-black bg-[#E0F2FE] text-[#1982C4] whitespace-nowrap flex-shrink-0">
               오늘
             </span>
           ` : ''}
@@ -5293,10 +5367,10 @@ function renderHeroActivityCheckPanel() {
   const menuBadge = document.getElementById('menuCheckIncompleteBadge');
   if (menuBadge) {
     if (incompleteList.length === 0 && total > 0) {
-      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap';
+      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-[#06D6A0] text-[#1E293B] whitespace-nowrap';
       menuBadge.textContent = '전원 완료!';
     } else {
-      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-50 text-rose-600 border border-rose-200 whitespace-nowrap';
+      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-[#FF595E] text-white whitespace-nowrap';
       menuBadge.textContent = `미완료 ${incompleteList.length}명`;
     }
   }

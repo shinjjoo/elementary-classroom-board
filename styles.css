@@ -1,13 +1,15 @@
 :root {
-  --bg-canvas: #F3F7FC;
+  --bg-canvas: #FFFDF7;
   --bg-bento: #FFFFFF;
-  --bg-bento-subtle: #F8FAFC;
-  --bg-blue-tint: #EFF6FF;
-  --border-crisp: #E2E8F0;
-  --border-blue: #BFDBFE;
-  --primary-blue: #2563EB;
-  --primary-blue-dark: #1D4ED8;
-  --text-main: #0F172A;
+  --bg-bento-subtle: #FFFDF7;
+  --bg-blue-tint: #E0F2FE;
+  --border-ink: #1E293B;
+  --border-crisp: #CBD5E1;
+  --pop-coral: #FF595E;
+  --pop-gold: #FFCA3A;
+  --pop-blue: #1982C4;
+  --pop-mint: #06D6A0;
+  --text-main: #1E293B;
   --text-sub: #64748B;
 }
 
@@ -21,6 +23,8 @@ body {
   font-family: "Pretendard Variable", "Apple SD Gothic Neo", "Malgun Gothic", -apple-system, BlinkMacSystemFont, sans-serif;
   letter-spacing: -0.025em;
   background-color: var(--bg-canvas);
+  background-image: url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M15 12.2L17.8 15L15 17.8L12.2 15Z' fill='%23CBD5E1' fill-opacity='0.52'/%3E%3C/svg%3E");
+  background-size: 30px 30px;
   color: var(--text-main);
   overflow-x: hidden;
   margin: 0;
@@ -83,31 +87,75 @@ body {
   padding: clamp(0.95rem, 1.8vh, 1.4rem) clamp(1rem, 1.6vw, 1.5rem) !important;
 }
 
-/* ================= BENTO CARD & TILE BASE ================= */
+/* ================= FESTIVAL POP NEO-BRUTALIST CARDS & BUTTONS ================= */
 .bento-card {
   background: #FFFFFF;
-  border: 1px solid #E2E8F0;
-  border-radius: 24px;
-  box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.04),
-              0 2px 6px -1px rgba(37, 99, 235, 0.03);
-  transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  border: 2px solid #1E293B;
+  border-radius: 22px;
+  box-shadow: 0 12px 26px -14px rgba(30, 41, 59, 0.22);
+  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.18s ease,
+              border-color 0.18s ease;
+}
+
+.pop-header-card {
+  box-shadow: 5px 5px 0 #FFCA3A !important;
+}
+
+.pop-dropdown {
+  border: 2px solid #1E293B !important;
+  box-shadow: 5px 5px 0 #1E293B !important;
+}
+
+.pop-btn {
+  border: 2px solid #1E293B;
+  box-shadow: 0 3px 0 #1E293B;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+.pop-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #1E293B;
+}
+
+.pop-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #1E293B;
+}
+
+.pop-btn-coral {
+  background: #FF595E;
+  color: #FFFFFF;
+}
+
+.pop-btn-coral:hover {
+  background: #F0474D;
+}
+
+.pop-btn-white {
+  background: #FFFFFF;
+  color: #1E293B;
+}
+
+.pop-btn-white:hover {
+  background: #FFFBEB;
 }
 
 .bento-tile {
   background: #FFFFFF;
-  border: 1.5px solid #E6EEF8;
+  border: 1.5px solid #CBD5E1;
   border-radius: 18px;
-  box-shadow: 0 4px 14px -3px rgba(30, 58, 138, 0.05);
-  transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-              box-shadow 0.18s ease,
-              border-color 0.18s ease,
-              background-color 0.18s ease;
+  box-shadow: none;
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.16s ease,
+              border-color 0.16s ease,
+              background-color 0.16s ease;
 }
 
 .bento-tile:hover {
   transform: translateY(-2px);
-  border-color: #BFDBFE;
-  box-shadow: 0 8px 20px -5px rgba(37, 99, 235, 0.10);
+  border-color: #1E293B;
+  box-shadow: 4px 4px 0 #FFCA3A;
 }
 
 .bento-tile:active {
@@ -115,10 +163,9 @@ body {
 }
 
 .bento-period-active {
-  background: linear-gradient(135deg, #EFF6FF 0%, #FFFFFF 100%) !important;
-  border: 2px solid #3B82F6 !important;
-  box-shadow: 0 8px 22px -5px rgba(37, 99, 235, 0.18),
-              inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+  background: #FFFBEB !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 4px 4px 0 #FFCA3A !important;
 }
 
 .bento-period-done {
@@ -224,7 +271,8 @@ body {
   align-items: center !important;
   justify-content: center !important;
   color: #FFFFFF !important;
-  box-shadow: 0 4px 14px var(--icon-shadow, rgba(96, 165, 250, 0.4)), inset 0 1px 2px rgba(255, 255, 255, 0.5) !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 3px 3px 0 #1E293B !important;
   flex-shrink: 0 !important;
   padding: 0 2px !important;
 }
@@ -353,46 +401,46 @@ body {
   gap: 0.45rem;
   padding: clamp(0.35rem, 0.6vh, 0.5rem) clamp(0.65rem, 0.95vw, 1rem);
   border-radius: 14px;
-  border: 1.5px solid #E2E8F0;
-  background: #F8FAFC;
-  color: #334155;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #1E293B;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 #periodListContainer .timeline-chip:hover {
   transform: translateY(-1px);
-  border-color: #93C5FD;
-  background: #EFF6FF;
+  border-color: #1E293B;
+  background: #FFFBEB;
 }
 
 #periodListContainer .timeline-chip-active {
-  background: #2563EB !important;
-  border-color: #2563EB !important;
+  background: #1E293B !important;
+  border: 2px solid #1E293B !important;
   color: #FFFFFF !important;
-  box-shadow: 0 8px 18px -5px rgba(37, 99, 235, 0.45) !important;
-  transform: scale(1.03);
+  box-shadow: 0 3px 0 #FFCA3A !important;
+  transform: translateY(-1px);
 }
 
 #periodListContainer .timeline-chip-next {
-  background: #EFF6FF !important;
-  border-color: #60A5FA !important;
-  color: #1D4ED8 !important;
+  background: #FFFBEB !important;
+  border: 2px solid #FFCA3A !important;
+  color: #1E293B !important;
 }
 
 #periodListContainer .timeline-chip-lunch {
-  background: #ECFEFF;
-  border-color: #A5F3FC;
-  color: #0E7490;
+  background: #ECFDF5;
+  border-color: #06D6A0;
+  color: #065F46;
 }
 
 #periodListContainer .timeline-chip-lunch.timeline-chip-active {
-  background: #0891B2 !important;
-  border-color: #0891B2 !important;
+  background: #1E293B !important;
+  border: 2px solid #1E293B !important;
   color: #FFFFFF !important;
-  box-shadow: 0 8px 18px -5px rgba(8, 145, 178, 0.45) !important;
+  box-shadow: 0 3px 0 #06D6A0 !important;
 }
 
 #periodListContainer .timeline-chip .timeline-num {
@@ -408,7 +456,7 @@ body {
 }
 
 #periodListContainer .timeline-arrow {
-  color: #CBD5E1;
+  color: #94A3B8;
   font-weight: 900;
   font-size: 0.8rem;
   flex-shrink: 0;
@@ -426,10 +474,11 @@ body {
   padding: clamp(0.35rem, 0.75vh, 0.65rem) clamp(0.9rem, 1.4vw, 1.35rem) !important;
 }
 #routineCardsGrid .bento-tile > div:first-child > span:first-child {
-  width: clamp(2.2rem, 2.5vw, 2.85rem) !important;
-  height: clamp(2.2rem, 2.5vw, 2.85rem) !important;
+  width: clamp(2.25rem, 2.55vw, 2.9rem) !important;
+  height: clamp(2.25rem, 2.55vw, 2.9rem) !important;
   font-size: clamp(1.1rem, 1.3vw, 1.5rem) !important;
-  border-radius: 12px !important;
+  border-radius: 9999px !important;
+  border: 2px solid #1E293B !important;
 }
 #routineCardsGrid .bento-tile .soft-icon-tile {
   width: clamp(2.2rem, 2.6vw, 2.9rem) !important;
@@ -505,15 +554,15 @@ body {
 
 /* ================= 1. TASK HIGHLIGHT STYLES ================= */
 .task-highlight-amber {
-  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%) !important;
-  border: 2px solid #F59E0B !important;
-  box-shadow: 0 8px 20px -4px rgba(245, 158, 11, 0.22) !important;
+  background: #FFFBEB !important;
+  border: 2.5px solid #1E293B !important;
+  box-shadow: 4px 4px 0 #FFCA3A !important;
 }
 
 .task-highlight-rose {
-  background: linear-gradient(135deg, #FFF1F2 0%, #FFE4E6 100%) !important;
-  border: 2px solid #F43F5E !important;
-  box-shadow: 0 8px 20px -4px rgba(244, 63, 94, 0.22) !important;
+  background: #FFF1F2 !important;
+  border: 2.5px solid #1E293B !important;
+  box-shadow: 4px 4px 0 #FF595E !important;
 }
 
 /* ================= 2. CHALKBOARD & NOTEBOOK NOTICE THEMES ================= */
