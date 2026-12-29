@@ -937,13 +937,13 @@ function updateHeaderClockAndTimer() {
       : 'w-full py-2 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 opacity-80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap';
   }
 
-  // Pre-Class Alert Toggle Button state
+  // Pre-Class Alert Toggle Button state (inside hamburger menu)
   const btnPreAlert = document.getElementById('btnPreAlertToggle');
   const txtPreAlert = document.getElementById('preAlertToggleText');
   if (btnPreAlert) {
     btnPreAlert.className = state.preClassAlertEnabled
-      ? 'cursor-pointer px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-500 text-white shadow-2xs whitespace-nowrap flex-shrink-0 flex items-center gap-1 transition'
-      : 'cursor-pointer px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-200 text-slate-600 whitespace-nowrap flex-shrink-0 flex items-center gap-1 transition';
+      ? 'flex-1 py-1.5 px-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap shadow-2xs'
+      : 'flex-1 py-1.5 px-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-600 text-xs font-extrabold cursor-pointer transition flex items-center justify-center gap-1 whitespace-nowrap';
   }
   if (txtPreAlert) {
     txtPreAlert.textContent = state.preClassAlertEnabled ? '30초전 알림 ON' : '30초전 알림 OFF';
@@ -1000,7 +1000,6 @@ function renderTimetableSection() {
   const dayConfig = state.weeklyTimetable[selectedWeekdayKey] || state.weeklyTimetable.mon;
   const periodCount = dayConfig.count || 4;
   const slot = evaluateCurrentTimeSlot();
-  const { totalMinutes } = getNowMinutesAndSeconds();
 
   [4, 5, 6].forEach(c => {
     const btn = document.getElementById(`btnCount${c}`);
@@ -1013,81 +1012,41 @@ function renderTimetableSection() {
 
   const listEl = document.getElementById('periodListContainer');
   if (!listEl) return;
-  const cardsHtml = [];
 
+  // Build horizontal timeline items (Periods + Lunch after 4th period)
+  const items = [];
   for (let i = 0; i < periodCount; i++) {
-    const pTime = state.bellSchedule.periods[i] || { num: i + 1, start: '', end: '' };
     const subjId = getEffectivePeriodSubjectId(selectedWeekdayKey, i);
     const subj = getSubjectById(subjId);
-
     const isActive = manualSelectedPeriod !== null
       ? manualSelectedPeriod === i
       : (slot.type === 'period' && slot.periodIndex === i);
     const isUpcomingInBreak = manualSelectedPeriod === null && slot.type === 'break' && slot.periodIndex === i;
 
-    cardsHtml.push(`
-      <div onclick="selectPeriodCard(${i})"
-        class="bento-tile px-3 py-2 rounded-xl flex items-center justify-between gap-2 cursor-pointer transition ${
-          isActive ? 'bento-period-active bg-blue-50/60 border-blue-400' : 'bg-white'
-        }">
-        
-        <div class="flex items-center gap-2 min-w-0 flex-1">
-          <div class="w-11 py-1 rounded-lg ${
-            isActive ? 'bg-blue-600 text-white' : 'bg-[#F3F7FC] text-slate-700 border border-slate-200/80'
-          } text-xs font-black text-center flex-shrink-0 whitespace-nowrap leading-tight">
-            ${i + 1}교시
-          </div>
-
-          ${renderSoftIcon(subj.icon, subj.grad, 'w-8 h-8', 16)}
-
-          <div class="min-w-0 flex-1 flex items-center gap-1.5">
-            <span class="subject-name text-sm md:text-base font-black text-slate-900 whitespace-nowrap truncate">
-              ${escapeHtml(subj.name)}
-            </span>
-            <span class="text-[11px] font-bold text-slate-400 tabular-nums whitespace-nowrap">
-              ${pTime.start}
-            </span>
-          </div>
-        </div>
-
-        ${(isActive || isUpcomingInBreak) ? `
-          <div class="flex items-center gap-1.5 flex-shrink-0">
-            ${isActive ? `
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-600 text-white shadow-2xs whitespace-nowrap">
-                지금
-              </span>
-            ` : `
-              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-600 border border-blue-200 whitespace-nowrap">
-                다음
-              </span>
-            `}
-          </div>
-        ` : ''}
-      </div>
+    items.push(`
+      <button type="button" onclick="selectPeriodCard(${i})"
+        class="timeline-chip ${isActive ? 'timeline-chip-active' : isUpcomingInBreak ? 'timeline-chip-next' : ''}"
+        title="${i + 1}교시 ${escapeHtml(subj.name)}">
+        <span class="timeline-num">${i + 1}</span>
+        ${renderSoftIcon(subj.icon, subj.grad, 'w-6 h-6', 13)}
+        <span class="timeline-name">${escapeHtml(subj.name)}</span>
+      </button>
     `);
 
     if (i === 3 && periodCount >= 4) {
       const isLunchNow = manualSelectedPeriod === null && slot.type === 'lunch';
-      cardsHtml.push(`
-        <div onclick="selectLunchSlot()"
-          class="lunch-row px-3 py-2 rounded-xl border ${
-            isLunchNow
-              ? 'bento-period-active bg-blue-50 border-blue-400'
-              : 'bg-[#F8FAFC] border-slate-200/80'
-          } flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
-          <div class="flex items-center gap-2 min-w-0">
-            ${renderSoftIcon('wash', 'grad-blue-cyan', 'w-7 h-7', 14)}
-            <span class="text-xs md:text-sm font-black text-slate-800 whitespace-nowrap truncate">점심시간</span>
-          </div>
-          <span class="text-[11px] font-extrabold text-slate-400 tabular-nums whitespace-nowrap flex-shrink-0">
-            ${state.bellSchedule.lunchStart}~${state.bellSchedule.lunchEnd}
-          </span>
-        </div>
+      items.push(`
+        <button type="button" onclick="selectLunchSlot()"
+          class="timeline-chip timeline-chip-lunch ${isLunchNow ? 'timeline-chip-active' : ''}"
+          title="점심시간 (${state.bellSchedule.lunchStart}~${state.bellSchedule.lunchEnd})">
+          ${renderSoftIcon('wash', 'grad-blue-cyan', 'w-6 h-6', 13)}
+          <span class="timeline-name">점심</span>
+        </button>
       `);
     }
   }
 
-  listEl.innerHTML = cardsHtml.join('');
+  listEl.innerHTML = items.join('<span class="timeline-arrow" aria-hidden="true">→</span>');
   requestAnimationFrame(() => fitAllTextsWithoutTruncation());
 }
 
@@ -1306,8 +1265,7 @@ function fitAllTextsWithoutTruncation() {
   const selectors = [
     '#currentStatusHeadline',
     '#currentStatusSubline',
-    '#routineCardsGrid .bento-tile span.flex-1',
-    '#periodListContainer .bento-tile span.truncate'
+    '#routineCardsGrid .bento-tile span.flex-1'
   ];
 
   const scaleFactors = [0.94, 0.88, 0.82, 0.76, 0.70, 0.64, 0.58, 0.52, 0.46, 0.40];
