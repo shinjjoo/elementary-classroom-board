@@ -449,11 +449,16 @@ body {
   width: clamp(1.2rem, 1.45vw, 1.65rem) !important;
   height: clamp(1.2rem, 1.45vw, 1.65rem) !important;
 }
+#routineCardsGrid .bento-tile .routine-task-title,
 #routineCardsGrid .bento-tile span.flex-1 {
-  font-size: clamp(1.35rem, 2.05vw + 0.25rem, 2.75rem) !important;
-  line-height: 1.28 !important;
+  font-size: clamp(1.85rem, 2.7vw + 0.35rem, 3.55rem) !important;
+  line-height: 1.22 !important;
   letter-spacing: -0.025em !important;
   padding: 0.04em 0 !important;
+  white-space: normal !important;
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+  text-wrap: pretty;
 }
 
 /* ================= HERO INCOMPLETE STUDENTS LIST (10 COLS x 2 ROWS) ================= */
@@ -2962,7 +2967,7 @@ function renderRoutineSection() {
             ${idx + 1}
           </span>
           ${renderSoftIcon(task.icon || 'star', task.grad || 'grad-purple-blue', 'w-11 h-11', 22)}
-          <span class="text-lg md:text-2xl xl:text-[1.65rem] font-black text-slate-900 whitespace-nowrap truncate flex-1 leading-snug py-0.5">
+          <span class="routine-task-title font-black text-slate-900 flex-1 min-w-0 leading-tight py-0.5">
             ${escapeHtml(task.title)}
           </span>
           ${isTodaySpecial ? `
@@ -3082,15 +3087,14 @@ function escapeHtml(str) {
 }
 
 function fitAllTextsWithoutTruncation() {
-  const selectors = [
+  const singleLineSelectors = [
     '#currentStatusHeadline',
-    '#currentStatusSubline',
-    '#routineCardsGrid .bento-tile span.flex-1'
+    '#currentStatusSubline'
   ];
 
   const scaleFactors = [0.94, 0.88, 0.82, 0.76, 0.70, 0.64, 0.58, 0.52, 0.46, 0.40];
 
-  selectors.forEach(sel => {
+  singleLineSelectors.forEach(sel => {
     const elements = document.querySelectorAll(sel);
     elements.forEach(el => {
       // 1. Reset inline styles to default computed styles
@@ -3125,6 +3129,50 @@ function fitAllTextsWithoutTruncation() {
         }
       }
     });
+  });
+
+  // 2-line word-break (keep-all) auto-fit for routine task titles
+  const routineTitles = document.querySelectorAll('#routineCardsGrid .routine-task-title');
+  routineTitles.forEach(el => {
+    el.style.removeProperty('font-size');
+    el.style.removeProperty('letter-spacing');
+
+    if (el.clientWidth <= 0) return;
+
+    const tile = el.closest('.bento-tile');
+    let maxTileInnerH = 9999;
+    if (tile && tile.clientHeight > 0) {
+      const tileCs = window.getComputedStyle(tile);
+      const padT = parseFloat(tileCs.paddingTop) || 0;
+      const padB = parseFloat(tileCs.paddingBottom) || 0;
+      maxTileInnerH = Math.max(36, tile.clientHeight - padT - padB - 2);
+    }
+
+    const fitsTwoLines = () => {
+      const cs = window.getComputedStyle(el);
+      const fs = parseFloat(cs.fontSize) || 18;
+      const lh = parseFloat(cs.lineHeight) || (fs * 1.22);
+      const maxTwoLineH = Math.ceil(lh * 2 + 6);
+      const allowedH = Math.min(maxTwoLineH, maxTileInnerH);
+      return el.scrollHeight <= allowedH && el.scrollWidth <= el.clientWidth + 1;
+    };
+
+    if (!fitsTwoLines()) {
+      el.style.setProperty('letter-spacing', '-0.035em', 'important');
+      if (fitsTwoLines()) return;
+
+      const baseFontSize = parseFloat(window.getComputedStyle(el).fontSize);
+      if (isNaN(baseFontSize) || baseFontSize <= 0) return;
+
+      const twoLineScaleFactors = [0.94, 0.88, 0.82, 0.76, 0.70, 0.64, 0.58, 0.52, 0.46, 0.40, 0.35];
+      for (const factor of twoLineScaleFactors) {
+        const nextSize = Math.max(14, Math.round(baseFontSize * factor * 10) / 10);
+        el.style.setProperty('font-size', `${nextSize}px`, 'important');
+        if (fitsTwoLines() || nextSize <= 14) {
+          break;
+        }
+      }
+    }
   });
 
   // Ensure enlarged clock fits inside #clockDisplayBox without horizontal overflow

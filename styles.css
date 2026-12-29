@@ -439,11 +439,16 @@ body {
   width: clamp(1.2rem, 1.45vw, 1.65rem) !important;
   height: clamp(1.2rem, 1.45vw, 1.65rem) !important;
 }
+#routineCardsGrid .bento-tile .routine-task-title,
 #routineCardsGrid .bento-tile span.flex-1 {
-  font-size: clamp(1.35rem, 2.05vw + 0.25rem, 2.75rem) !important;
-  line-height: 1.28 !important;
+  font-size: clamp(1.85rem, 2.7vw + 0.35rem, 3.55rem) !important;
+  line-height: 1.22 !important;
   letter-spacing: -0.025em !important;
   padding: 0.04em 0 !important;
+  white-space: normal !important;
+  word-break: keep-all !important;
+  overflow-wrap: break-word !important;
+  text-wrap: pretty;
 }
 
 /* ================= HERO INCOMPLETE STUDENTS LIST (10 COLS x 2 ROWS) ================= */
