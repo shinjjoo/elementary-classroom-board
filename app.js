@@ -260,6 +260,7 @@ function getDefaultState() {
     soundEnabled: true,
     autoTimeSync: true,
     preClassAlertEnabled: true,
+    routineBoardHidden: false,
     lastResetDate: defaultNoticeDate,
     subjects: JSON.parse(JSON.stringify(DEFAULT_SUBJECTS)),
     weeklyTimetable: {
@@ -925,13 +926,15 @@ function updateHeaderClockAndTimer() {
   const soundBtn = document.getElementById('btnSoundToggle');
   const soundLabel = document.getElementById('soundToggleLabel');
   if (soundLabel) {
-    soundLabel.textContent = state.soundEnabled ? '자동종' : '무음';
-    soundLabel.classList.add('whitespace-nowrap');
+    soundLabel.textContent = state.soundEnabled ? '자동종 ON' : '무음 OFF';
+    soundLabel.className = state.soundEnabled
+      ? 'px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-600 text-white whitespace-nowrap'
+      : 'px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-600 whitespace-nowrap';
   }
   if (soundBtn) {
     soundBtn.className = state.soundEnabled
-      ? 'w-full py-2 px-2.5 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap'
-      : 'w-full py-2 px-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 opacity-65 flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap';
+      ? 'w-full py-2 px-2.5 rounded-xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap'
+      : 'w-full py-2 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 opacity-80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap';
   }
 
   // Pre-Class Alert Toggle Button state
@@ -1021,13 +1024,11 @@ function renderTimetableSection() {
       ? manualSelectedPeriod === i
       : (slot.type === 'period' && slot.periodIndex === i);
     const isUpcomingInBreak = manualSelectedPeriod === null && slot.type === 'break' && slot.periodIndex === i;
-    const pEndMin = hmToMinutes(pTime.end);
-    const isDone = manualSelectedPeriod === null && totalMinutes >= pEndMin && selectedWeekdayKey === todayKey;
 
     cardsHtml.push(`
       <div onclick="selectPeriodCard(${i})"
         class="bento-tile px-3 py-2 rounded-xl flex items-center justify-between gap-2 cursor-pointer transition ${
-          isActive ? 'bento-period-active bg-blue-50/60 border-blue-400' : isDone ? 'bento-period-done opacity-75' : 'bg-white'
+          isActive ? 'bento-period-active bg-blue-50/60 border-blue-400' : 'bg-white'
         }">
         
         <div class="flex items-center gap-2 min-w-0 flex-1">
@@ -1049,44 +1050,30 @@ function renderTimetableSection() {
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 flex-shrink-0">
-          ${isActive ? `
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-600 text-white shadow-2xs whitespace-nowrap">
-              지금
-            </span>
-          ` : isUpcomingInBreak ? `
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-600 border border-blue-200 whitespace-nowrap">
-              다음
-            </span>
-          ` : isDone ? `
-            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold text-slate-400 whitespace-nowrap">
-              완료
-            </span>
-          ` : ''}
-
-          <button onclick="event.stopPropagation(); openSubjectPickerModal(${i})"
-            title="${i + 1}교시 과목 변경"
-            class="w-7 h-7 rounded-lg bg-[#F8FAFC] hover:bg-blue-50 text-slate-500 hover:text-blue-600 border border-slate-200 hover:border-blue-200 flex items-center justify-center cursor-pointer transition flex-shrink-0">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-            </svg>
-          </button>
-        </div>
+        ${(isActive || isUpcomingInBreak) ? `
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            ${isActive ? `
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-600 text-white shadow-2xs whitespace-nowrap">
+                지금
+              </span>
+            ` : `
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-600 border border-blue-200 whitespace-nowrap">
+                다음
+              </span>
+            `}
+          </div>
+        ` : ''}
       </div>
     `);
 
     if (i === 3 && periodCount >= 4) {
       const isLunchNow = manualSelectedPeriod === null && slot.type === 'lunch';
-      const lunchEndMin = hmToMinutes(state.bellSchedule.lunchEnd);
-      const isLunchDone = manualSelectedPeriod === null && totalMinutes >= lunchEndMin && selectedWeekdayKey === todayKey;
       cardsHtml.push(`
         <div onclick="selectLunchSlot()"
           class="lunch-row px-3 py-2 rounded-xl border ${
             isLunchNow
               ? 'bento-period-active bg-blue-50 border-blue-400'
-              : isLunchDone
-                ? 'bento-period-done opacity-75 bg-[#F8FAFC] border-slate-200/80'
-                : 'bg-[#F8FAFC] border-slate-200/80'
+              : 'bg-[#F8FAFC] border-slate-200/80'
           } flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
           <div class="flex items-center gap-2 min-w-0">
             ${renderSoftIcon('wash', 'grad-blue-cyan', 'w-7 h-7', 14)}
@@ -1106,23 +1093,8 @@ function renderTimetableSection() {
 
 function renderRoutineSection() {
   const tabsContainer = document.getElementById('routineTabsContainer');
-  if (tabsContainer) {
-    tabsContainer.className = 'flex items-center gap-1.5 flex-wrap';
-    tabsContainer.innerHTML = ROUTINE_TABS_META.map(tab => {
-      const isSel = tab.key === activeRoutineTab;
-      return `
-        <button onclick="selectRoutineTab('${tab.key}')"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs md:text-sm font-extrabold cursor-pointer transition whitespace-nowrap ${
-            isSel
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'bg-[#F8FAFC] text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/80'
-          }">
-          ${renderSoftIcon(tab.icon, tab.grad, 'w-6 h-6', 13)}
-          <span class="whitespace-nowrap">${escapeHtml(tab.label)}</span>
-        </button>
-      `;
-    }).join('');
-  }
+  const gridEl = document.getElementById('routineCardsGrid');
+  const hiddenBadge = document.getElementById('routineHiddenBadge');
 
   const currentTabMeta = ROUTINE_TABS_META.find(t => t.key === activeRoutineTab) || ROUTINE_TABS_META[0];
   const routineBoardTitle = document.getElementById('routineBoardTitle');
@@ -1132,6 +1104,38 @@ function renderRoutineSection() {
   }
 
   const tasks = state.routines[activeRoutineTab] || [];
+  const visibleTasks = tasks.filter(t => !t.hidden);
+  const hiddenItemCount = tasks.length - visibleTasks.length;
+
+  if (hiddenBadge) {
+    if (hiddenItemCount > 0) {
+      hiddenBadge.textContent = `숨김 ${hiddenItemCount}개`;
+      hiddenBadge.classList.remove('hidden');
+    } else {
+      hiddenBadge.classList.add('hidden');
+    }
+  }
+
+  if (tabsContainer) {
+    tabsContainer.className = 'flex flex-col gap-1.5';
+    tabsContainer.innerHTML = ROUTINE_TABS_META.map(tab => {
+      const isSel = tab.key === activeRoutineTab;
+      return `
+        <button onclick="selectRoutineTab('${tab.key}'); closeRoutineTabMenu();"
+          class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs md:text-sm font-extrabold cursor-pointer transition whitespace-nowrap ${
+            isSel
+              ? 'bg-blue-600 text-white shadow-xs'
+              : 'bg-[#F8FAFC] text-slate-700 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80'
+          }">
+          <div class="flex items-center gap-2 min-w-0">
+            ${renderSoftIcon(tab.icon, tab.grad, 'w-6 h-6', 13)}
+            <span class="whitespace-nowrap">${escapeHtml(tab.label)}</span>
+          </div>
+          ${isSel ? '<span class="text-xs font-black">✓</span>' : ''}
+        </button>
+      `;
+    }).join('');
+  }
 
   const progressPill = document.getElementById('routineProgressPill');
   if (progressPill) {
@@ -1142,21 +1146,29 @@ function renderRoutineSection() {
     allBanner.classList.add('hidden');
   }
 
-  const gridEl = document.getElementById('routineCardsGrid');
   if (!gridEl) return;
 
-  if (tasks.length === 0) {
+  if (visibleTasks.length === 0) {
+    const emptyTitle = tasks.length > 0 ? '표시 중인 할 일이 없습니다 (모두 숨김)' : '등록된 할 일이 없습니다';
+    const emptyDesc = tasks.length > 0
+      ? '우측 상단 편집 아이콘(✎)에서 표시할 항목을 선택해 주세요'
+      : '우측 상단 편집 아이콘(✎)으로 이 시간대 할 일을 추가해 보세요';
     gridEl.innerHTML = `
-      <div class="col-span-full py-8 text-center rounded-2xl bg-[#F8FAFC] border border-dashed border-slate-200">
-        <div class="inline-block mb-1.5">${renderSoftIcon('sprout', 'grad-mint-blue', 'w-10 h-10', 20)}</div>
-        <div class="text-sm md:text-base font-black text-slate-800 whitespace-nowrap truncate">등록된 할 일이 없습니다</div>
-        <p class="text-xs font-bold text-slate-400 mt-0.5 whitespace-nowrap truncate">[+ 할 일 추가] 버튼으로 이 시간대 루틴을 등록해 보세요</p>
+      <div class="col-span-full py-8 text-center rounded-2xl bg-[#F8FAFC] border border-dashed border-slate-200 flex flex-col items-center justify-center gap-1.5 my-auto">
+        <div class="inline-block mb-1">${renderSoftIcon('sprout', 'grad-mint-blue', 'w-10 h-10', 20)}</div>
+        <div class="text-sm md:text-base font-black text-slate-800 whitespace-nowrap truncate">${emptyTitle}</div>
+        <p class="text-xs font-bold text-slate-400 whitespace-nowrap truncate">${emptyDesc}</p>
+        <button onclick="openRoutineManagerModal()"
+          class="mt-2 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black cursor-pointer transition shadow-2xs">
+          ✎ 할 일 편집 열기
+        </button>
       </div>
     `;
+    requestAnimationFrame(() => fitAllTextsWithoutTruncation());
     return;
   }
 
-  gridEl.innerHTML = tasks.map((task, idx) => {
+  gridEl.innerHTML = visibleTasks.map((task, idx) => {
     const isTodaySpecial = task.repeat === 'today';
     const highlight = task.highlight || 0;
     const highlightClass = highlight === 1 ? 'task-highlight-amber' : highlight === 2 ? 'task-highlight-rose' : '';
@@ -1180,35 +1192,6 @@ function renderRoutineSection() {
             </span>
           ` : ''}
         </div>
-
-        <div class="flex items-center gap-2 flex-shrink-0">
-          <button onclick="event.stopPropagation(); toggleRoutineTaskHighlight('${activeRoutineTab}', '${task.id}')"
-            title="할 일 강조 색상 변경 (일반 → 중요 → 꼭!)"
-            class="px-2.5 h-8 rounded-xl ${
-              task.highlight === 1
-                ? 'bg-amber-500 text-white border-amber-600'
-                : task.highlight === 2
-                ? 'bg-rose-500 text-white border-rose-600'
-                : 'bg-slate-50 hover:bg-amber-50 text-slate-500 hover:text-amber-600 border-slate-200/80'
-            } border flex items-center justify-center gap-1 text-xs font-extrabold cursor-pointer flex-shrink-0 transition whitespace-nowrap">
-            <span>★</span>
-            <span>${task.highlight === 1 ? '중요' : task.highlight === 2 ? '꼭!' : '강조'}</span>
-          </button>
-
-          <button onclick="event.stopPropagation(); openEditRoutineTaskModal('${activeRoutineTab}', '${task.id}')"
-            title="할 일 내용 수정"
-            class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-500 hover:text-blue-600 border border-slate-200/80 flex items-center justify-center cursor-pointer flex-shrink-0 transition">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-            </svg>
-          </button>
-
-          <button onclick="event.stopPropagation(); deleteRoutineTask('${activeRoutineTab}', '${task.id}')"
-            title="삭제"
-            class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/80 flex items-center justify-center text-xs font-bold cursor-pointer flex-shrink-0 transition">
-            ✕
-          </button>
-        </div>
       </div>
     `;
   }).join('');
@@ -1223,6 +1206,92 @@ function toggleRoutineTaskHighlight(tabKey, taskId) {
   playStampSound(item.highlight > 0);
   saveState();
   renderRoutineSection();
+  const managerModal = document.getElementById('routineManagerModal');
+  if (managerModal && !managerModal.classList.contains('hidden')) {
+    renderRoutineManagerModal();
+  }
+}
+
+function toggleRoutineTabMenu(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById('routineTabHamburgerMenu');
+  const btn = document.getElementById('btnRoutineTabHamburger');
+  const iconOpen = document.getElementById('routineHamburgerOpen');
+  const iconClose = document.getElementById('routineHamburgerClose');
+  if (!menu) return;
+  const isOpening = menu.classList.contains('hidden');
+  if (isOpening) closeClockMenu();
+  menu.classList.toggle('hidden', !isOpening);
+  if (btn) btn.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+  if (iconOpen) iconOpen.classList.toggle('hidden', isOpening);
+  if (iconClose) iconClose.classList.toggle('hidden', !isOpening);
+}
+
+function closeRoutineTabMenu() {
+  const menu = document.getElementById('routineTabHamburgerMenu');
+  const btn = document.getElementById('btnRoutineTabHamburger');
+  const iconOpen = document.getElementById('routineHamburgerOpen');
+  const iconClose = document.getElementById('routineHamburgerClose');
+  if (!menu || menu.classList.contains('hidden')) return;
+  menu.classList.add('hidden');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  if (iconOpen) iconOpen.classList.remove('hidden');
+  if (iconClose) iconClose.classList.add('hidden');
+}
+
+function toggleClockMenu(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById('clockHamburgerMenu');
+  const btn = document.getElementById('btnClockHamburger');
+  const iconOpen = document.getElementById('hamburgerIconOpen');
+  const iconClose = document.getElementById('hamburgerIconClose');
+  if (!menu) return;
+  const isOpening = menu.classList.contains('hidden');
+  if (isOpening) closeRoutineTabMenu();
+  menu.classList.toggle('hidden', !isOpening);
+  if (btn) btn.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+  if (iconOpen) iconOpen.classList.toggle('hidden', isOpening);
+  if (iconClose) iconClose.classList.toggle('hidden', !isOpening);
+  if (isOpening) {
+    renderHeroActivityCheckPanel();
+  }
+}
+
+function closeClockMenu() {
+  const menu = document.getElementById('clockHamburgerMenu');
+  const btn = document.getElementById('btnClockHamburger');
+  const iconOpen = document.getElementById('hamburgerIconOpen');
+  const iconClose = document.getElementById('hamburgerIconClose');
+  if (!menu || menu.classList.contains('hidden')) return;
+  menu.classList.add('hidden');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  if (iconOpen) iconOpen.classList.remove('hidden');
+  if (iconClose) iconClose.classList.add('hidden');
+}
+
+function initClockHamburgerMenu() {
+  document.addEventListener('click', (e) => {
+    const clockMenu = document.getElementById('clockHamburgerMenu');
+    const clockBtn = document.getElementById('btnClockHamburger');
+    if (clockMenu && !clockMenu.classList.contains('hidden')) {
+      if (!clockMenu.contains(e.target) && (!clockBtn || !clockBtn.contains(e.target))) {
+        closeClockMenu();
+      }
+    }
+    const routineMenu = document.getElementById('routineTabHamburgerMenu');
+    const routineBtn = document.getElementById('btnRoutineTabHamburger');
+    if (routineMenu && !routineMenu.classList.contains('hidden')) {
+      if (!routineMenu.contains(e.target) && (!routineBtn || !routineBtn.contains(e.target))) {
+        closeRoutineTabMenu();
+      }
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeClockMenu();
+      closeRoutineTabMenu();
+    }
+  });
 }
 
 function escapeHtml(str) {
@@ -1238,8 +1307,7 @@ function fitAllTextsWithoutTruncation() {
     '#currentStatusHeadline',
     '#currentStatusSubline',
     '#routineCardsGrid .bento-tile span.flex-1',
-    '#periodListContainer .bento-tile span.truncate',
-    '#heroIncompleteStudentsList button span.truncate'
+    '#periodListContainer .bento-tile span.truncate'
   ];
 
   const scaleFactors = [0.94, 0.88, 0.82, 0.76, 0.70, 0.64, 0.58, 0.52, 0.46, 0.40];
@@ -1280,6 +1348,23 @@ function fitAllTextsWithoutTruncation() {
       }
     });
   });
+
+  // Ensure enlarged clock fits inside #clockDisplayBox without horizontal overflow
+  const clockBox = document.getElementById('clockDisplayBox');
+  const clockEl = document.getElementById('clockDisplay');
+  if (clockBox && clockEl && clockBox.clientWidth > 0) {
+    clockEl.style.removeProperty('font-size');
+    if (clockBox.scrollWidth > clockBox.clientWidth) {
+      const baseClockSize = parseFloat(window.getComputedStyle(clockEl).fontSize);
+      if (!isNaN(baseClockSize) && baseClockSize > 0) {
+        for (const factor of [0.92, 0.85, 0.78, 0.72, 0.65, 0.58, 0.50]) {
+          const nextSize = Math.max(36, Math.round(baseClockSize * factor));
+          clockEl.style.setProperty('font-size', `${nextSize}px`, 'important');
+          if (clockBox.scrollWidth <= clockBox.clientWidth) break;
+        }
+      }
+    }
+  }
 }
 
 function renderAll() {
@@ -1483,6 +1568,220 @@ function applySubjectSelection(subjId) {
   saveState();
   closeSubjectPickerModal();
   renderAll();
+  const tmModal = document.getElementById('timetableManagerModal');
+  if (tmModal && !tmModal.classList.contains('hidden')) {
+    renderTimetableManagerModal();
+  }
+}
+
+function openTimetableManagerModal() {
+  const modal = document.getElementById('timetableManagerModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  renderTimetableManagerModal();
+}
+
+function closeTimetableManagerModal() {
+  const modal = document.getElementById('timetableManagerModal');
+  if (modal) modal.classList.add('hidden');
+  renderAll();
+}
+
+function selectTimetableManagerDay(dayKey) {
+  selectedWeekdayKey = dayKey;
+  manualSelectedPeriod = null;
+  renderAll();
+  renderTimetableManagerModal();
+}
+
+function setTimetableManagerPeriodCount(count) {
+  if (!state.weeklyTimetable[selectedWeekdayKey]) return;
+  state.weeklyTimetable[selectedWeekdayKey].count = count;
+  saveState();
+  renderAll();
+  renderTimetableManagerModal();
+}
+
+function updateTimetableManagerPeriodSubject(periodIdx, subjId) {
+  const todayKey = getTodayWeekdayKey();
+  const chk = document.getElementById('tmChkSaveToWeekly');
+  const saveToWeekly = (selectedWeekdayKey !== todayKey) || !chk || chk.checked;
+
+  if (saveToWeekly) {
+    state.weeklyTimetable[selectedWeekdayKey].periods[periodIdx] = subjId;
+    if (selectedWeekdayKey === todayKey && state.todayOverrides) {
+      delete state.todayOverrides[periodIdx];
+    }
+  } else {
+    if (!state.todayOverrides) state.todayOverrides = {};
+    state.todayOverrides[periodIdx] = subjId;
+  }
+
+  saveState();
+  renderAll();
+  renderTimetableManagerModal();
+}
+
+function swapTimetableManagerPeriods(index, delta) {
+  const dayConfig = state.weeklyTimetable[selectedWeekdayKey] || state.weeklyTimetable.mon;
+  const periodCount = dayConfig.count || 4;
+  const nextIndex = index + delta;
+  if (nextIndex < 0 || nextIndex >= periodCount) return;
+
+  const subjA = getEffectivePeriodSubjectId(selectedWeekdayKey, index);
+  const subjB = getEffectivePeriodSubjectId(selectedWeekdayKey, nextIndex);
+
+  const todayKey = getTodayWeekdayKey();
+  const chk = document.getElementById('tmChkSaveToWeekly');
+  const saveToWeekly = (selectedWeekdayKey !== todayKey) || !chk || chk.checked;
+
+  if (saveToWeekly) {
+    dayConfig.periods[index] = subjB;
+    dayConfig.periods[nextIndex] = subjA;
+    if (selectedWeekdayKey === todayKey && state.todayOverrides) {
+      delete state.todayOverrides[index];
+      delete state.todayOverrides[nextIndex];
+    }
+  } else {
+    if (!state.todayOverrides) state.todayOverrides = {};
+    state.todayOverrides[index] = subjB;
+    state.todayOverrides[nextIndex] = subjA;
+  }
+
+  saveState();
+  renderAll();
+  renderTimetableManagerModal();
+}
+
+function openSubjectPickerFromTimetableManager(periodIdx) {
+  const tmChk = document.getElementById('tmChkSaveToWeekly');
+  const pickerChk = document.getElementById('chkSaveToWeeklyBase');
+  if (tmChk && pickerChk) {
+    pickerChk.checked = tmChk.checked;
+  }
+  openSubjectPickerModal(periodIdx);
+}
+
+function resetOverridesFromTimetableManager() {
+  state.todayOverrides = {};
+  saveState();
+  renderAll();
+  renderTimetableManagerModal();
+  showToast('기본 시간표로 되돌렸습니다');
+}
+
+function renderTimetableManagerModal() {
+  const todayKey = getTodayWeekdayKey();
+  const dayConfig = state.weeklyTimetable[selectedWeekdayKey] || state.weeklyTimetable.mon;
+  const periodCount = dayConfig.count || 4;
+
+  // 1. Weekday tabs
+  const tabsEl = document.getElementById('timetableManagerWeekdays');
+  if (tabsEl) {
+    tabsEl.innerHTML = WEEKDAYS.map(w => {
+      const isSel = w.key === selectedWeekdayKey;
+      const isToday = w.key === todayKey;
+      return `
+        <button type="button" onclick="selectTimetableManagerDay('${w.key}')"
+          class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition whitespace-nowrap ${
+            isSel
+              ? 'bg-blue-600 text-white shadow-2xs'
+              : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+          }">
+          ${w.label}${isToday ? '·오늘' : ''}
+        </button>
+      `;
+    }).join('');
+  }
+
+  // 2. Period count buttons (4, 5, 6)
+  [4, 5, 6].forEach(c => {
+    const btn = document.getElementById(`tmBtnCount${c}`);
+    if (btn) {
+      btn.className = c === periodCount
+        ? 'px-2.5 py-1 rounded-lg text-xs font-black bg-blue-600 text-white shadow-2xs cursor-pointer transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer transition';
+    }
+  });
+
+  // 3. Reset overrides button
+  const resetBtn = document.getElementById('tmBtnResetOverrides');
+  if (resetBtn) {
+    const hasOverrides = selectedWeekdayKey === todayKey && state.todayOverrides && Object.keys(state.todayOverrides).length > 0;
+    resetBtn.classList.toggle('hidden', !hasOverrides);
+  }
+
+  // 4. Period list
+  const listEl = document.getElementById('timetableManagerList');
+  if (!listEl) return;
+
+  const rowsHtml = [];
+  for (let i = 0; i < periodCount; i++) {
+    const pTime = state.bellSchedule.periods[i] || { num: i + 1, start: '', end: '' };
+    const subjId = getEffectivePeriodSubjectId(selectedWeekdayKey, i);
+    const subj = getSubjectById(subjId);
+    const isOverride = selectedWeekdayKey === todayKey && state.todayOverrides && state.todayOverrides[i] !== undefined;
+
+    const subjectOptions = state.subjects.map(s =>
+      `<option value="${s.id}" ${s.id === subjId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`
+    ).join('');
+
+    rowsHtml.push(`
+      <div class="p-2.5 rounded-2xl bg-white border ${isOverride ? 'border-blue-300 bg-blue-50/30' : 'border-slate-200'} flex items-center justify-between gap-2.5 transition">
+        <div class="flex items-center gap-2.5 flex-1 min-w-0">
+          <!-- Swap up/down -->
+          <div class="flex flex-col gap-0.5 flex-shrink-0">
+            <button type="button" onclick="swapTimetableManagerPeriods(${i}, -1)" ${i === 0 ? 'disabled' : ''}
+              title="앞 교시와 바꾸기"
+              class="w-6 h-4 rounded bg-slate-100 hover:bg-blue-100 disabled:opacity-30 text-slate-600 text-[9px] font-black flex items-center justify-center cursor-pointer disabled:cursor-default">▲</button>
+            <button type="button" onclick="swapTimetableManagerPeriods(${i}, 1)" ${i === periodCount - 1 ? 'disabled' : ''}
+              title="다음 교시와 바꾸기"
+              class="w-6 h-4 rounded bg-slate-100 hover:bg-blue-100 disabled:opacity-30 text-slate-600 text-[9px] font-black flex items-center justify-center cursor-pointer disabled:cursor-default">▼</button>
+          </div>
+
+          <!-- Period badge + time -->
+          <div class="flex flex-col items-center justify-center px-2.5 py-1 rounded-xl bg-[#F3F7FC] border border-slate-200/80 flex-shrink-0 min-w-[68px]">
+            <span class="text-xs font-black text-slate-800 whitespace-nowrap">${i + 1}교시</span>
+            <span class="text-[10px] font-bold text-slate-400 tabular-nums whitespace-nowrap">${pTime.start}~${pTime.end}</span>
+          </div>
+
+          <!-- Subject icon preview -->
+          <div class="flex-shrink-0">${renderSoftIcon(subj.icon, subj.grad, 'w-9 h-9', 18)}</div>
+
+          <!-- Subject dropdown -->
+          <select onchange="updateTimetableManagerPeriodSubject(${i}, this.value)"
+            class="flex-1 min-w-[110px] px-3 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 focus:border-blue-400 text-sm font-black text-slate-900 outline-none cursor-pointer">
+            ${subjectOptions}
+          </select>
+
+          ${isOverride ? `
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-700 border border-blue-200 whitespace-nowrap flex-shrink-0">
+              오늘 임시
+            </span>
+          ` : ''}
+        </div>
+
+        <button type="button" onclick="openSubjectPickerFromTimetableManager(${i})"
+          class="px-2.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-extrabold cursor-pointer transition whitespace-nowrap flex-shrink-0">
+          🎨 아이콘 선택
+        </button>
+      </div>
+    `);
+
+    if (i === 3 && periodCount >= 4) {
+      rowsHtml.push(`
+        <div class="px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-dashed border-slate-200 flex items-center justify-between text-xs font-bold text-slate-500">
+          <div class="flex items-center gap-1.5">
+            ${renderSoftIcon('wash', 'grad-blue-cyan', 'w-6 h-6', 12)}
+            <span class="font-black text-slate-700">점심시간</span>
+          </div>
+          <span class="tabular-nums font-extrabold text-slate-400">${state.bellSchedule.lunchStart} ~ ${state.bellSchedule.lunchEnd}</span>
+        </div>
+      `);
+    }
+  }
+
+  listEl.innerHTML = rowsHtml.join('');
 }
 
 function openQuickAddTaskModal() {
@@ -1653,6 +1952,434 @@ function saveEditedRoutineTask() {
   closeEditRoutineTaskModal();
   renderRoutineSection();
   showToast('할 일이 수정되었습니다');
+}
+
+const ROUTINE_ICON_OPTIONS = [
+  { value: 'bag',      label: '가방/정리' },
+  { value: 'notebook', label: '알림장/노트' },
+  { value: 'submit',   label: '숙제 제출' },
+  { value: 'milk',     label: '우유/간식' },
+  { value: 'water',    label: '물 마시기' },
+  { value: 'wash',     label: '손 씻기' },
+  { value: 'restroom', label: '화장실' },
+  { value: 'book',     label: '책/독서' },
+  { value: 'pencil',   label: '연필/준비물' },
+  { value: 'clean',    label: '청소/정돈' },
+  { value: 'chair',    label: '의자 넣기' },
+  { value: 'coat',     label: '외투/소지품' },
+  { value: 'letter',   label: '안내장/편지' },
+  { value: 'calendar', label: '시간표/달력' },
+  { value: 'shield',   label: '안전/약속' },
+  { value: 'heart',    label: '인사/배려' },
+  { value: 'star',     label: '약속/별' }
+];
+
+let routineManagerTab = 'morning';
+
+function openRoutineManagerModal(focusTaskId = null) {
+  routineManagerTab = activeRoutineTab || 'morning';
+  const modal = document.getElementById('routineManagerModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  renderRoutineManagerModal();
+
+  if (focusTaskId) {
+    setTimeout(() => {
+      const inp = document.querySelector(`#routineManagerList input[data-task-id="${focusTaskId}"]`);
+      if (inp) {
+        inp.focus();
+        inp.select();
+        inp.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    }, 60);
+  }
+}
+
+function closeRoutineManagerModal() {
+  const modal = document.getElementById('routineManagerModal');
+  if (modal) modal.classList.add('hidden');
+  renderRoutineSection();
+}
+
+function selectRoutineManagerTab(tabKey) {
+  routineManagerTab = tabKey;
+  if (tabKey !== 'all') {
+    activeRoutineTab = tabKey;
+    state.autoTimeSync = false;
+    saveState();
+    renderRoutineSection();
+  }
+  renderRoutineManagerModal();
+}
+
+function renderManagerTaskRow(tabKey, task, idx, totalLen) {
+  const isHidden = !!task.hidden;
+  const hl = task.highlight || 0;
+  const iconOptsHtml = ROUTINE_ICON_OPTIONS.map(opt =>
+    `<option value="${opt.value}" ${(task.icon || 'star') === opt.value ? 'selected' : ''}>${opt.label}</option>`
+  ).join('');
+
+  return `
+    <div class="p-2.5 rounded-2xl border ${
+      isHidden
+        ? 'bg-slate-50/90 border-slate-200 opacity-65'
+        : hl === 1
+        ? 'bg-amber-50/70 border-amber-300'
+        : hl === 2
+        ? 'bg-rose-50/70 border-rose-300'
+        : 'bg-white border-slate-200'
+    } flex flex-col lg:flex-row lg:items-center gap-2 transition">
+      <div class="flex items-center gap-2 flex-1 min-w-0">
+        <!-- Order controls -->
+        <div class="flex flex-col gap-0.5 flex-shrink-0">
+          <button type="button" onclick="moveRoutineTaskOrder('${tabKey}', ${idx}, -1)" ${idx === 0 ? 'disabled' : ''}
+            title="위로 이동"
+            class="w-6 h-4 rounded bg-slate-100 hover:bg-blue-100 disabled:opacity-30 text-slate-600 text-[9px] font-black flex items-center justify-center cursor-pointer disabled:cursor-default">▲</button>
+          <button type="button" onclick="moveRoutineTaskOrder('${tabKey}', ${idx}, 1)" ${idx === totalLen - 1 ? 'disabled' : ''}
+            title="아래로 이동"
+            class="w-6 h-4 rounded bg-slate-100 hover:bg-blue-100 disabled:opacity-30 text-slate-600 text-[9px] font-black flex items-center justify-center cursor-pointer disabled:cursor-default">▼</button>
+        </div>
+
+        <!-- Icon preview & selector -->
+        <div class="flex-shrink-0">${renderSoftIcon(task.icon || 'star', task.grad || 'grad-purple-blue', 'w-8 h-8', 16)}</div>
+        <select onchange="updateRoutineTaskField('${tabKey}', '${task.id}', 'icon', this.value)"
+          class="px-2 py-1.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-extrabold text-slate-700 flex-shrink-0">
+          ${iconOptsHtml}
+        </select>
+
+        <!-- Inline title edit -->
+        <input type="text" data-task-id="${task.id}" value="${escapeHtml(task.title)}"
+          onchange="updateRoutineTaskField('${tabKey}', '${task.id}', 'title', this.value)"
+          oninput="updateRoutineTaskTitleLive('${tabKey}', '${task.id}', this.value)"
+          class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 focus:border-blue-400 text-sm font-extrabold text-slate-900 outline-none ${isHidden ? 'line-through text-slate-400' : ''}" />
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-shrink-0 flex-wrap justify-end">
+        <!-- Repeat selector -->
+        <select onchange="updateRoutineTaskField('${tabKey}', '${task.id}', 'repeat', this.value)"
+          class="px-2 py-1 rounded-xl bg-[#F8FAFC] border border-slate-200 text-[11px] font-extrabold text-slate-700">
+          <option value="daily" ${(task.repeat || 'daily') === 'daily' ? 'selected' : ''}>매일</option>
+          <option value="today" ${task.repeat === 'today' ? 'selected' : ''}>오늘만</option>
+        </select>
+
+        <!-- Highlight selector: 일반 / 중요 / 꼭! -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200/90" title="강조 수준 선택">
+          <button type="button" onclick="setRoutineTaskHighlight('${tabKey}', '${task.id}', 0)"
+            class="px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+              hl === 0 ? 'bg-white text-slate-800 shadow-2xs' : 'text-slate-500 hover:text-slate-700'
+            }">일반</button>
+          <button type="button" onclick="setRoutineTaskHighlight('${tabKey}', '${task.id}', 1)"
+            class="px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+              hl === 1 ? 'bg-amber-500 text-white shadow-2xs' : 'text-slate-500 hover:text-amber-700'
+            }">★ 중요</button>
+          <button type="button" onclick="setRoutineTaskHighlight('${tabKey}', '${task.id}', 2)"
+            class="px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+              hl === 2 ? 'bg-rose-500 text-white shadow-2xs' : 'text-slate-500 hover:text-rose-700'
+            }">★ 꼭!</button>
+        </div>
+
+        <!-- Show / Hide segmented selector -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200/90" title="메인 화면 표시/숨김 선택">
+          <button type="button" onclick="setRoutineTaskHidden('${tabKey}', '${task.id}', false)"
+            class="px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+              !isHidden ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-500 hover:text-emerald-700'
+            }">👁️ 표시</button>
+          <button type="button" onclick="setRoutineTaskHidden('${tabKey}', '${task.id}', true)"
+            class="px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+              isHidden ? 'bg-slate-700 text-white shadow-2xs' : 'text-slate-500 hover:text-slate-700'
+            }">🙈 숨김</button>
+        </div>
+
+        <!-- Delete -->
+        <button type="button" onclick="deleteRoutineTaskFromManager('${tabKey}', '${task.id}')"
+          title="할 일 삭제"
+          class="w-7 h-7 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 flex items-center justify-center text-xs font-bold cursor-pointer transition">
+          ✕
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderRoutineManagerModal() {
+  // 1. Render time-slot tabs (including '전체 시간대')
+  const tabsEl = document.getElementById('routineManagerTabs');
+  if (tabsEl) {
+    const allTabBtn = `
+      <button onclick="selectRoutineManagerTab('all')"
+        class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black cursor-pointer transition whitespace-nowrap ${
+          routineManagerTab === 'all'
+            ? 'bg-slate-900 text-white shadow-2xs'
+            : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+        }">
+        <span>📋</span>
+        <span>전체 시간대</span>
+      </button>
+    `;
+    const slotBtns = ROUTINE_TABS_META.map(tab => {
+      const isSel = tab.key === routineManagerTab;
+      return `
+        <button onclick="selectRoutineManagerTab('${tab.key}')"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition whitespace-nowrap ${
+            isSel
+              ? 'bg-blue-600 text-white shadow-2xs'
+              : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+          }">
+          ${renderSoftIcon(tab.icon, tab.grad, 'w-5 h-5', 11)}
+          <span>${escapeHtml(tab.label)}</span>
+        </button>
+      `;
+    }).join('');
+    tabsEl.innerHTML = allTabBtn + slotBtns;
+  }
+
+  // Sync Quick Add target tab dropdown
+  const newTabSel = document.getElementById('managerNewTabSelect');
+  if (newTabSel && routineManagerTab !== 'all') {
+    newTabSel.value = routineManagerTab;
+  }
+
+  // 2. Render editable task list (single tab or all tabs)
+  const headingEl = document.getElementById('routineManagerTabHeading');
+  const countEl = document.getElementById('routineManagerCountBadge');
+  const listEl = document.getElementById('routineManagerList');
+
+  if (routineManagerTab === 'all') {
+    let totalVisible = 0;
+    let totalHidden = 0;
+    const sectionsHtml = ROUTINE_TABS_META.map(tab => {
+      const tasks = state.routines[tab.key] || [];
+      const hCount = tasks.filter(t => !!t.hidden).length;
+      const vCount = tasks.length - hCount;
+      totalVisible += vCount;
+      totalHidden += hCount;
+
+      const rowsHtml = tasks.length === 0
+        ? `<div class="py-3 text-center rounded-xl bg-[#F8FAFC] border border-dashed border-slate-200 text-xs font-bold text-slate-400">등록된 할 일이 없습니다</div>`
+        : tasks.map((t, idx) => renderManagerTaskRow(tab.key, t, idx, tasks.length)).join('');
+
+      return `
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-1.5">
+              ${renderSoftIcon(tab.icon, tab.grad, 'w-5 h-5', 11)}
+              <span class="text-xs font-black text-slate-800">${escapeHtml(tab.label)} 우리가 할 일</span>
+            </div>
+            <span class="text-[11px] font-bold text-slate-400">표시 ${vCount} · 숨김 ${hCount}</span>
+          </div>
+          <div class="flex flex-col gap-1.5">${rowsHtml}</div>
+        </div>
+      `;
+    }).join('');
+
+    if (headingEl) headingEl.textContent = '전체 시간대 우리가 할 일 목록';
+    if (countEl) countEl.textContent = `전체 표시 ${totalVisible}개 · 숨김 ${totalHidden}개`;
+    if (listEl) listEl.innerHTML = sectionsHtml;
+  } else {
+    const tabMeta = ROUTINE_TABS_META.find(t => t.key === routineManagerTab) || ROUTINE_TABS_META[0];
+    const tasks = state.routines[routineManagerTab] || [];
+    const hiddenCount = tasks.filter(t => !!t.hidden).length;
+    const visibleCount = tasks.length - hiddenCount;
+
+    if (headingEl) headingEl.textContent = `${tabMeta.label} 우리가 할 일 목록`;
+    if (countEl) countEl.textContent = `표시 ${visibleCount}개 · 숨김 ${hiddenCount}개`;
+
+    if (listEl) {
+      if (tasks.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-6 text-center rounded-2xl bg-[#F8FAFC] border border-dashed border-slate-200 text-xs font-bold text-slate-400">
+            등록된 할 일이 없습니다. 아래에서 새 할 일을 추가해 보세요.
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = tasks.map((task, idx) => renderManagerTaskRow(routineManagerTab, task, idx, tasks.length)).join('');
+      }
+    }
+  }
+
+  // 3. Render preset chips inside manager
+  const presetsGrid = document.getElementById('managerPresetsGrid');
+  if (presetsGrid) {
+    presetsGrid.innerHTML = FREQUENT_TASK_PRESETS.map((p, idx) => `
+      <button type="button" onclick="addPresetFromRoutineManager(${idx})"
+        class="p-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 flex items-center gap-1.5 text-left text-xs font-extrabold text-slate-800 cursor-pointer transition whitespace-nowrap truncate">
+        ${renderSoftIcon(p.icon, p.grad, 'w-6 h-6', 12)}
+        <span class="whitespace-nowrap truncate flex-1">${escapeHtml(p.title)}</span>
+      </button>
+    `).join('');
+  }
+}
+
+function toggleManagerPresetsDrawer() {
+  const drawer = document.getElementById('managerPresetsDrawer');
+  if (drawer) drawer.classList.toggle('hidden');
+}
+
+function updateRoutineTaskTitleLive(tabKey, taskId, val) {
+  const list = state.routines[tabKey] || [];
+  const task = list.find(t => t.id === taskId);
+  if (!task) return;
+  const trimmed = val.trim();
+  if (!trimmed) return;
+  task.title = trimmed;
+  saveState();
+  renderRoutineSection();
+}
+
+function updateRoutineTaskField(tabKey, taskId, field, value) {
+  const list = state.routines[tabKey] || [];
+  const task = list.find(t => t.id === taskId);
+  if (!task) return;
+
+  if (field === 'title') {
+    const trimmed = String(value || '').trim();
+    if (!trimmed) {
+      showToast('할 일 내용은 비워둘 수 없습니다');
+      renderRoutineManagerModal();
+      return;
+    }
+    task.title = trimmed;
+  } else if (field === 'icon') {
+    task.icon = value;
+    task.grad = ICON_DEFAULT_GRAD[value] || task.grad || 'grad-purple-blue';
+  } else if (field === 'repeat') {
+    task.repeat = value;
+  }
+
+  saveState();
+  renderRoutineSection();
+  if (field !== 'title') {
+    renderRoutineManagerModal();
+  }
+}
+
+function setRoutineTaskHighlight(tabKey, taskId, level) {
+  const list = state.routines[tabKey] || [];
+  const task = list.find(t => t.id === taskId);
+  if (!task) return;
+  task.highlight = level;
+  playStampSound(level > 0);
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+}
+
+function setRoutineTaskHidden(tabKey, taskId, isHidden) {
+  const list = state.routines[tabKey] || [];
+  const task = list.find(t => t.id === taskId);
+  if (!task) return;
+  if (!!task.hidden === !!isHidden) return;
+  task.hidden = !!isHidden;
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+  showToast(task.hidden ? `'${task.title}' 항목을 숨겼습니다` : `'${task.title}' 항목을 표시합니다`);
+}
+
+function toggleRoutineTaskHidden(tabKey, taskId) {
+  const list = state.routines[tabKey] || [];
+  const task = list.find(t => t.id === taskId);
+  if (!task) return;
+  setRoutineTaskHidden(tabKey, taskId, !task.hidden);
+}
+
+function setAllManagerTasksHidden(isHidden) {
+  const targetTabs = routineManagerTab === 'all'
+    ? ROUTINE_TABS_META.map(t => t.key)
+    : [routineManagerTab];
+
+  targetTabs.forEach(tabKey => {
+    (state.routines[tabKey] || []).forEach(t => {
+      t.hidden = !!isHidden;
+    });
+  });
+
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+  showToast(isHidden ? '선택한 시간대 할 일을 모두 숨겼습니다' : '선택한 시간대 할 일을 모두 표시합니다');
+}
+
+function moveRoutineTaskOrder(tabKey, index, delta) {
+  const list = state.routines[tabKey] || [];
+  const nextIndex = index + delta;
+  if (nextIndex < 0 || nextIndex >= list.length) return;
+  const [moved] = list.splice(index, 1);
+  list.splice(nextIndex, 0, moved);
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+}
+
+function deleteRoutineTaskFromManager(tabKey, taskId) {
+  state.routines[tabKey] = (state.routines[tabKey] || []).filter(t => t.id !== taskId);
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+  showToast('할 일이 삭제되었습니다');
+}
+
+function addTaskFromRoutineManager() {
+  const tabSel = document.getElementById('managerNewTabSelect');
+  const iconSel = document.getElementById('managerNewIconSelect');
+  const repSel = document.getElementById('managerNewRepeatSelect');
+  const titleInp = document.getElementById('managerNewTitleInput');
+
+  const title = titleInp ? titleInp.value.trim() : '';
+  if (!title) {
+    showToast('할 일 내용을 입력해 주세요');
+    return;
+  }
+  const targetTab = (tabSel && tabSel.value) ? tabSel.value : (routineManagerTab === 'all' ? activeRoutineTab : routineManagerTab);
+  const icon = iconSel ? iconSel.value : 'star';
+  const repeat = repSel ? repSel.value : 'daily';
+  const grad = ICON_DEFAULT_GRAD[icon] || 'grad-purple-blue';
+
+  if (!state.routines[targetTab]) state.routines[targetTab] = [];
+  state.routines[targetTab].push({
+    id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    icon,
+    grad,
+    title,
+    repeat,
+    done: false,
+    hidden: false,
+    highlight: 0
+  });
+
+  if (titleInp) titleInp.value = '';
+  activeRoutineTab = targetTab;
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+  showToast('새 할 일이 추가되었습니다');
+}
+
+function addPresetFromRoutineManager(presetIdx) {
+  const p = FREQUENT_TASK_PRESETS[presetIdx];
+  if (!p) return;
+  const tabSel = document.getElementById('managerNewTabSelect');
+  const repSel = document.getElementById('managerNewRepeatSelect');
+  const targetTab = (tabSel && tabSel.value) ? tabSel.value : (routineManagerTab === 'all' ? activeRoutineTab : routineManagerTab);
+  const repeat = repSel ? repSel.value : 'daily';
+
+  if (!state.routines[targetTab]) state.routines[targetTab] = [];
+  state.routines[targetTab].push({
+    id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    icon: p.icon,
+    grad: p.grad,
+    title: p.title,
+    repeat,
+    done: false,
+    hidden: false,
+    highlight: 0
+  });
+
+  activeRoutineTab = targetTab;
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+  showToast(`'${p.title}' 할 일이 추가되었습니다`);
 }
 
 function openSettingsModal(initialTab = 'timetable') {
@@ -2729,75 +3456,27 @@ function renderStudentCheckGrid() {
 }
 
 function renderHeroActivityCheckPanel() {
-  const panel = document.getElementById('heroActivityCheckPanel');
-  if (!panel) return;
   ensureActiveCheckCategoryValid();
 
-  // 1. Render pills
-  const pillsEl = document.getElementById('heroCheckCategoryPills');
-  const categories = state.checkCategories || [];
-  if (pillsEl) {
-    pillsEl.innerHTML = categories.map(c => {
-      const isSel = c.id === activeStudentCheckCategory;
-      return `
-        <button onclick="switchCheckCategory('${c.id}')"
-          class="px-2 py-0.5 rounded-lg text-xs font-black transition cursor-pointer whitespace-nowrap ${
-            isSel
-              ? 'bg-indigo-600 text-white shadow-2xs'
-              : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
-          }">
-          <span>${c.icon ? c.icon + ' ' : ''}${escapeHtml(c.label)}</span>
-        </button>
-      `;
-    }).join('');
-  }
-
-  // 2. Calculate incomplete students
   const students = state.students || [];
   const checks = (state.studentChecks && state.studentChecks[activeStudentCheckCategory]) || {};
   const incompleteList = students.filter(s => (checks[s.id] || 0) !== 1);
   const total = students.length;
 
-  // 3. Update count badge
-  const badgeEl = document.getElementById('heroIncompleteCountBadge');
-  if (badgeEl) {
+  // Update live badge in clock hamburger menu
+  const menuBadge = document.getElementById('menuCheckIncompleteBadge');
+  if (menuBadge) {
     if (incompleteList.length === 0 && total > 0) {
-      badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap';
-      badgeEl.textContent = `전원 완료! (${total}명)`;
+      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap';
+      menuBadge.textContent = '전원 완료!';
     } else {
-      badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-50 text-rose-600 border border-rose-200 whitespace-nowrap';
-      badgeEl.textContent = `미완료 ${incompleteList.length}명 / ${total}명`;
+      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-50 text-rose-600 border border-rose-200 whitespace-nowrap';
+      menuBadge.textContent = `미완료 ${incompleteList.length}명`;
     }
   }
 
-  // 4. Update incomplete student badge list (max 20 students in 10-col grid)
-  const listEl = document.getElementById('heroIncompleteStudentsList');
-  if (listEl) {
-    if (incompleteList.length === 0 && total > 0) {
-      listEl.innerHTML = `
-        <div class="col-span-full py-1.5 px-3 rounded-xl bg-blue-50/90 border border-blue-200 text-center text-xs md:text-sm font-extrabold text-blue-700 whitespace-nowrap">
-          🎉 모든 친구들이 활동을 완료했어요! 참 잘했어요!
-        </div>
-      `;
-    } else if (total === 0) {
-      listEl.innerHTML = `
-        <div class="col-span-full py-1 text-center text-xs font-bold text-slate-400 whitespace-nowrap">
-          등록된 학생이 없습니다
-        </div>
-      `;
-    } else {
-      const displayList = incompleteList.slice(0, 20);
-      listEl.innerHTML = displayList.map(s => `
-        <button onclick="quickCompleteStudentFromHero('${s.id}')"
-          title="${s.num}번 ${escapeHtml(s.name)} — 클릭 시 완료 처리"
-          class="w-full py-1 px-1 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-black text-slate-800 hover:text-blue-700 cursor-pointer transition flex items-center justify-center gap-0.5 whitespace-nowrap truncate shadow-2xs">
-          <span class="text-[10px] font-extrabold text-blue-600 flex-shrink-0">${s.num}.</span>
-          <span class="truncate">${escapeHtml(s.name)}</span>
-        </button>
-      `).join('');
-    }
-  }
-  requestAnimationFrame(() => fitAllTextsWithoutTruncation());
+  const panel = document.getElementById('heroActivityCheckPanel');
+  if (!panel) return;
 }
 
 function renderRosterIndividualList() {
@@ -3660,6 +4339,147 @@ function initTimerWindowDragAndResize() {
   }
 }
 
+function initStudentCheckWindowDragAndResize() {
+  const win = document.getElementById('studentCheckWindow');
+  const dragHeader = document.getElementById('studentCheckDragHeader');
+  const resizeHandle = document.getElementById('studentCheckResizeHandle');
+
+  if (dragHeader && win) {
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let initialLeft = 0;
+    let initialTop = 0;
+
+    const onDragStart = (e) => {
+      if (e.target.closest('button') || e.target.closest('input')) return;
+      isDragging = true;
+      const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+      const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+      startX = clientX;
+      startY = clientY;
+
+      const rect = win.getBoundingClientRect();
+      win.style.transform = 'none';
+      win.style.left = `${rect.left}px`;
+      win.style.top = `${rect.top}px`;
+      initialLeft = rect.left;
+      initialTop = rect.top;
+
+      document.addEventListener('mousemove', onDragMove);
+      document.addEventListener('mouseup', onDragEnd);
+      document.addEventListener('touchmove', onDragMove, { passive: false });
+      document.addEventListener('touchend', onDragEnd);
+      if (e.cancelable) e.preventDefault();
+    };
+
+    const onDragMove = (e) => {
+      if (!isDragging) return;
+      const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+      const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+      const dx = clientX - startX;
+      const dy = clientY - startY;
+
+      const maxLeft = Math.max(10, window.innerWidth - win.offsetWidth - 10);
+      const maxTop = Math.max(10, window.innerHeight - win.offsetHeight - 10);
+
+      win.style.left = `${Math.max(10, Math.min(maxLeft, initialLeft + dx))}px`;
+      win.style.top = `${Math.max(10, Math.min(maxTop, initialTop + dy))}px`;
+      if (e.cancelable) e.preventDefault();
+    };
+
+    const onDragEnd = () => {
+      isDragging = false;
+      document.removeEventListener('mousemove', onDragMove);
+      document.removeEventListener('mouseup', onDragEnd);
+      document.removeEventListener('touchmove', onDragMove);
+      document.removeEventListener('touchend', onDragEnd);
+    };
+
+    dragHeader.addEventListener('mousedown', onDragStart);
+    dragHeader.addEventListener('touchstart', onDragStart, { passive: false });
+  }
+
+  if (resizeHandle && win) {
+    let isResizing = false;
+    let startX = 0;
+    let startY = 0;
+    let initialW = 0;
+    let initialH = 0;
+
+    const onResizeStart = (e) => {
+      isResizing = true;
+      const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+      const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+      startX = clientX;
+      startY = clientY;
+
+      const rect = win.getBoundingClientRect();
+      if (win.style.transform && win.style.transform !== 'none') {
+        win.style.transform = 'none';
+        win.style.left = `${rect.left}px`;
+        win.style.top = `${rect.top}px`;
+      }
+      initialW = win.offsetWidth;
+      initialH = win.offsetHeight;
+
+      document.addEventListener('mousemove', onResizeMove);
+      document.addEventListener('mouseup', onResizeEnd);
+      document.addEventListener('touchmove', onResizeMove, { passive: false });
+      document.addEventListener('touchend', onResizeEnd);
+      if (e.cancelable) e.preventDefault();
+    };
+
+    const onResizeMove = (e) => {
+      if (!isResizing) return;
+      const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+      const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+      const dw = clientX - startX;
+      const dh = clientY - startY;
+
+      const minW = 360;
+      const maxW = Math.round(window.innerWidth * 0.96);
+      const minH = 360;
+      const maxH = Math.round(window.innerHeight * 0.92);
+
+      win.style.width = `${Math.max(minW, Math.min(maxW, initialW + dw))}px`;
+      win.style.height = `${Math.max(minH, Math.min(maxH, initialH + dh))}px`;
+      if (e.cancelable) e.preventDefault();
+    };
+
+    const onResizeEnd = () => {
+      isResizing = false;
+      document.removeEventListener('mousemove', onResizeMove);
+      document.removeEventListener('mouseup', onResizeEnd);
+      document.removeEventListener('touchmove', onResizeMove);
+      document.removeEventListener('touchend', onResizeEnd);
+    };
+
+    resizeHandle.addEventListener('mousedown', onResizeStart);
+    resizeHandle.addEventListener('touchstart', onResizeStart, { passive: false });
+  }
+
+  // Backdrop click to close routine manager popup
+  const routineModal = document.getElementById('routineManagerModal');
+  if (routineModal) {
+    routineModal.addEventListener('click', (e) => {
+      if (e.target === routineModal) {
+        closeRoutineManagerModal();
+      }
+    });
+  }
+
+  // Backdrop click to close timetable manager popup
+  const timetableModal = document.getElementById('timetableManagerModal');
+  if (timetableModal) {
+    timetableModal.addEventListener('click', (e) => {
+      if (e.target === timetableModal) {
+        closeTimetableManagerModal();
+      }
+    });
+  }
+}
+
 function initBoard() {
   initAudioUnlock();
   renderStaticIcons();
@@ -3667,6 +4487,8 @@ function initBoard() {
   activeRoutineTab = initialSlot.routineTab;
   renderAll();
   initTimerWindowDragAndResize();
+  initStudentCheckWindowDragAndResize();
+  initClockHamburgerMenu();
   window.addEventListener('resize', () => {
     requestAnimationFrame(() => fitAllTextsWithoutTruncation());
   });

@@ -274,8 +274,8 @@ body {
 }
 
 #remainingTimeText {
-  font-size: clamp(1rem, 1.3vw + 0.15rem, 1.45rem) !important;
-  line-height: 1.4 !important;
+  font-size: clamp(0.95rem, 1.15vw + 0.1rem, 1.3rem) !important;
+  line-height: 1.35 !important;
   padding: 1px 0 !important;
 }
 
@@ -290,31 +290,40 @@ body {
   height: clamp(1.5rem, 1.9vw, 2.1rem) !important;
 }
 
-/* ================= ULTRA-LARGE CLOCK ================= */
+/* ================= ULTRA-LARGE CLOCK & HAMBURGER MENU ================= */
+#clockSidebarCard,
+#routineTodoCard {
+  overflow: visible !important;
+}
+
+#clockDisplayBox {
+  min-height: clamp(5.8rem, 10.5vh, 8.6rem);
+}
+
 #clockDisplay {
-  font-size: clamp(2.8rem, 4.4vw + 0.4rem, 5.2rem) !important;
-  line-height: 1.08 !important;
-  letter-spacing: -0.04em !important;
-  padding: 0.04em 0 !important;
+  font-size: clamp(4.4rem, 6.8vw + 0.4rem, 8.2rem) !important;
+  line-height: 1.02 !important;
+  letter-spacing: -0.045em !important;
+  padding: 0.02em 0 !important;
 }
 
 #ampmDisplay {
-  font-size: clamp(1rem, 1.2vw + 0.1rem, 1.45rem) !important;
-  line-height: 1.3 !important;
+  font-size: clamp(0.95rem, 1.15vw + 0.1rem, 1.4rem) !important;
+  line-height: 1.2 !important;
 }
 
 #secondsDisplay {
-  font-size: clamp(1.15rem, 1.45vw + 0.15rem, 1.8rem) !important;
-  line-height: 1.3 !important;
+  font-size: clamp(1.35rem, 1.8vw + 0.15rem, 2.3rem) !important;
+  line-height: 1.1 !important;
 }
 
 #dateDisplay {
-  font-size: clamp(1.05rem, 1.25vw + 0.15rem, 1.5rem) !important;
+  font-size: clamp(1.0rem, 1.15vw + 0.12rem, 1.42rem) !important;
   line-height: 1.35 !important;
 }
 
 #dayOfWeekBadge {
-  font-size: clamp(0.82rem, 0.95vw + 0.08rem, 1.1rem) !important;
+  font-size: clamp(0.78rem, 0.9vw + 0.06rem, 1.05rem) !important;
   line-height: 1.3 !important;
 }
 
@@ -329,17 +338,11 @@ body {
   line-height: 1.35 !important;
 }
 
-/* ================= ROUTINE TABS PILL BAR ================= */
+/* ================= ROUTINE TABS HAMBURGER LIST ================= */
 #routineTabsContainer {
   display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-#routineTabsContainer::-webkit-scrollbar {
-  display: none;
+  flex-direction: column;
+  gap: 0.375rem;
 }
 
 #routineTabsContainer .bento-tile {
@@ -608,7 +611,7 @@ body {
   <div id="app" class="w-full flex flex-col justify-between overflow-hidden">
 
     <!-- Toast Notification -->
-    <div id="toastBanner" class="hidden fixed top-4 right-4 z-50 px-4 py-2.5 rounded-2xl bg-blue-600 text-white font-bold text-sm shadow-xl border border-blue-400 whitespace-nowrap truncate">
+    <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-2xl bg-blue-600 text-white font-bold text-sm shadow-xl border border-blue-400 whitespace-nowrap truncate">
       알림 메시지
     </div>
 
@@ -619,7 +622,7 @@ body {
       <main class="lg:col-span-8 flex flex-col min-h-0 h-full" style="gap: clamp(0.9rem, 1.6vw, 1.5rem);">
 
         <!-- Top Hero Card (현재 시간 핵심 정보 크게 표시) -->
-        <section id="heroScheduleCard" class="bento-card hero-card-pad bg-gradient-to-br from-[#EFF6FF] via-white to-[#F8FAFC] border-blue-200 flex-[4.5] min-h-0 flex flex-col justify-between gap-1.5 overflow-hidden">
+        <section id="heroScheduleCard" class="bento-card hero-card-pad bg-gradient-to-br from-[#EFF6FF] via-white to-[#F8FAFC] border-blue-200 flex-[3.4] min-h-0 flex flex-col justify-between gap-2 overflow-hidden">
           <!-- Top status bar (single-line) -->
           <div class="flex items-center justify-between gap-3 whitespace-nowrap py-0.5 flex-shrink-0">
             <div class="flex items-center gap-2 min-w-0">
@@ -630,6 +633,9 @@ body {
               <span id="currentSlotTimeRange" class="text-xs md:text-sm font-bold text-slate-500 tabular-nums whitespace-nowrap truncate">
                 09:00 ~ 09:40
               </span>
+            </div>
+
+            <div class="flex items-center gap-2 flex-shrink-0">
               <button id="btnPreAlertToggle" onclick="togglePreClassAlert()"
                 class="cursor-pointer px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-amber-500 text-white shadow-2xs whitespace-nowrap flex-shrink-0 flex items-center gap-1 transition">
                 <span>🔔</span>
@@ -640,18 +646,10 @@ body {
                 알림 미리보기
               </button>
             </div>
-
-            <div class="flex items-center gap-2.5 flex-shrink-0">
-              <span class="text-xs font-extrabold text-slate-400 whitespace-nowrap">남은 시간</span>
-              <span id="remainingTimeText" class="text-sm md:text-base font-black text-blue-600 tabular-nums whitespace-nowrap">24분 15초</span>
-              <div class="w-24 sm:w-36 h-2.5 rounded-full bg-blue-100 overflow-hidden flex-shrink-0">
-                <div id="timerBarFill" class="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500" style="width: 65%;"></div>
-              </div>
-            </div>
           </div>
 
           <!-- Main Hero content: Circular SVG Progress + Icon + Headlines -->
-          <div class="flex items-center gap-4 xl:gap-5 py-0.5 flex-shrink-0">
+          <div class="flex items-center gap-4 xl:gap-5 py-1 my-auto flex-shrink-0">
             <!-- Circular SVG Progress wrapping #currentStatusIconSlot -->
             <div class="relative w-18 h-18 md:w-20 md:h-20 xl:w-22 xl:h-22 flex-shrink-0 flex items-center justify-center">
               <svg class="w-18 h-18 md:w-20 md:h-20 xl:w-22 xl:h-22 -rotate-90" viewBox="0 0 60 60">
@@ -675,60 +673,58 @@ body {
               </div>
             </div>
           </div>
-
-          <!-- 현재 일정 알림창 내 실시간 활동확인 (미완료 학생 표시란) -->
-          <div id="heroActivityCheckPanel" class="px-3 py-2 rounded-2xl bg-white/95 border border-blue-200/90 shadow-2xs flex flex-col gap-1.5 flex-shrink-0 overflow-hidden">
-            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-slate-100 whitespace-nowrap truncate flex-shrink-0">
-              <div class="flex items-center gap-2 min-w-0 flex-1">
-                <span class="px-2.5 py-0.5 rounded-lg bg-indigo-600 text-white text-xs font-black whitespace-nowrap flex-shrink-0">활동 확인</span>
-                <div id="heroCheckCategoryPills" class="flex items-center gap-1 overflow-x-auto no-scrollbar">
-                  <!-- JS에서 활동 카테고리 탭 렌더링 -->
-                </div>
-              </div>
-              <div class="flex items-center gap-2 flex-shrink-0">
-                <span id="heroIncompleteCountBadge" class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-50 text-rose-600 border border-rose-200 whitespace-nowrap">
-                  미완료 20명
-                </span>
-                <button onclick="openStudentCheckModal()"
-                  class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-extrabold cursor-pointer transition whitespace-nowrap">
-                  전체 확인/편집 →
-                </button>
-              </div>
-            </div>
-            <!-- 미완료 학생 이름 배지 목록: 10열 2줄 (클릭 시 즉시 완료 처리 가능) -->
-            <div id="heroIncompleteStudentsList" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5 w-full min-h-0">
-            </div>
-          </div>
         </section>
 
-        <!-- Main Center To-Do List Card (현재 시간 할 일 리스트 크게 표시) -->
-        <section id="routineTodoCard" class="bento-card hero-card-pad flex-[5.5] min-h-0 flex flex-col justify-between gap-2.5 overflow-hidden">
-          <!-- Header row (single-line) -->
-          <div class="flex items-center justify-between gap-3 pb-2.5 border-b border-slate-100 whitespace-nowrap truncate flex-shrink-0">
+        <!-- Main Center To-Do List Card (현재 시간 할 일 리스트 크게 표시 + 햄버거 시간대 선택 & 아이콘 편집) -->
+        <section id="routineTodoCard" class="bento-card hero-card-pad relative flex-[6.6] min-h-0 flex flex-col justify-between gap-2.5 transition-all duration-200">
+          <!-- Single-line Header: Title + Edit Icon Button + Time-slot Hamburger Menu -->
+          <div id="routineCardHeader" class="flex items-center justify-between gap-2.5 pb-2 border-b border-slate-100 whitespace-nowrap flex-shrink-0">
             <div class="flex items-center gap-2.5 min-w-0 flex-1">
               <div id="sectionRoutineIcon" class="flex-shrink-0"></div>
               <h2 id="routineBoardTitle" class="text-xl md:text-2xl font-black text-slate-900 tracking-tight whitespace-nowrap truncate">
                 지금 우리가 할 일
               </h2>
+              <span id="routineHiddenBadge" class="hidden px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-600 border border-slate-200 whitespace-nowrap flex-shrink-0">
+                숨김
+              </span>
             </div>
 
-            <div class="flex items-center gap-2.5 flex-shrink-0">
-              <div id="routineTabsContainer" class="flex items-center gap-1.5 overflow-x-auto">
-              </div>
-              <button onclick="openQuickAddTaskModal()"
-                class="px-3.5 py-2 rounded-xl text-xs md:text-sm font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-xs flex items-center gap-1 whitespace-nowrap cursor-pointer transition flex-shrink-0">
-                <span>＋</span>
-                <span>할 일 추가</span>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+              <button onclick="openRoutineManagerModal()" title="우리가 할 일 전체 편집" aria-label="우리가 할 일 전체 편집"
+                class="w-9 h-9 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-xs flex items-center justify-center cursor-pointer transition flex-shrink-0">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </button>
+              <button id="btnRoutineTabHamburger" onclick="toggleRoutineTabMenu(event)" title="시간대 선택 (등교 후 ~ 하교 전)" aria-label="시간대 선택 메뉴" aria-expanded="false" aria-controls="routineTabHamburgerMenu"
+                class="w-9 h-9 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-blue-300 flex items-center justify-center text-slate-700 hover:text-blue-700 cursor-pointer transition flex-shrink-0 shadow-2xs">
+                <svg id="routineHamburgerOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="7" x2="20" y2="7"></line>
+                  <line x1="4" y1="12" x2="20" y2="12"></line>
+                  <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+                <svg id="routineHamburgerClose" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                </svg>
               </button>
             </div>
           </div>
 
-          <!-- Body: Routine Cards Grid (1 item per row, 5 rows filling vertically) -->
+          <!-- Routine Time-slot Hamburger Dropdown Menu (등교 후 ~ 하교 전) -->
+          <div id="routineTabHamburgerMenu" class="hidden absolute right-4 top-16 z-40 w-56 p-2.5 rounded-2xl bg-white border border-slate-200 shadow-2xl flex flex-col gap-1.5">
+            <div class="px-2 pt-0.5 pb-1 text-[11px] font-black text-slate-400">할 일 시간대 선택</div>
+            <div id="routineTabsContainer" class="flex flex-col gap-1.5">
+            </div>
+          </div>
+
+          <!-- Body: Routine Cards Grid (1 item per row, filling vertically) -->
           <div id="routineCardsGrid" class="flex flex-col gap-2.5 flex-1 justify-between min-h-0">
           </div>
 
           <!-- Footer (single-line) -->
-          <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-400 whitespace-nowrap truncate flex-shrink-0">
+          <div id="routineCardFooter" class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-400 whitespace-nowrap truncate flex-shrink-0">
             <span class="whitespace-nowrap truncate">모든 변경 사항은 이 브라우저에 자동 저장됩니다</span>
             <button onclick="openSettingsModal('backup')" class="text-blue-600 hover:underline font-extrabold cursor-pointer whitespace-nowrap flex-shrink-0 ml-2">
               JSON 백업/복원 →
@@ -741,10 +737,10 @@ body {
       <!-- ================= COMPACT RIGHT SIDEBAR (lg:col-span-4) ================= -->
       <aside class="lg:col-span-4 flex flex-col min-h-0 h-full justify-between" style="gap: clamp(0.75rem, 1.4vw, 1.25rem);">
 
-        <!-- Sidebar Card 1 (Ultra-Large Clock, Date & Quick Controls) -->
-        <div class="bento-card sidebar-card-pad flex flex-col gap-2.5 xl:gap-3 flex-shrink-0">
-          <!-- Compact single-line header with #headerCalendarIcon, #btnEditClassName (#classNameDisplay), #classNameInputWrap (#classNameInput), #dateDisplay, #dayOfWeekBadge -->
-          <div class="flex items-center justify-between gap-2 whitespace-nowrap truncate pb-2 border-b border-slate-100">
+        <!-- Sidebar Card 1 (Ultra-Large Clock, Remaining Time, Date & Hamburger Menu) -->
+        <div id="clockSidebarCard" class="bento-card sidebar-card-pad relative flex flex-col gap-2.5 flex-shrink-0">
+          <!-- Compact single-line header with calendar, class name, date/day, and hamburger menu button -->
+          <div class="flex items-center justify-between gap-2 whitespace-nowrap pb-2 border-b border-slate-100">
             <div class="flex items-center gap-2 min-w-0">
               <div id="headerCalendarIcon" class="flex-shrink-0"></div>
               <button id="btnEditClassName" onclick="openClassNameEditor()" title="학급 이름 바꾸기"
@@ -767,66 +763,123 @@ body {
               <span id="dayOfWeekBadge" class="px-2 py-0.5 rounded-full text-xs font-extrabold bg-slate-100 text-slate-700 whitespace-nowrap flex-shrink-0">
                 화요일
               </span>
+              <button id="btnClockHamburger" onclick="toggleClockMenu(event)" title="메뉴 열기 (알림장·활동확인·타이머·종소리·설정)" aria-expanded="false" aria-controls="clockHamburgerMenu"
+                class="ml-0.5 w-9 h-9 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-blue-300 flex items-center justify-center text-slate-700 hover:text-blue-700 cursor-pointer transition flex-shrink-0 shadow-2xs">
+                <svg id="hamburgerIconOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="7" x2="20" y2="7"></line>
+                  <line x1="4" y1="12" x2="20" y2="12"></line>
+                  <line x1="4" y1="17" x2="20" y2="17"></line>
+                </svg>
+                <svg id="hamburgerIconClose" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="6" x2="18" y2="18"></line>
+                  <line x1="18" y1="6" x2="6" y2="18"></line>
+                </svg>
+              </button>
             </div>
           </div>
 
-          <!-- Ultra-Large Clock Display (약 4배 초대형 표시) -->
-          <div class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-br from-[#EFF6FF] to-[#F8FAFC] border border-blue-200 flex items-baseline justify-center gap-2.5 shadow-2xs">
-            <span id="ampmDisplay" class="text-base xl:text-lg font-extrabold text-blue-600 whitespace-nowrap">오전</span>
-            <span id="clockDisplay" class="text-6xl xl:text-7xl 2xl:text-[5.25rem] font-black text-slate-900 tracking-tighter tabular-nums leading-none whitespace-nowrap">09:00</span>
-            <span id="secondsDisplay" class="text-xl xl:text-2xl font-bold text-slate-400 tabular-nums whitespace-nowrap">:00</span>
-          </div>
+          <!-- Hamburger Dropdown Menu (교실 도구 및 소리/설정) -->
+          <div id="clockHamburgerMenu" class="hidden absolute right-3 top-14 z-40 w-64 p-2.5 rounded-2xl bg-white border border-slate-200 shadow-2xl flex flex-col gap-1.5">
+            <div class="px-2 pt-0.5 pb-1 text-[11px] font-black text-slate-400 uppercase tracking-wider">교실 도구</div>
+            <button onclick="closeClockMenu(); openNoticeBoardModal()" title="칠판 알림장 및 판서"
+              class="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border border-emerald-200/80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <div id="dockNoticeIcon" class="flex-shrink-0"></div>
+                <span class="text-xs font-black text-emerald-900">알림장</span>
+              </div>
+              <span class="text-[11px] font-bold text-emerald-600">판서/공책</span>
+            </button>
 
-          <!-- Action Buttons Row: 종소리, 자동종, 설정 (가로 3등분 그리드) -->
-          <div class="grid grid-cols-3 gap-2 w-full">
-            <button onclick="playSchoolChime(true)" title="종소리 울리기"
-              class="w-full py-2 px-2 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-blue-200 flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap">
-              <div id="ctrlBellIcon" class="flex-shrink-0"></div>
-              <span class="text-xs font-black text-slate-700 whitespace-nowrap">종소리</span>
+            <button onclick="closeClockMenu(); openStudentCheckModal()" title="학생 활동 및 과제 확인 팝업"
+              class="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-indigo-50 to-blue-50 hover:from-indigo-100 hover:to-blue-100 border border-indigo-200/80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <div id="dockCheckIcon" class="flex-shrink-0"></div>
+                <span class="text-xs font-black text-indigo-900">활동확인</span>
+              </div>
+              <span id="menuCheckIncompleteBadge" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-50 text-rose-600 border border-rose-200">미완료 20명</span>
+            </button>
+
+            <button onclick="closeClockMenu(); openActivityTimerModal()" title="활동 타이머 및 효과음"
+              class="w-full py-2 px-2.5 rounded-xl bg-gradient-to-r from-rose-50 to-orange-50 hover:from-rose-100 hover:to-orange-100 border border-rose-200/80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <div id="dockTimerIcon" class="flex-shrink-0"></div>
+                <span class="text-xs font-black text-rose-900">타이머</span>
+              </div>
+              <span class="text-[11px] font-bold text-rose-600">팝업</span>
+            </button>
+
+            <div class="h-px bg-slate-100 my-0.5"></div>
+            <div class="px-2 pb-0.5 text-[11px] font-black text-slate-400 uppercase tracking-wider">소리 및 설정</div>
+
+            <button onclick="playSchoolChime(true); closeClockMenu()" title="종소리 울리기"
+              class="w-full py-2 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-blue-200 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <div id="ctrlBellIcon" class="flex-shrink-0"></div>
+                <span class="text-xs font-black text-slate-700">종소리 울리기</span>
+              </div>
+              <span class="text-[11px] font-bold text-slate-400">🔔</span>
             </button>
 
             <button id="btnSoundToggle" onclick="toggleSoundEnabled()" title="자동 종소리 토글"
-              class="w-full py-2 px-2 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap">
-              <div id="ctrlSoundIcon" class="flex-shrink-0"></div>
-              <span id="soundToggleLabel" class="text-xs font-black text-blue-700 whitespace-nowrap">자동종</span>
+              class="w-full py-2 px-2.5 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <div id="ctrlSoundIcon" class="flex-shrink-0"></div>
+                <span class="text-xs font-black text-slate-700">자동 종소리</span>
+              </div>
+              <span id="soundToggleLabel" class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-600 text-white whitespace-nowrap">자동종 ON</span>
             </button>
 
-            <button onclick="openSettingsModal('timetable')" title="설정"
-              class="w-full py-2 px-2 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-blue-200 flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap">
-              <div id="ctrlSettingsIcon" class="flex-shrink-0"></div>
-              <span class="text-xs font-black text-slate-700 whitespace-nowrap">설정</span>
+            <button onclick="closeClockMenu(); openSettingsModal('timetable')" title="선생님 설정"
+              class="w-full py-2 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-blue-50 border border-slate-200 hover:border-blue-200 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
+              <div class="flex items-center gap-2">
+                <div id="ctrlSettingsIcon" class="flex-shrink-0"></div>
+                <span class="text-xs font-black text-slate-700">선생님 설정</span>
+              </div>
+              <span class="text-[11px] font-bold text-slate-400">시간표·백업</span>
             </button>
           </div>
 
-          <div class="grid grid-cols-3 gap-2 w-full pt-1.5 border-t border-slate-100">
-            <button onclick="openNoticeBoardModal()" title="칠판 알림장 및 판서"
-              class="w-full py-2 px-2 rounded-xl bg-gradient-to-br from-emerald-50 to-teal-50 hover:from-emerald-100 hover:to-teal-100 border border-emerald-200 flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap">
-              <div id="dockNoticeIcon" class="flex-shrink-0"></div>
-              <span class="text-xs font-black text-emerald-800 whitespace-nowrap">알림장</span>
-            </button>
-            <button onclick="openStudentCheckModal()" title="학생 활동 및 과제 확인"
-              class="w-full py-2 px-2 rounded-xl bg-gradient-to-br from-indigo-50 to-blue-50 hover:from-indigo-100 hover:to-blue-100 border border-indigo-200 flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap">
-              <div id="dockCheckIcon" class="flex-shrink-0"></div>
-              <span class="text-xs font-black text-indigo-800 whitespace-nowrap">활동확인</span>
-            </button>
-            <button onclick="openActivityTimerModal()" title="활동 타이머 및 효과음"
-              class="w-full py-2 px-2 rounded-xl bg-gradient-to-br from-rose-50 to-orange-50 hover:from-rose-100 hover:to-orange-100 border border-rose-200 flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap">
-              <div id="dockTimerIcon" class="flex-shrink-0"></div>
-              <span class="text-xs font-black text-rose-800 whitespace-nowrap">타이머</span>
-            </button>
+          <!-- Ultra-Large Clock Display (확대형 교실 시계) -->
+          <div id="clockDisplayBox" class="w-full py-4 xl:py-5 px-4 rounded-2xl bg-gradient-to-br from-[#EFF6FF] via-[#F5F9FF] to-[#F8FAFC] border border-blue-200 flex items-center justify-center gap-3 shadow-2xs overflow-hidden">
+            <span id="clockDisplay" class="font-black text-slate-900 tracking-tighter tabular-nums leading-none whitespace-nowrap">09:00</span>
+            <div class="flex flex-col items-start justify-center gap-1.5 flex-shrink-0">
+              <span id="ampmDisplay" class="px-2.5 py-1 rounded-xl bg-blue-100/90 text-blue-700 font-black whitespace-nowrap leading-none">오전</span>
+              <span id="secondsDisplay" class="font-extrabold text-slate-400 tabular-nums whitespace-nowrap leading-none pl-0.5">:00</span>
+            </div>
+          </div>
+
+          <!-- 남은 시간 표시 바 (시계 하단) -->
+          <div id="clockRemainingBar" class="w-full px-3.5 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200/90 flex items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2 flex-shrink-0">
+              <span class="text-xs font-extrabold text-slate-400 whitespace-nowrap">남은 시간</span>
+              <span id="remainingTimeText" class="text-sm md:text-base font-black text-blue-600 tabular-nums whitespace-nowrap">24분 15초</span>
+            </div>
+            <div class="flex-1 min-w-[60px] h-2.5 rounded-full bg-blue-100 overflow-hidden">
+              <div id="timerBarFill" class="h-full rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-500" style="width: 65%;"></div>
+            </div>
           </div>
         </div>
 
         <!-- Sidebar Card 2 (Today's Timetable - 높이에 맞춰 균등 배치) -->
         <div class="bento-card sidebar-card-pad flex-1 flex flex-col justify-between min-h-0 gap-2">
-          <!-- Compact Header with #sectionTimetableIcon, title 오늘의 시간표, #weekdayTabs, and #btnResetTodayOverride -->
-          <div class="flex items-center justify-between gap-1.5 pb-2 border-b border-slate-100 whitespace-nowrap truncate flex-shrink-0">
-            <div class="flex items-center gap-1.5 min-w-0">
-              <div id="sectionTimetableIcon" class="flex-shrink-0"></div>
-              <h3 class="text-base font-black text-slate-900 whitespace-nowrap truncate">오늘의 시간표</h3>
+          <!-- Clean 2-row Header: Title + Edit Icon Button, Weekday Tabs -->
+          <div class="flex flex-col gap-1.5 pb-2 border-b border-slate-100 flex-shrink-0">
+            <div class="flex items-center justify-between gap-2 whitespace-nowrap">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <div id="sectionTimetableIcon" class="flex-shrink-0"></div>
+                <h3 class="text-base font-black text-slate-900 whitespace-nowrap truncate">오늘의 시간표</h3>
+              </div>
+
+              <button onclick="openTimetableManagerModal()" title="오늘의 시간표 편집" aria-label="오늘의 시간표 편집"
+                class="w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white shadow-2xs flex items-center justify-center cursor-pointer transition flex-shrink-0">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 20h9"></path>
+                  <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                </svg>
+              </button>
             </div>
 
-            <div class="flex items-center gap-1 flex-shrink-0">
+            <div class="flex items-center justify-between gap-1.5">
               <div id="weekdayTabs" class="flex items-center gap-0.5 bg-[#F3F7FC] p-0.5 rounded-xl border border-slate-200/80"></div>
               <button onclick="resetTodayPeriodOverrides()" id="btnResetTodayOverride" title="기본 시간표 복원"
                 class="hidden text-[11px] font-extrabold text-blue-600 hover:underline cursor-pointer whitespace-nowrap flex-shrink-0">
@@ -836,22 +889,7 @@ body {
           </div>
 
           <!-- Period List Container (#periodListContainer) -->
-          <div id="periodListContainer" class="flex-1 flex flex-col justify-evenly gap-1.5 min-h-0 py-1">
-          </div>
-
-          <!-- Compact Footer with #btnCount4, #btnCount5, #btnCount6 and 시정표 설정 button -->
-          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-slate-500 whitespace-nowrap truncate flex-shrink-0">
-            <div class="flex items-center gap-1.5">
-              <span class="text-[11px] text-slate-400 whitespace-nowrap">교시:</span>
-              <div class="inline-flex rounded-lg bg-[#F3F7FC] p-0.5 border border-slate-200">
-                <button onclick="setDayPeriodCount(4)" id="btnCount4" class="px-1.5 py-0.5 rounded text-[11px] font-extrabold cursor-pointer whitespace-nowrap">4교시</button>
-                <button onclick="setDayPeriodCount(5)" id="btnCount5" class="px-1.5 py-0.5 rounded text-[11px] font-extrabold cursor-pointer whitespace-nowrap">5교시</button>
-                <button onclick="setDayPeriodCount(6)" id="btnCount6" class="px-1.5 py-0.5 rounded text-[11px] font-extrabold cursor-pointer whitespace-nowrap">6교시</button>
-              </div>
-            </div>
-            <button onclick="openSettingsModal('schedule')" class="text-blue-600 hover:text-blue-700 font-extrabold cursor-pointer text-[11px] whitespace-nowrap flex-shrink-0">
-              시정표 설정 →
-            </button>
+          <div id="periodListContainer" class="flex-1 flex flex-col justify-evenly gap-1.5 min-h-0 py-0.5">
           </div>
         </div>
 
@@ -874,7 +912,7 @@ body {
   </div>
 
   <!-- ================= MODAL 1: 1-CLICK SUBJECT PICKER ================= -->
-  <div id="subjectPickerModal" class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-3">
+  <div id="subjectPickerModal" class="fixed inset-0 z-[60] hidden bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-3">
     <div class="bento-card w-full max-w-xl p-5 max-h-[88vh] flex flex-col gap-3.5">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 id="subjectPickerTitle" class="text-lg md:text-xl font-black text-slate-900">1교시 과목 선택</h3>
@@ -891,6 +929,76 @@ body {
         </label>
         <button onclick="openSettingsModal('subjects'); closeSubjectPickerModal();" class="font-extrabold text-blue-600 hover:underline cursor-pointer">
           + 새 과목 추가하기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 1-B: TIMETABLE MANAGER POPUP (오늘의 시간표 전체 편집) ================= -->
+  <div id="timetableManagerModal" class="fixed inset-0 z-50 hidden bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-2.5 md:p-4">
+    <div class="bento-card w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden bg-white shadow-2xl">
+      <!-- Header -->
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3 bg-gradient-to-r from-[#EFF6FF] to-white flex-shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black text-base shadow-xs flex-shrink-0">
+            📅
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-lg md:text-xl font-black text-slate-900 truncate">오늘의 시간표 편집</h3>
+            <p class="text-xs font-bold text-slate-500 truncate">요일별 교시 수와 각 교시 과목·순서를 한눈에 수정하세요</p>
+          </div>
+        </div>
+        <button onclick="closeTimetableManagerModal()"
+          class="px-3.5 py-1.5 rounded-xl font-black bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer text-xs transition flex-shrink-0">
+          닫기 ✕
+        </button>
+      </div>
+
+      <!-- Weekday tabs + Period count bar -->
+      <div class="px-5 py-2.5 border-b border-slate-100 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+        <div id="timetableManagerWeekdays" class="flex items-center gap-1 overflow-x-auto">
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <span class="text-xs font-extrabold text-slate-500">교시 수:</span>
+          <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-200">
+            <button type="button" id="tmBtnCount4" onclick="setTimetableManagerPeriodCount(4)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition">4교시</button>
+            <button type="button" id="tmBtnCount5" onclick="setTimetableManagerPeriodCount(5)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition">5교시</button>
+            <button type="button" id="tmBtnCount6" onclick="setTimetableManagerPeriodCount(6)" class="px-2.5 py-1 rounded-lg text-xs font-extrabold cursor-pointer transition">6교시</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save scope toggle (weekly base vs today-only override) -->
+      <div class="px-5 py-2 border-b border-slate-100 bg-blue-50/40 flex flex-wrap items-center justify-between gap-2 text-xs flex-shrink-0">
+        <label class="flex items-center gap-2 font-extrabold text-slate-700 cursor-pointer">
+          <input type="checkbox" id="tmChkSaveToWeekly" checked class="w-4 h-4 accent-blue-600 rounded" />
+          <span>이 요일의 주간 기본 시간표에도 함께 반영 <span class="text-slate-400 font-bold">(해제 시 오늘만 임시 변경)</span></span>
+        </label>
+        <button type="button" id="tmBtnResetOverrides" onclick="resetOverridesFromTimetableManager()"
+          class="hidden px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-600 border border-blue-200 text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap">
+          기본 시간표로 되돌리기
+        </button>
+      </div>
+
+      <!-- Scrollable Period List -->
+      <div id="timetableManagerList" class="p-4 md:p-5 overflow-y-auto flex-1 flex flex-col gap-2">
+      </div>
+
+      <!-- Footer -->
+      <div class="px-5 py-3 border-t border-slate-100 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="closeTimetableManagerModal(); openSettingsModal('subjects');"
+            class="px-3 py-1.5 rounded-xl bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 font-extrabold text-xs cursor-pointer transition">
+            + 새 과목 관리
+          </button>
+          <button type="button" onclick="closeTimetableManagerModal(); openSettingsModal('schedule');"
+            class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 font-extrabold text-xs cursor-pointer transition">
+            시정표(시각) 설정 →
+          </button>
+        </div>
+        <button type="button" onclick="closeTimetableManagerModal()"
+          class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm cursor-pointer shadow-xs transition">
+          완료
         </button>
       </div>
     </div>
@@ -1016,6 +1124,119 @@ body {
         <button onclick="saveEditedRoutineTask()"
           class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm cursor-pointer transition">
           저장
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2-C: ROUTINE BOARD MANAGER POPUP (전체 편집·강조·중요·표시/숨김) ================= -->
+  <div id="routineManagerModal" class="fixed inset-0 z-50 hidden bg-slate-900/45 backdrop-blur-xs flex items-center justify-center p-2.5 md:p-4">
+    <div class="bento-card w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden bg-white shadow-2xl">
+      <!-- Header -->
+      <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3 bg-gradient-to-r from-[#EFF6FF] to-white flex-shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black text-base shadow-xs flex-shrink-0">
+            ✎
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-lg md:text-xl font-black text-slate-900 truncate">우리가 할 일 전체 편집</h3>
+            <p class="text-xs font-bold text-slate-500 truncate">할 일 내용 수정·추가·순서 이동과 항목별 강조(중요/꼭!) 및 표시·숨기기를 한곳에서 설정하세요</p>
+          </div>
+        </div>
+        <button onclick="closeRoutineManagerModal()"
+          class="px-3.5 py-1.5 rounded-xl font-black bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer text-xs transition flex-shrink-0">
+          닫기 ✕
+        </button>
+      </div>
+
+      <!-- Time-slot tabs + Bulk show/hide controls -->
+      <div class="px-5 py-2.5 border-b border-slate-100 bg-[#F8FAFC] flex flex-wrap items-center justify-between gap-2 flex-shrink-0">
+        <div id="routineManagerTabs" class="flex items-center gap-1.5 overflow-x-auto">
+        </div>
+        <div class="flex items-center gap-1.5 flex-shrink-0">
+          <button type="button" onclick="setAllManagerTasksHidden(false)"
+            class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 cursor-pointer transition whitespace-nowrap">
+            👁️ 모두 표시
+          </button>
+          <button type="button" onclick="setAllManagerTasksHidden(true)"
+            class="px-2.5 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 cursor-pointer transition whitespace-nowrap">
+            🙈 모두 숨김
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Body: Editable Tasks + Quick Add + Presets -->
+      <div class="p-4 md:p-5 overflow-y-auto flex-1 space-y-4">
+        <!-- Current Tab (or All Tabs) Editable Task List -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span id="routineManagerTabHeading" class="text-sm font-black text-slate-800">등교 후 우리가 할 일 목록</span>
+            <span id="routineManagerCountBadge" class="text-xs font-extrabold text-slate-500">표시 5개 · 숨김 0개</span>
+          </div>
+          <div id="routineManagerList" class="flex flex-col gap-2">
+          </div>
+        </div>
+
+        <!-- Quick Add New Task Inside Popup -->
+        <div class="p-3.5 rounded-2xl bg-[#F3F7FC] border border-blue-100 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-black text-blue-900">＋ 새 할 일 추가하기</span>
+            <button type="button" onclick="toggleManagerPresetsDrawer()"
+              class="px-2.5 py-1 rounded-lg bg-white hover:bg-blue-50 text-blue-700 border border-blue-200 text-[11px] font-extrabold cursor-pointer transition">
+              단골 프리셋 보기 ▾
+            </button>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="managerNewTabSelect" class="px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-800">
+              <option value="morning">등교 후</option>
+              <option value="classprep">수업 준비</option>
+              <option value="breaktime">쉬는시간</option>
+              <option value="lunchtime">점심시간</option>
+              <option value="afterschool">하교 전</option>
+            </select>
+            <select id="managerNewIconSelect" class="px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-800">
+              <option value="bag">가방/정리</option>
+              <option value="notebook">알림장/노트</option>
+              <option value="submit">숙제 제출</option>
+              <option value="milk">우유/간식</option>
+              <option value="water">물 마시기</option>
+              <option value="wash">손 씻기</option>
+              <option value="restroom">화장실</option>
+              <option value="book">책/독서</option>
+              <option value="pencil">연필/준비물</option>
+              <option value="clean">청소/정돈</option>
+              <option value="chair">의자 넣기</option>
+              <option value="coat">외투/소지품</option>
+              <option value="letter">안내장/편지</option>
+              <option value="star">약속/별</option>
+            </select>
+            <select id="managerNewRepeatSelect" class="px-2.5 py-2 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-800">
+              <option value="daily">매일 반복</option>
+              <option value="today">오늘만</option>
+            </select>
+            <input id="managerNewTitleInput" type="text" placeholder="예: 안내장 가방에 넣기, 우유 마시기"
+              class="flex-1 px-3 py-2 rounded-xl bg-white border border-slate-200 text-sm font-extrabold text-slate-900 outline-none focus:border-blue-400"
+              onkeydown="if(event.key==='Enter') addTaskFromRoutineManager()" />
+            <button onclick="addTaskFromRoutineManager()"
+              class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-xs md:text-sm cursor-pointer whitespace-nowrap transition">
+              추가
+            </button>
+          </div>
+
+          <div id="managerPresetsDrawer" class="hidden pt-2 border-t border-blue-200/70">
+            <div class="text-[11px] font-extrabold text-slate-500 mb-1.5">클릭하면 선택한 시간대에 바로 추가됩니다</div>
+            <div id="managerPresetsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="px-5 py-3 border-t border-slate-100 bg-[#F8FAFC] flex items-center justify-between flex-shrink-0">
+        <span class="text-xs font-bold text-slate-400">수정·강조·표시 설정은 즉시 저장되며 메인 화면에 바로 반영됩니다</span>
+        <button onclick="closeRoutineManagerModal()"
+          class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-black text-sm cursor-pointer shadow-xs transition">
+          완료
         </button>
       </div>
     </div>
@@ -1388,118 +1609,134 @@ body {
     </div>
   </div>
 
-  <!-- ================= MODAL 6: STUDENT ACTIVITY & HOMEWORK CHECK BOARD ================= -->
-  <div id="studentCheckModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-2.5 md:p-4">
-    <div class="bento-card w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden bg-white shadow-2xl p-4 md:p-6 gap-3">
-      <!-- 상단 헤더: 타이틀 + 탭 + 닫기 -->
-      <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-3 flex-shrink-0">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-2xl bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-600 font-black text-base shadow-2xs">
+  <!-- ================= MODAL 6: STUDENT ACTIVITY & HOMEWORK CHECK POPUP (DRAGGABLE & RESIZABLE) ================= -->
+  <div id="studentCheckModal" class="fixed inset-0 z-50 hidden pointer-events-none">
+    <div id="studentCheckWindow"
+      class="pointer-events-auto fixed bento-card shadow-2xl border-2 border-indigo-300 bg-white flex flex-col overflow-hidden"
+      style="width: min(880px, 92vw); height: min(680px, 86vh); min-width: 360px; min-height: 360px; left: 50%; top: 50%; transform: translate(-50%, -50%);">
+      <!-- 상단 드래그 헤더: 이동 핸들 + 타이틀 + 닫기 -->
+      <div id="studentCheckDragHeader" class="px-4 py-3 border-b border-indigo-100 bg-gradient-to-r from-indigo-50 to-blue-50 flex items-center justify-between gap-3 cursor-move select-none flex-shrink-0">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xs font-black text-indigo-600 bg-white/90 px-2 py-0.5 rounded-lg border border-indigo-200 shadow-2xs whitespace-nowrap flex-shrink-0">
+            ✥ 드래그하여 이동
+          </span>
+          <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-black text-sm shadow-2xs flex-shrink-0">
             ✓
           </div>
-          <div>
-            <h3 class="text-lg md:text-xl font-black text-slate-900">우리 반 활동 및 과제 확인</h3>
-            <p class="text-xs font-bold text-slate-400">학생 번호를 클릭하여 완료 상태를 1-클릭으로 전환하세요</p>
+          <div class="min-w-0">
+            <h3 class="text-base md:text-lg font-black text-slate-900 truncate">우리 반 활동 및 과제 확인</h3>
+            <p class="text-[11px] font-bold text-slate-500 truncate hidden sm:block">학생 이름을 클릭하여 완료 상태를 1-클릭으로 전환하세요</p>
           </div>
         </div>
 
-        <button onclick="closeStudentCheckModal()" class="px-3 py-1.5 rounded-xl font-extrabold bg-slate-100 hover:bg-slate-200 text-slate-600 cursor-pointer text-xs transition">
+        <button onclick="closeStudentCheckModal()" class="px-3 py-1.5 rounded-xl font-black bg-white hover:bg-rose-50 hover:text-rose-600 text-slate-600 border border-slate-200 cursor-pointer text-xs transition flex-shrink-0">
           닫기 ✕
         </button>
       </div>
 
-      <!-- 활동 카테고리 탭 (독서록, 수학익힘책, 알림장 확인 등) + 활동 추가 UI -->
-      <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1 flex-shrink-0 flex-wrap">
-        <div id="checkCategoryTabs" class="flex items-center gap-1.5 overflow-x-auto">
-        </div>
-        <div class="flex items-center gap-1.5 flex-shrink-0">
-          <input id="newCheckCategoryInput" type="text" maxlength="14" placeholder="새 활동명 (예: 안내장 제출)"
-            class="w-36 sm:w-44 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-800"
-            onkeydown="if(event.key==='Enter') addCheckCategory()" />
-          <button onclick="addCheckCategory()"
-            class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black cursor-pointer whitespace-nowrap transition">
-            + 활동 추가
-          </button>
-        </div>
-      </div>
-
-      <!-- 요약 & 제어 바 -->
-      <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
-        <div class="flex items-center gap-3 min-w-[200px] flex-1">
-          <span id="studentCheckSummaryText" class="text-sm font-black text-indigo-900 whitespace-nowrap">
-            완료 0명 / 전체 20명
-          </span>
-          <div class="flex-1 max-w-xs bg-slate-200 rounded-full h-2.5 overflow-hidden">
-            <div id="studentCheckProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+      <!-- 팝업 본문 -->
+      <div class="p-3.5 md:p-5 flex flex-col gap-3 flex-1 min-h-0 overflow-hidden">
+        <!-- 활동 카테고리 탭 (독서록, 수학익힘책, 알림장 확인 등) + 활동 추가 UI -->
+        <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1 flex-shrink-0 flex-wrap">
+          <div id="checkCategoryTabs" class="flex items-center gap-1.5 overflow-x-auto">
+          </div>
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <input id="newCheckCategoryInput" type="text" maxlength="14" placeholder="새 활동명 (예: 안내장 제출)"
+              class="w-36 sm:w-44 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-xs font-extrabold text-slate-800"
+              onkeydown="if(event.key==='Enter') addCheckCategory()" />
+            <button onclick="addCheckCategory()"
+              class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black cursor-pointer whitespace-nowrap transition">
+              + 활동 추가
+            </button>
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-200">
-            <button id="btnCheckFilterAll" onclick="setStudentCheckFilter('all')"
-              class="px-2.5 py-1 rounded-lg text-xs font-black bg-indigo-600 text-white shadow-2xs transition">전체</button>
-            <button id="btnCheckFilterIncomplete" onclick="setStudentCheckFilter('incomplete')"
-              class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition">미완료만</button>
-          </div>
-          <button onclick="markAllStudentsCheck(1)" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-extrabold text-xs cursor-pointer transition">
-            전체 완료
-          </button>
-          <button onclick="markAllStudentsCheck(0)" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-xs cursor-pointer transition">
-            전체 초기화
-          </button>
-          <button onclick="toggleRosterEditor()" class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer transition">
-            👥 명단 관리
-          </button>
-        </div>
-      </div>
-
-      <!-- 명단 편집 패널 (개별 번호·이름 수정 + 일괄 붙여넣기 통합 UI, 기본 숨김) -->
-      <div id="rosterEditorPanel" class="hidden p-3.5 rounded-2xl bg-amber-50/85 border border-amber-200 space-y-3 flex-shrink-0 shadow-xs">
-        <!-- 상단 헤더 & 개별 추가/저장 버튼 바 -->
-        <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-200/80">
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-black text-amber-950 flex items-center gap-1">
-              <span>✏️</span>
-              <span>학생 번호·이름 개별 편집</span>
+        <!-- 요약 & 제어 바 -->
+        <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3 flex-shrink-0">
+          <div class="flex items-center gap-3 min-w-[200px] flex-1">
+            <span id="studentCheckSummaryText" class="text-sm font-black text-indigo-900 whitespace-nowrap">
+              완료 0명 / 전체 20명
             </span>
-            <span class="text-[11px] font-bold text-amber-700 hidden sm:inline">(전학 결번, 남녀 분리 번호 지정 가능)</span>
+            <div class="flex-1 max-w-xs bg-slate-200 rounded-full h-2.5 overflow-hidden">
+              <div id="studentCheckProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-blue-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <button onclick="addSingleStudentToRoster()" type="button"
-              class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs cursor-pointer transition flex items-center gap-1 shadow-2xs">
-              <span>+</span>
-              <span>학생 1명 추가</span>
+
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <div class="inline-flex rounded-xl bg-white p-0.5 border border-slate-200">
+              <button id="btnCheckFilterAll" onclick="setStudentCheckFilter('all')"
+                class="px-2.5 py-1 rounded-lg text-xs font-black bg-indigo-600 text-white shadow-2xs transition">전체</button>
+              <button id="btnCheckFilterIncomplete" onclick="setStudentCheckFilter('incomplete')"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold text-slate-600 hover:bg-slate-100 transition">미완료만</button>
+            </div>
+            <button onclick="markAllStudentsCheck(1)" class="px-2.5 py-1 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-700 font-extrabold text-xs cursor-pointer transition">
+              전체 완료
             </button>
-            <button onclick="saveStudentIndividualChanges()" type="button"
-              class="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs cursor-pointer shadow-2xs transition">
-              변경사항 저장
+            <button onclick="markAllStudentsCheck(0)" class="px-2.5 py-1 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 font-extrabold text-xs cursor-pointer transition">
+              전체 초기화
+            </button>
+            <button onclick="toggleRosterEditor()" class="px-2.5 py-1 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-extrabold text-xs cursor-pointer transition">
+              👥 명단 관리
             </button>
           </div>
         </div>
 
-        <!-- 상단: 개별 학생 번호·이름 수정 그리드 (#rosterIndividualList) -->
-        <div id="rosterIndividualList" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 max-h-48 overflow-y-auto p-1 bg-white/70 rounded-xl border border-amber-200/70">
-          <!-- JS에서 개별 카드 렌더링 -->
+        <!-- 명단 편집 패널 (개별 번호·이름 수정 + 일괄 붙여넣기 통합 UI, 기본 숨김) -->
+        <div id="rosterEditorPanel" class="hidden p-3.5 rounded-2xl bg-amber-50/85 border border-amber-200 space-y-3 flex-shrink-0 shadow-xs">
+          <!-- 상단 헤더 & 개별 추가/저장 버튼 바 -->
+          <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-200/80">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-black text-amber-950 flex items-center gap-1">
+                <span>✏️</span>
+                <span>학생 번호·이름 개별 편집</span>
+              </span>
+              <span class="text-[11px] font-bold text-amber-700 hidden sm:inline">(전학 결번, 남녀 분리 번호 지정 가능)</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button onclick="addSingleStudentToRoster()" type="button"
+                class="px-2.5 py-1 rounded-xl bg-white hover:bg-amber-100 border border-amber-300 text-amber-900 font-extrabold text-xs cursor-pointer transition flex items-center gap-1 shadow-2xs">
+                <span>+</span>
+                <span>학생 1명 추가</span>
+              </button>
+              <button onclick="saveStudentIndividualChanges()" type="button"
+                class="px-2.5 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-xs cursor-pointer shadow-2xs transition">
+                변경사항 저장
+              </button>
+            </div>
+          </div>
+
+          <!-- 상단: 개별 학생 번호·이름 수정 그리드 (#rosterIndividualList) -->
+          <div id="rosterIndividualList" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 max-h-48 overflow-y-auto p-1 bg-white/70 rounded-xl border border-amber-200/70">
+            <!-- JS에서 개별 카드 렌더링 -->
+          </div>
+
+          <!-- 하단: 일괄 텍스트 붙여넣기 (#rosterTextarea + saveStudentRoster()) -->
+          <div class="pt-2 border-t border-amber-200/80 space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-bold text-amber-900">
+              <span>📋 일괄 텍스트 붙여넣기 (예: 1. 김하늘, 2. 이도윤, 21. 박서연 ...)</span>
+              <span class="text-[11px] text-amber-700 font-medium">번호가 없으면 이전 번호+1 자동 부여</span>
+            </div>
+            <textarea id="rosterTextarea" rows="2"
+              placeholder="1. 김하늘, 2. 이도윤, 21. 박서연 또는 1번 김하늘, 2번 이도윤"
+              class="w-full p-2.5 rounded-xl bg-white border border-amber-200 text-xs font-bold text-slate-800 outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-300 transition"></textarea>
+            <div class="flex justify-end gap-2 pt-0.5">
+              <button onclick="toggleRosterEditor()" type="button" class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold cursor-pointer hover:bg-slate-50 transition">닫기</button>
+              <button onclick="saveStudentRoster()" type="button" class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black cursor-pointer shadow-2xs transition">일괄 명단 적용</button>
+            </div>
+          </div>
         </div>
 
-        <!-- 하단: 일괄 텍스트 붙여넣기 (#rosterTextarea + saveStudentRoster()) -->
-        <div class="pt-2 border-t border-amber-200/80 space-y-1.5">
-          <div class="flex items-center justify-between text-xs font-bold text-amber-900">
-            <span>📋 일괄 텍스트 붙여넣기 (예: 1. 김하늘, 2. 이도윤, 21. 박서연 ...)</span>
-            <span class="text-[11px] text-amber-700 font-medium">번호가 없으면 이전 번호+1 자동 부여</span>
-          </div>
-          <textarea id="rosterTextarea" rows="2"
-            placeholder="1. 김하늘, 2. 이도윤, 21. 박서연 또는 1번 김하늘, 2번 이도윤"
-            class="w-full p-2.5 rounded-xl bg-white border border-amber-200 text-xs font-bold text-slate-800 outline-none focus:border-amber-400 focus:ring-1 focus:ring-amber-300 transition"></textarea>
-          <div class="flex justify-end gap-2 pt-0.5">
-            <button onclick="toggleRosterEditor()" type="button" class="px-3 py-1 rounded-xl bg-white border border-slate-200 text-slate-600 text-xs font-bold cursor-pointer hover:bg-slate-50 transition">닫기</button>
-            <button onclick="saveStudentRoster()" type="button" class="px-3 py-1 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black cursor-pointer shadow-2xs transition">일괄 명단 적용</button>
-          </div>
+        <!-- 학생 카드 그리드 -->
+        <div id="studentCheckGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5 overflow-y-auto flex-1 p-1">
         </div>
       </div>
 
-      <!-- 학생 카드 그리드 -->
-      <div id="studentCheckGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 gap-2.5 overflow-y-auto flex-1 p-1">
+      <!-- 우측 하단 크기 조절 리사이즈 핸들 -->
+      <div id="studentCheckResizeHandle" title="드래그하여 창 크기 조절"
+        class="absolute bottom-0 right-0 w-7 h-7 cursor-nwse-resize flex items-end justify-end p-1 text-slate-400 hover:text-indigo-600 z-20 select-none">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <path d="M21 15L15 21M21 8L8 21"/>
+        </svg>
       </div>
     </div>
   </div>
@@ -1886,6 +2123,7 @@ function getDefaultState() {
     soundEnabled: true,
     autoTimeSync: true,
     preClassAlertEnabled: true,
+    routineBoardHidden: false,
     lastResetDate: defaultNoticeDate,
     subjects: JSON.parse(JSON.stringify(DEFAULT_SUBJECTS)),
     weeklyTimetable: {
@@ -2551,13 +2789,15 @@ function updateHeaderClockAndTimer() {
   const soundBtn = document.getElementById('btnSoundToggle');
   const soundLabel = document.getElementById('soundToggleLabel');
   if (soundLabel) {
-    soundLabel.textContent = state.soundEnabled ? '자동종' : '무음';
-    soundLabel.classList.add('whitespace-nowrap');
+    soundLabel.textContent = state.soundEnabled ? '자동종 ON' : '무음 OFF';
+    soundLabel.className = state.soundEnabled
+      ? 'px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-600 text-white whitespace-nowrap'
+      : 'px-2 py-0.5 rounded-full text-[10px] font-black bg-slate-200 text-slate-600 whitespace-nowrap';
   }
   if (soundBtn) {
     soundBtn.className = state.soundEnabled
-      ? 'w-full py-2 px-2.5 rounded-xl bg-blue-50 border border-blue-200 flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap'
-      : 'w-full py-2 px-2.5 rounded-xl bg-[#F8FAFC] border border-slate-200 opacity-65 flex items-center justify-center gap-1.5 cursor-pointer transition whitespace-nowrap';
+      ? 'w-full py-2 px-2.5 rounded-xl bg-blue-50 hover:bg-blue-100/80 border border-blue-200 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap'
+      : 'w-full py-2 px-2.5 rounded-xl bg-[#F8FAFC] hover:bg-slate-100 border border-slate-200 opacity-80 flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap';
   }
 
   // Pre-Class Alert Toggle Button state
@@ -2647,13 +2887,11 @@ function renderTimetableSection() {
       ? manualSelectedPeriod === i
       : (slot.type === 'period' && slot.periodIndex === i);
     const isUpcomingInBreak = manualSelectedPeriod === null && slot.type === 'break' && slot.periodIndex === i;
-    const pEndMin = hmToMinutes(pTime.end);
-    const isDone = manualSelectedPeriod === null && totalMinutes >= pEndMin && selectedWeekdayKey === todayKey;
 
     cardsHtml.push(`
       <div onclick="selectPeriodCard(${i})"
         class="bento-tile px-3 py-2 rounded-xl flex items-center justify-between gap-2 cursor-pointer transition ${
-          isActive ? 'bento-period-active bg-blue-50/60 border-blue-400' : isDone ? 'bento-period-done opacity-75' : 'bg-white'
+          isActive ? 'bento-period-active bg-blue-50/60 border-blue-400' : 'bg-white'
         }">
         
         <div class="flex items-center gap-2 min-w-0 flex-1">
@@ -2675,44 +2913,30 @@ function renderTimetableSection() {
           </div>
         </div>
 
-        <div class="flex items-center gap-1.5 flex-shrink-0">
-          ${isActive ? `
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-600 text-white shadow-2xs whitespace-nowrap">
-              지금
-            </span>
-          ` : isUpcomingInBreak ? `
-            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-600 border border-blue-200 whitespace-nowrap">
-              다음
-            </span>
-          ` : isDone ? `
-            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold text-slate-400 whitespace-nowrap">
-              완료
-            </span>
-          ` : ''}
-
-          <button onclick="event.stopPropagation(); openSubjectPickerModal(${i})"
-            title="${i + 1}교시 과목 변경"
-            class="w-7 h-7 rounded-lg bg-[#F8FAFC] hover:bg-blue-50 text-slate-500 hover:text-blue-600 border border-slate-200 hover:border-blue-200 flex items-center justify-center cursor-pointer transition flex-shrink-0">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-            </svg>
-          </button>
-        </div>
+        ${(isActive || isUpcomingInBreak) ? `
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            ${isActive ? `
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-600 text-white shadow-2xs whitespace-nowrap">
+                지금
+              </span>
+            ` : `
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-blue-50 text-blue-600 border border-blue-200 whitespace-nowrap">
+                다음
+              </span>
+            `}
+          </div>
+        ` : ''}
       </div>
     `);
 
     if (i === 3 && periodCount >= 4) {
       const isLunchNow = manualSelectedPeriod === null && slot.type === 'lunch';
-      const lunchEndMin = hmToMinutes(state.bellSchedule.lunchEnd);
-      const isLunchDone = manualSelectedPeriod === null && totalMinutes >= lunchEndMin && selectedWeekdayKey === todayKey;
       cardsHtml.push(`
         <div onclick="selectLunchSlot()"
           class="lunch-row px-3 py-2 rounded-xl border ${
             isLunchNow
               ? 'bento-period-active bg-blue-50 border-blue-400'
-              : isLunchDone
-                ? 'bento-period-done opacity-75 bg-[#F8FAFC] border-slate-200/80'
-                : 'bg-[#F8FAFC] border-slate-200/80'
+              : 'bg-[#F8FAFC] border-slate-200/80'
           } flex items-center justify-between gap-2 cursor-pointer transition whitespace-nowrap">
           <div class="flex items-center gap-2 min-w-0">
             ${renderSoftIcon('wash', 'grad-blue-cyan', 'w-7 h-7', 14)}
@@ -2732,23 +2956,8 @@ function renderTimetableSection() {
 
 function renderRoutineSection() {
   const tabsContainer = document.getElementById('routineTabsContainer');
-  if (tabsContainer) {
-    tabsContainer.className = 'flex items-center gap-1.5 flex-wrap';
-    tabsContainer.innerHTML = ROUTINE_TABS_META.map(tab => {
-      const isSel = tab.key === activeRoutineTab;
-      return `
-        <button onclick="selectRoutineTab('${tab.key}')"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs md:text-sm font-extrabold cursor-pointer transition whitespace-nowrap ${
-            isSel
-              ? 'bg-blue-600 text-white shadow-xs'
-              : 'bg-[#F8FAFC] text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-slate-200/80'
-          }">
-          ${renderSoftIcon(tab.icon, tab.grad, 'w-6 h-6', 13)}
-          <span class="whitespace-nowrap">${escapeHtml(tab.label)}</span>
-        </button>
-      `;
-    }).join('');
-  }
+  const gridEl = document.getElementById('routineCardsGrid');
+  const hiddenBadge = document.getElementById('routineHiddenBadge');
 
   const currentTabMeta = ROUTINE_TABS_META.find(t => t.key === activeRoutineTab) || ROUTINE_TABS_META[0];
   const routineBoardTitle = document.getElementById('routineBoardTitle');
@@ -2758,6 +2967,38 @@ function renderRoutineSection() {
   }
 
   const tasks = state.routines[activeRoutineTab] || [];
+  const visibleTasks = tasks.filter(t => !t.hidden);
+  const hiddenItemCount = tasks.length - visibleTasks.length;
+
+  if (hiddenBadge) {
+    if (hiddenItemCount > 0) {
+      hiddenBadge.textContent = `숨김 ${hiddenItemCount}개`;
+      hiddenBadge.classList.remove('hidden');
+    } else {
+      hiddenBadge.classList.add('hidden');
+    }
+  }
+
+  if (tabsContainer) {
+    tabsContainer.className = 'flex flex-col gap-1.5';
+    tabsContainer.innerHTML = ROUTINE_TABS_META.map(tab => {
+      const isSel = tab.key === activeRoutineTab;
+      return `
+        <button onclick="selectRoutineTab('${tab.key}'); closeRoutineTabMenu();"
+          class="w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs md:text-sm font-extrabold cursor-pointer transition whitespace-nowrap ${
+            isSel
+              ? 'bg-blue-600 text-white shadow-xs'
+              : 'bg-[#F8FAFC] text-slate-700 hover:bg-blue-50 hover:text-blue-700 border border-slate-200/80'
+          }">
+          <div class="flex items-center gap-2 min-w-0">
+            ${renderSoftIcon(tab.icon, tab.grad, 'w-6 h-6', 13)}
+            <span class="whitespace-nowrap">${escapeHtml(tab.label)}</span>
+          </div>
+          ${isSel ? '<span class="text-xs font-black">✓</span>' : ''}
+        </button>
+      `;
+    }).join('');
+  }
 
   const progressPill = document.getElementById('routineProgressPill');
   if (progressPill) {
@@ -2768,21 +3009,29 @@ function renderRoutineSection() {
     allBanner.classList.add('hidden');
   }
 
-  const gridEl = document.getElementById('routineCardsGrid');
   if (!gridEl) return;
 
-  if (tasks.length === 0) {
+  if (visibleTasks.length === 0) {
+    const emptyTitle = tasks.length > 0 ? '표시 중인 할 일이 없습니다 (모두 숨김)' : '등록된 할 일이 없습니다';
+    const emptyDesc = tasks.length > 0
+      ? '우측 상단 편집 아이콘(✎)에서 표시할 항목을 선택해 주세요'
+      : '우측 상단 편집 아이콘(✎)으로 이 시간대 할 일을 추가해 보세요';
     gridEl.innerHTML = `
-      <div class="col-span-full py-8 text-center rounded-2xl bg-[#F8FAFC] border border-dashed border-slate-200">
-        <div class="inline-block mb-1.5">${renderSoftIcon('sprout', 'grad-mint-blue', 'w-10 h-10', 20)}</div>
-        <div class="text-sm md:text-base font-black text-slate-800 whitespace-nowrap truncate">등록된 할 일이 없습니다</div>
-        <p class="text-xs font-bold text-slate-400 mt-0.5 whitespace-nowrap truncate">[+ 할 일 추가] 버튼으로 이 시간대 루틴을 등록해 보세요</p>
+      <div class="col-span-full py-8 text-center rounded-2xl bg-[#F8FAFC] border border-dashed border-slate-200 flex flex-col items-center justify-center gap-1.5 my-auto">
+        <div class="inline-block mb-1">${renderSoftIcon('sprout', 'grad-mint-blue', 'w-10 h-10', 20)}</div>
+        <div class="text-sm md:text-base font-black text-slate-800 whitespace-nowrap truncate">${emptyTitle}</div>
+        <p class="text-xs font-bold text-slate-400 whitespace-nowrap truncate">${emptyDesc}</p>
+        <button onclick="openRoutineManagerModal()"
+          class="mt-2 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black cursor-pointer transition shadow-2xs">
+          ✎ 할 일 편집 열기
+        </button>
       </div>
     `;
+    requestAnimationFrame(() => fitAllTextsWithoutTruncation());
     return;
   }
 
-  gridEl.innerHTML = tasks.map((task, idx) => {
+  gridEl.innerHTML = visibleTasks.map((task, idx) => {
     const isTodaySpecial = task.repeat === 'today';
     const highlight = task.highlight || 0;
     const highlightClass = highlight === 1 ? 'task-highlight-amber' : highlight === 2 ? 'task-highlight-rose' : '';
@@ -2806,35 +3055,6 @@ function renderRoutineSection() {
             </span>
           ` : ''}
         </div>
-
-        <div class="flex items-center gap-2 flex-shrink-0">
-          <button onclick="event.stopPropagation(); toggleRoutineTaskHighlight('${activeRoutineTab}', '${task.id}')"
-            title="할 일 강조 색상 변경 (일반 → 중요 → 꼭!)"
-            class="px-2.5 h-8 rounded-xl ${
-              task.highlight === 1
-                ? 'bg-amber-500 text-white border-amber-600'
-                : task.highlight === 2
-                ? 'bg-rose-500 text-white border-rose-600'
-                : 'bg-slate-50 hover:bg-amber-50 text-slate-500 hover:text-amber-600 border-slate-200/80'
-            } border flex items-center justify-center gap-1 text-xs font-extrabold cursor-pointer flex-shrink-0 transition whitespace-nowrap">
-            <span>★</span>
-            <span>${task.highlight === 1 ? '중요' : task.highlight === 2 ? '꼭!' : '강조'}</span>
-          </button>
-
-          <button onclick="event.stopPropagation(); openEditRoutineTaskModal('${activeRoutineTab}', '${task.id}')"
-            title="할 일 내용 수정"
-            class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-blue-50 text-slate-500 hover:text-blue-600 border border-slate-200/80 flex items-center justify-center cursor-pointer flex-shrink-0 transition">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
-            </svg>
-          </button>
-
-          <button onclick="event.stopPropagation(); deleteRoutineTask('${activeRoutineTab}', '${task.id}')"
-            title="삭제"
-            class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200/80 flex items-center justify-center text-xs font-bold cursor-pointer flex-shrink-0 transition">
-            ✕
-          </button>
-        </div>
       </div>
     `;
   }).join('');
@@ -2849,6 +3069,92 @@ function toggleRoutineTaskHighlight(tabKey, taskId) {
   playStampSound(item.highlight > 0);
   saveState();
   renderRoutineSection();
+  const managerModal = document.getElementById('routineManagerModal');
+  if (managerModal && !managerModal.classList.contains('hidden')) {
+    renderRoutineManagerModal();
+  }
+}
+
+function toggleRoutineTabMenu(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById('routineTabHamburgerMenu');
+  const btn = document.getElementById('btnRoutineTabHamburger');
+  const iconOpen = document.getElementById('routineHamburgerOpen');
+  const iconClose = document.getElementById('routineHamburgerClose');
+  if (!menu) return;
+  const isOpening = menu.classList.contains('hidden');
+  if (isOpening) closeClockMenu();
+  menu.classList.toggle('hidden', !isOpening);
+  if (btn) btn.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+  if (iconOpen) iconOpen.classList.toggle('hidden', isOpening);
+  if (iconClose) iconClose.classList.toggle('hidden', !isOpening);
+}
+
+function closeRoutineTabMenu() {
+  const menu = document.getElementById('routineTabHamburgerMenu');
+  const btn = document.getElementById('btnRoutineTabHamburger');
+  const iconOpen = document.getElementById('routineHamburgerOpen');
+  const iconClose = document.getElementById('routineHamburgerClose');
+  if (!menu || menu.classList.contains('hidden')) return;
+  menu.classList.add('hidden');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  if (iconOpen) iconOpen.classList.remove('hidden');
+  if (iconClose) iconClose.classList.add('hidden');
+}
+
+function toggleClockMenu(event) {
+  if (event) event.stopPropagation();
+  const menu = document.getElementById('clockHamburgerMenu');
+  const btn = document.getElementById('btnClockHamburger');
+  const iconOpen = document.getElementById('hamburgerIconOpen');
+  const iconClose = document.getElementById('hamburgerIconClose');
+  if (!menu) return;
+  const isOpening = menu.classList.contains('hidden');
+  if (isOpening) closeRoutineTabMenu();
+  menu.classList.toggle('hidden', !isOpening);
+  if (btn) btn.setAttribute('aria-expanded', isOpening ? 'true' : 'false');
+  if (iconOpen) iconOpen.classList.toggle('hidden', isOpening);
+  if (iconClose) iconClose.classList.toggle('hidden', !isOpening);
+  if (isOpening) {
+    renderHeroActivityCheckPanel();
+  }
+}
+
+function closeClockMenu() {
+  const menu = document.getElementById('clockHamburgerMenu');
+  const btn = document.getElementById('btnClockHamburger');
+  const iconOpen = document.getElementById('hamburgerIconOpen');
+  const iconClose = document.getElementById('hamburgerIconClose');
+  if (!menu || menu.classList.contains('hidden')) return;
+  menu.classList.add('hidden');
+  if (btn) btn.setAttribute('aria-expanded', 'false');
+  if (iconOpen) iconOpen.classList.remove('hidden');
+  if (iconClose) iconClose.classList.add('hidden');
+}
+
+function initClockHamburgerMenu() {
+  document.addEventListener('click', (e) => {
+    const clockMenu = document.getElementById('clockHamburgerMenu');
+    const clockBtn = document.getElementById('btnClockHamburger');
+    if (clockMenu && !clockMenu.classList.contains('hidden')) {
+      if (!clockMenu.contains(e.target) && (!clockBtn || !clockBtn.contains(e.target))) {
+        closeClockMenu();
+      }
+    }
+    const routineMenu = document.getElementById('routineTabHamburgerMenu');
+    const routineBtn = document.getElementById('btnRoutineTabHamburger');
+    if (routineMenu && !routineMenu.classList.contains('hidden')) {
+      if (!routineMenu.contains(e.target) && (!routineBtn || !routineBtn.contains(e.target))) {
+        closeRoutineTabMenu();
+      }
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeClockMenu();
+      closeRoutineTabMenu();
+    }
+  });
 }
 
 function escapeHtml(str) {
@@ -2864,8 +3170,7 @@ function fitAllTextsWithoutTruncation() {
     '#currentStatusHeadline',
     '#currentStatusSubline',
     '#routineCardsGrid .bento-tile span.flex-1',
-    '#periodListContainer .bento-tile span.truncate',
-    '#heroIncompleteStudentsList button span.truncate'
+    '#periodListContainer .bento-tile span.truncate'
   ];
 
   const scaleFactors = [0.94, 0.88, 0.82, 0.76, 0.70, 0.64, 0.58, 0.52, 0.46, 0.40];
@@ -2906,6 +3211,23 @@ function fitAllTextsWithoutTruncation() {
       }
     });
   });
+
+  // Ensure enlarged clock fits inside #clockDisplayBox without horizontal overflow
+  const clockBox = document.getElementById('clockDisplayBox');
+  const clockEl = document.getElementById('clockDisplay');
+  if (clockBox && clockEl && clockBox.clientWidth > 0) {
+    clockEl.style.removeProperty('font-size');
+    if (clockBox.scrollWidth > clockBox.clientWidth) {
+      const baseClockSize = parseFloat(window.getComputedStyle(clockEl).fontSize);
+      if (!isNaN(baseClockSize) && baseClockSize > 0) {
+        for (const factor of [0.92, 0.85, 0.78, 0.72, 0.65, 0.58, 0.50]) {
+          const nextSize = Math.max(36, Math.round(baseClockSize * factor));
+          clockEl.style.setProperty('font-size', `${nextSize}px`, 'important');
+          if (clockBox.scrollWidth <= clockBox.clientWidth) break;
+        }
+      }
+    }
+  }
 }
 
 function renderAll() {
@@ -3109,6 +3431,220 @@ function applySubjectSelection(subjId) {
   saveState();
   closeSubjectPickerModal();
   renderAll();
+  const tmModal = document.getElementById('timetableManagerModal');
+  if (tmModal && !tmModal.classList.contains('hidden')) {
+    renderTimetableManagerModal();
+  }
+}
+
+function openTimetableManagerModal() {
+  const modal = document.getElementById('timetableManagerModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  renderTimetableManagerModal();
+}
+
+function closeTimetableManagerModal() {
+  const modal = document.getElementById('timetableManagerModal');
+  if (modal) modal.classList.add('hidden');
+  renderAll();
+}
+
+function selectTimetableManagerDay(dayKey) {
+  selectedWeekdayKey = dayKey;
+  manualSelectedPeriod = null;
+  renderAll();
+  renderTimetableManagerModal();
+}
+
+function setTimetableManagerPeriodCount(count) {
+  if (!state.weeklyTimetable[selectedWeekdayKey]) return;
+  state.weeklyTimetable[selectedWeekdayKey].count = count;
+  saveState();
+  renderAll();
+  renderTimetableManagerModal();
+}
+
+function updateTimetableManagerPeriodSubject(periodIdx, subjId) {
+  const todayKey = getTodayWeekdayKey();
+  const chk = document.getElementById('tmChkSaveToWeekly');
+  const saveToWeekly = (selectedWeekdayKey !== todayKey) || !chk || chk.checked;
+
+  if (saveToWeekly) {
+    state.weeklyTimetable[selectedWeekdayKey].periods[periodIdx] = subjId;
+    if (selectedWeekdayKey === todayKey && state.todayOverrides) {
+      delete state.todayOverrides[periodIdx];
+    }
+  } else {
+    if (!state.todayOverrides) state.todayOverrides = {};
+    state.todayOverrides[periodIdx] = subjId;
+  }
+
+  saveState();
+  renderAll();
+  renderTimetableManagerModal();
+}
+
+function swapTimetableManagerPeriods(index, delta) {
+  const dayConfig = state.weeklyTimetable[selectedWeekdayKey] || state.weeklyTimetable.mon;
+  const periodCount = dayConfig.count || 4;
+  const nextIndex = index + delta;
+  if (nextIndex < 0 || nextIndex >= periodCount) return;
+
+  const subjA = getEffectivePeriodSubjectId(selectedWeekdayKey, index);
+  const subjB = getEffectivePeriodSubjectId(selectedWeekdayKey, nextIndex);
+
+  const todayKey = getTodayWeekdayKey();
+  const chk = document.getElementById('tmChkSaveToWeekly');
+  const saveToWeekly = (selectedWeekdayKey !== todayKey) || !chk || chk.checked;
+
+  if (saveToWeekly) {
+    dayConfig.periods[index] = subjB;
+    dayConfig.periods[nextIndex] = subjA;
+    if (selectedWeekdayKey === todayKey && state.todayOverrides) {
+      delete state.todayOverrides[index];
+      delete state.todayOverrides[nextIndex];
+    }
+  } else {
+    if (!state.todayOverrides) state.todayOverrides = {};
+    state.todayOverrides[index] = subjB;
+    state.todayOverrides[nextIndex] = subjA;
+  }
+
+  saveState();
+  renderAll();
+  renderTimetableManagerModal();
+}
+
+function openSubjectPickerFromTimetableManager(periodIdx) {
+  const tmChk = document.getElementById('tmChkSaveToWeekly');
+  const pickerChk = document.getElementById('chkSaveToWeeklyBase');
+  if (tmChk && pickerChk) {
+    pickerChk.checked = tmChk.checked;
+  }
+  openSubjectPickerModal(periodIdx);
+}
+
+function resetOverridesFromTimetableManager() {
+  state.todayOverrides = {};
+  saveState();
+  renderAll();
+  renderTimetableManagerModal();
+  showToast('기본 시간표로 되돌렸습니다');
+}
+
+function renderTimetableManagerModal() {
+  const todayKey = getTodayWeekdayKey();
+  const dayConfig = state.weeklyTimetable[selectedWeekdayKey] || state.weeklyTimetable.mon;
+  const periodCount = dayConfig.count || 4;
+
+  // 1. Weekday tabs
+  const tabsEl = document.getElementById('timetableManagerWeekdays');
+  if (tabsEl) {
+    tabsEl.innerHTML = WEEKDAYS.map(w => {
+      const isSel = w.key === selectedWeekdayKey;
+      const isToday = w.key === todayKey;
+      return `
+        <button type="button" onclick="selectTimetableManagerDay('${w.key}')"
+          class="px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition whitespace-nowrap ${
+            isSel
+              ? 'bg-blue-600 text-white shadow-2xs'
+              : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+          }">
+          ${w.label}${isToday ? '·오늘' : ''}
+        </button>
+      `;
+    }).join('');
+  }
+
+  // 2. Period count buttons (4, 5, 6)
+  [4, 5, 6].forEach(c => {
+    const btn = document.getElementById(`tmBtnCount${c}`);
+    if (btn) {
+      btn.className = c === periodCount
+        ? 'px-2.5 py-1 rounded-lg text-xs font-black bg-blue-600 text-white shadow-2xs cursor-pointer transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-slate-500 hover:text-slate-800 cursor-pointer transition';
+    }
+  });
+
+  // 3. Reset overrides button
+  const resetBtn = document.getElementById('tmBtnResetOverrides');
+  if (resetBtn) {
+    const hasOverrides = selectedWeekdayKey === todayKey && state.todayOverrides && Object.keys(state.todayOverrides).length > 0;
+    resetBtn.classList.toggle('hidden', !hasOverrides);
+  }
+
+  // 4. Period list
+  const listEl = document.getElementById('timetableManagerList');
+  if (!listEl) return;
+
+  const rowsHtml = [];
+  for (let i = 0; i < periodCount; i++) {
+    const pTime = state.bellSchedule.periods[i] || { num: i + 1, start: '', end: '' };
+    const subjId = getEffectivePeriodSubjectId(selectedWeekdayKey, i);
+    const subj = getSubjectById(subjId);
+    const isOverride = selectedWeekdayKey === todayKey && state.todayOverrides && state.todayOverrides[i] !== undefined;
+
+    const subjectOptions = state.subjects.map(s =>
+      `<option value="${s.id}" ${s.id === subjId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`
+    ).join('');
+
+    rowsHtml.push(`
+      <div class="p-2.5 rounded-2xl bg-white border ${isOverride ? 'border-blue-300 bg-blue-50/30' : 'border-slate-200'} flex items-center justify-between gap-2.5 transition">
+        <div class="flex items-center gap-2.5 flex-1 min-w-0">
+          <!-- Swap up/down -->
+          <div class="flex flex-col gap-0.5 flex-shrink-0">
+            <button type="button" onclick="swapTimetableManagerPeriods(${i}, -1)" ${i === 0 ? 'disabled' : ''}
+              title="앞 교시와 바꾸기"
+              class="w-6 h-4 rounded bg-slate-100 hover:bg-blue-100 disabled:opacity-30 text-slate-600 text-[9px] font-black flex items-center justify-center cursor-pointer disabled:cursor-default">▲</button>
+            <button type="button" onclick="swapTimetableManagerPeriods(${i}, 1)" ${i === periodCount - 1 ? 'disabled' : ''}
+              title="다음 교시와 바꾸기"
+              class="w-6 h-4 rounded bg-slate-100 hover:bg-blue-100 disabled:opacity-30 text-slate-600 text-[9px] font-black flex items-center justify-center cursor-pointer disabled:cursor-default">▼</button>
+          </div>
+
+          <!-- Period badge + time -->
+          <div class="flex flex-col items-center justify-center px-2.5 py-1 rounded-xl bg-[#F3F7FC] border border-slate-200/80 flex-shrink-0 min-w-[68px]">
+            <span class="text-xs font-black text-slate-800 whitespace-nowrap">${i + 1}교시</span>
+            <span class="text-[10px] font-bold text-slate-400 tabular-nums whitespace-nowrap">${pTime.start}~${pTime.end}</span>
+          </div>
+
+          <!-- Subject icon preview -->
+          <div class="flex-shrink-0">${renderSoftIcon(subj.icon, subj.grad, 'w-9 h-9', 18)}</div>
+
+          <!-- Subject dropdown -->
+          <select onchange="updateTimetableManagerPeriodSubject(${i}, this.value)"
+            class="flex-1 min-w-[110px] px-3 py-2 rounded-xl bg-[#F8FAFC] border border-slate-200 focus:border-blue-400 text-sm font-black text-slate-900 outline-none cursor-pointer">
+            ${subjectOptions}
+          </select>
+
+          ${isOverride ? `
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-700 border border-blue-200 whitespace-nowrap flex-shrink-0">
+              오늘 임시
+            </span>
+          ` : ''}
+        </div>
+
+        <button type="button" onclick="openSubjectPickerFromTimetableManager(${i})"
+          class="px-2.5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 text-xs font-extrabold cursor-pointer transition whitespace-nowrap flex-shrink-0">
+          🎨 아이콘 선택
+        </button>
+      </div>
+    `);
+
+    if (i === 3 && periodCount >= 4) {
+      rowsHtml.push(`
+        <div class="px-3 py-1.5 rounded-xl bg-[#F8FAFC] border border-dashed border-slate-200 flex items-center justify-between text-xs font-bold text-slate-500">
+          <div class="flex items-center gap-1.5">
+            ${renderSoftIcon('wash', 'grad-blue-cyan', 'w-6 h-6', 12)}
+            <span class="font-black text-slate-700">점심시간</span>
+          </div>
+          <span class="tabular-nums font-extrabold text-slate-400">${state.bellSchedule.lunchStart} ~ ${state.bellSchedule.lunchEnd}</span>
+        </div>
+      `);
+    }
+  }
+
+  listEl.innerHTML = rowsHtml.join('');
 }
 
 function openQuickAddTaskModal() {
@@ -3279,6 +3815,434 @@ function saveEditedRoutineTask() {
   closeEditRoutineTaskModal();
   renderRoutineSection();
   showToast('할 일이 수정되었습니다');
+}
+
+const ROUTINE_ICON_OPTIONS = [
+  { value: 'bag',      label: '가방/정리' },
+  { value: 'notebook', label: '알림장/노트' },
+  { value: 'submit',   label: '숙제 제출' },
+  { value: 'milk',     label: '우유/간식' },
+  { value: 'water',    label: '물 마시기' },
+  { value: 'wash',     label: '손 씻기' },
+  { value: 'restroom', label: '화장실' },
+  { value: 'book',     label: '책/독서' },
+  { value: 'pencil',   label: '연필/준비물' },
+  { value: 'clean',    label: '청소/정돈' },
+  { value: 'chair',    label: '의자 넣기' },
+  { value: 'coat',     label: '외투/소지품' },
+  { value: 'letter',   label: '안내장/편지' },
+  { value: 'calendar', label: '시간표/달력' },
+  { value: 'shield',   label: '안전/약속' },
+  { value: 'heart',    label: '인사/배려' },
+  { value: 'star',     label: '약속/별' }
+];
+
+let routineManagerTab = 'morning';
+
+function openRoutineManagerModal(focusTaskId = null) {
+  routineManagerTab = activeRoutineTab || 'morning';
+  const modal = document.getElementById('routineManagerModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  renderRoutineManagerModal();
+
+  if (focusTaskId) {
+    setTimeout(() => {
+      const inp = document.querySelector(`#routineManagerList input[data-task-id="${focusTaskId}"]`);
+      if (inp) {
+        inp.focus();
+        inp.select();
+        inp.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
+    }, 60);
+  }
+}
+
+function closeRoutineManagerModal() {
+  const modal = document.getElementById('routineManagerModal');
+  if (modal) modal.classList.add('hidden');
+  renderRoutineSection();
+}
+
+function selectRoutineManagerTab(tabKey) {
+  routineManagerTab = tabKey;
+  if (tabKey !== 'all') {
+    activeRoutineTab = tabKey;
+    state.autoTimeSync = false;
+    saveState();
+    renderRoutineSection();
+  }
+  renderRoutineManagerModal();
+}
+
+function renderManagerTaskRow(tabKey, task, idx, totalLen) {
+  const isHidden = !!task.hidden;
+  const hl = task.highlight || 0;
+  const iconOptsHtml = ROUTINE_ICON_OPTIONS.map(opt =>
+    `<option value="${opt.value}" ${(task.icon || 'star') === opt.value ? 'selected' : ''}>${opt.label}</option>`
+  ).join('');
+
+  return `
+    <div class="p-2.5 rounded-2xl border ${
+      isHidden
+        ? 'bg-slate-50/90 border-slate-200 opacity-65'
+        : hl === 1
+        ? 'bg-amber-50/70 border-amber-300'
+        : hl === 2
+        ? 'bg-rose-50/70 border-rose-300'
+        : 'bg-white border-slate-200'
+    } flex flex-col lg:flex-row lg:items-center gap-2 transition">
+      <div class="flex items-center gap-2 flex-1 min-w-0">
+        <!-- Order controls -->
+        <div class="flex flex-col gap-0.5 flex-shrink-0">
+          <button type="button" onclick="moveRoutineTaskOrder('${tabKey}', ${idx}, -1)" ${idx === 0 ? 'disabled' : ''}
+            title="위로 이동"
+            class="w-6 h-4 rounded bg-slate-100 hover:bg-blue-100 disabled:opacity-30 text-slate-600 text-[9px] font-black flex items-center justify-center cursor-pointer disabled:cursor-default">▲</button>
+          <button type="button" onclick="moveRoutineTaskOrder('${tabKey}', ${idx}, 1)" ${idx === totalLen - 1 ? 'disabled' : ''}
+            title="아래로 이동"
+            class="w-6 h-4 rounded bg-slate-100 hover:bg-blue-100 disabled:opacity-30 text-slate-600 text-[9px] font-black flex items-center justify-center cursor-pointer disabled:cursor-default">▼</button>
+        </div>
+
+        <!-- Icon preview & selector -->
+        <div class="flex-shrink-0">${renderSoftIcon(task.icon || 'star', task.grad || 'grad-purple-blue', 'w-8 h-8', 16)}</div>
+        <select onchange="updateRoutineTaskField('${tabKey}', '${task.id}', 'icon', this.value)"
+          class="px-2 py-1.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs font-extrabold text-slate-700 flex-shrink-0">
+          ${iconOptsHtml}
+        </select>
+
+        <!-- Inline title edit -->
+        <input type="text" data-task-id="${task.id}" value="${escapeHtml(task.title)}"
+          onchange="updateRoutineTaskField('${tabKey}', '${task.id}', 'title', this.value)"
+          oninput="updateRoutineTaskTitleLive('${tabKey}', '${task.id}', this.value)"
+          class="flex-1 min-w-[140px] px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 focus:border-blue-400 text-sm font-extrabold text-slate-900 outline-none ${isHidden ? 'line-through text-slate-400' : ''}" />
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-shrink-0 flex-wrap justify-end">
+        <!-- Repeat selector -->
+        <select onchange="updateRoutineTaskField('${tabKey}', '${task.id}', 'repeat', this.value)"
+          class="px-2 py-1 rounded-xl bg-[#F8FAFC] border border-slate-200 text-[11px] font-extrabold text-slate-700">
+          <option value="daily" ${(task.repeat || 'daily') === 'daily' ? 'selected' : ''}>매일</option>
+          <option value="today" ${task.repeat === 'today' ? 'selected' : ''}>오늘만</option>
+        </select>
+
+        <!-- Highlight selector: 일반 / 중요 / 꼭! -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200/90" title="강조 수준 선택">
+          <button type="button" onclick="setRoutineTaskHighlight('${tabKey}', '${task.id}', 0)"
+            class="px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+              hl === 0 ? 'bg-white text-slate-800 shadow-2xs' : 'text-slate-500 hover:text-slate-700'
+            }">일반</button>
+          <button type="button" onclick="setRoutineTaskHighlight('${tabKey}', '${task.id}', 1)"
+            class="px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+              hl === 1 ? 'bg-amber-500 text-white shadow-2xs' : 'text-slate-500 hover:text-amber-700'
+            }">★ 중요</button>
+          <button type="button" onclick="setRoutineTaskHighlight('${tabKey}', '${task.id}', 2)"
+            class="px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+              hl === 2 ? 'bg-rose-500 text-white shadow-2xs' : 'text-slate-500 hover:text-rose-700'
+            }">★ 꼭!</button>
+        </div>
+
+        <!-- Show / Hide segmented selector -->
+        <div class="inline-flex rounded-xl bg-slate-100 p-0.5 border border-slate-200/90" title="메인 화면 표시/숨김 선택">
+          <button type="button" onclick="setRoutineTaskHidden('${tabKey}', '${task.id}', false)"
+            class="px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+              !isHidden ? 'bg-emerald-600 text-white shadow-2xs' : 'text-slate-500 hover:text-emerald-700'
+            }">👁️ 표시</button>
+          <button type="button" onclick="setRoutineTaskHidden('${tabKey}', '${task.id}', true)"
+            class="px-2 py-1 rounded-lg text-[11px] font-extrabold cursor-pointer transition whitespace-nowrap ${
+              isHidden ? 'bg-slate-700 text-white shadow-2xs' : 'text-slate-500 hover:text-slate-700'
+            }">🙈 숨김</button>
+        </div>
+
+        <!-- Delete -->
+        <button type="button" onclick="deleteRoutineTaskFromManager('${tabKey}', '${task.id}')"
+          title="할 일 삭제"
+          class="w-7 h-7 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-400 hover:text-rose-600 border border-slate-200 flex items-center justify-center text-xs font-bold cursor-pointer transition">
+          ✕
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function renderRoutineManagerModal() {
+  // 1. Render time-slot tabs (including '전체 시간대')
+  const tabsEl = document.getElementById('routineManagerTabs');
+  if (tabsEl) {
+    const allTabBtn = `
+      <button onclick="selectRoutineManagerTab('all')"
+        class="flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-black cursor-pointer transition whitespace-nowrap ${
+          routineManagerTab === 'all'
+            ? 'bg-slate-900 text-white shadow-2xs'
+            : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+        }">
+        <span>📋</span>
+        <span>전체 시간대</span>
+      </button>
+    `;
+    const slotBtns = ROUTINE_TABS_META.map(tab => {
+      const isSel = tab.key === routineManagerTab;
+      return `
+        <button onclick="selectRoutineManagerTab('${tab.key}')"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer transition whitespace-nowrap ${
+            isSel
+              ? 'bg-blue-600 text-white shadow-2xs'
+              : 'bg-white text-slate-600 hover:bg-slate-100 border border-slate-200'
+          }">
+          ${renderSoftIcon(tab.icon, tab.grad, 'w-5 h-5', 11)}
+          <span>${escapeHtml(tab.label)}</span>
+        </button>
+      `;
+    }).join('');
+    tabsEl.innerHTML = allTabBtn + slotBtns;
+  }
+
+  // Sync Quick Add target tab dropdown
+  const newTabSel = document.getElementById('managerNewTabSelect');
+  if (newTabSel && routineManagerTab !== 'all') {
+    newTabSel.value = routineManagerTab;
+  }
+
+  // 2. Render editable task list (single tab or all tabs)
+  const headingEl = document.getElementById('routineManagerTabHeading');
+  const countEl = document.getElementById('routineManagerCountBadge');
+  const listEl = document.getElementById('routineManagerList');
+
+  if (routineManagerTab === 'all') {
+    let totalVisible = 0;
+    let totalHidden = 0;
+    const sectionsHtml = ROUTINE_TABS_META.map(tab => {
+      const tasks = state.routines[tab.key] || [];
+      const hCount = tasks.filter(t => !!t.hidden).length;
+      const vCount = tasks.length - hCount;
+      totalVisible += vCount;
+      totalHidden += hCount;
+
+      const rowsHtml = tasks.length === 0
+        ? `<div class="py-3 text-center rounded-xl bg-[#F8FAFC] border border-dashed border-slate-200 text-xs font-bold text-slate-400">등록된 할 일이 없습니다</div>`
+        : tasks.map((t, idx) => renderManagerTaskRow(tab.key, t, idx, tasks.length)).join('');
+
+      return `
+        <div class="space-y-1.5 pt-1">
+          <div class="flex items-center justify-between px-1">
+            <div class="flex items-center gap-1.5">
+              ${renderSoftIcon(tab.icon, tab.grad, 'w-5 h-5', 11)}
+              <span class="text-xs font-black text-slate-800">${escapeHtml(tab.label)} 우리가 할 일</span>
+            </div>
+            <span class="text-[11px] font-bold text-slate-400">표시 ${vCount} · 숨김 ${hCount}</span>
+          </div>
+          <div class="flex flex-col gap-1.5">${rowsHtml}</div>
+        </div>
+      `;
+    }).join('');
+
+    if (headingEl) headingEl.textContent = '전체 시간대 우리가 할 일 목록';
+    if (countEl) countEl.textContent = `전체 표시 ${totalVisible}개 · 숨김 ${totalHidden}개`;
+    if (listEl) listEl.innerHTML = sectionsHtml;
+  } else {
+    const tabMeta = ROUTINE_TABS_META.find(t => t.key === routineManagerTab) || ROUTINE_TABS_META[0];
+    const tasks = state.routines[routineManagerTab] || [];
+    const hiddenCount = tasks.filter(t => !!t.hidden).length;
+    const visibleCount = tasks.length - hiddenCount;
+
+    if (headingEl) headingEl.textContent = `${tabMeta.label} 우리가 할 일 목록`;
+    if (countEl) countEl.textContent = `표시 ${visibleCount}개 · 숨김 ${hiddenCount}개`;
+
+    if (listEl) {
+      if (tasks.length === 0) {
+        listEl.innerHTML = `
+          <div class="py-6 text-center rounded-2xl bg-[#F8FAFC] border border-dashed border-slate-200 text-xs font-bold text-slate-400">
+            등록된 할 일이 없습니다. 아래에서 새 할 일을 추가해 보세요.
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = tasks.map((task, idx) => renderManagerTaskRow(routineManagerTab, task, idx, tasks.length)).join('');
+      }
+    }
+  }
+
+  // 3. Render preset chips inside manager
+  const presetsGrid = document.getElementById('managerPresetsGrid');
+  if (presetsGrid) {
+    presetsGrid.innerHTML = FREQUENT_TASK_PRESETS.map((p, idx) => `
+      <button type="button" onclick="addPresetFromRoutineManager(${idx})"
+        class="p-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 hover:border-blue-300 flex items-center gap-1.5 text-left text-xs font-extrabold text-slate-800 cursor-pointer transition whitespace-nowrap truncate">
+        ${renderSoftIcon(p.icon, p.grad, 'w-6 h-6', 12)}
+        <span class="whitespace-nowrap truncate flex-1">${escapeHtml(p.title)}</span>
+      </button>
+    `).join('');
+  }
+}
+
+function toggleManagerPresetsDrawer() {
+  const drawer = document.getElementById('managerPresetsDrawer');
+  if (drawer) drawer.classList.toggle('hidden');
+}
+
+function updateRoutineTaskTitleLive(tabKey, taskId, val) {
+  const list = state.routines[tabKey] || [];
+  const task = list.find(t => t.id === taskId);
+  if (!task) return;
+  const trimmed = val.trim();
+  if (!trimmed) return;
+  task.title = trimmed;
+  saveState();
+  renderRoutineSection();
+}
+
+function updateRoutineTaskField(tabKey, taskId, field, value) {
+  const list = state.routines[tabKey] || [];
+  const task = list.find(t => t.id === taskId);
+  if (!task) return;
+
+  if (field === 'title') {
+    const trimmed = String(value || '').trim();
+    if (!trimmed) {
+      showToast('할 일 내용은 비워둘 수 없습니다');
+      renderRoutineManagerModal();
+      return;
+    }
+    task.title = trimmed;
+  } else if (field === 'icon') {
+    task.icon = value;
+    task.grad = ICON_DEFAULT_GRAD[value] || task.grad || 'grad-purple-blue';
+  } else if (field === 'repeat') {
+    task.repeat = value;
+  }
+
+  saveState();
+  renderRoutineSection();
+  if (field !== 'title') {
+    renderRoutineManagerModal();
+  }
+}
+
+function setRoutineTaskHighlight(tabKey, taskId, level) {
+  const list = state.routines[tabKey] || [];
+  const task = list.find(t => t.id === taskId);
+  if (!task) return;
+  task.highlight = level;
+  playStampSound(level > 0);
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+}
+
+function setRoutineTaskHidden(tabKey, taskId, isHidden) {
+  const list = state.routines[tabKey] || [];
+  const task = list.find(t => t.id === taskId);
+  if (!task) return;
+  if (!!task.hidden === !!isHidden) return;
+  task.hidden = !!isHidden;
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+  showToast(task.hidden ? `'${task.title}' 항목을 숨겼습니다` : `'${task.title}' 항목을 표시합니다`);
+}
+
+function toggleRoutineTaskHidden(tabKey, taskId) {
+  const list = state.routines[tabKey] || [];
+  const task = list.find(t => t.id === taskId);
+  if (!task) return;
+  setRoutineTaskHidden(tabKey, taskId, !task.hidden);
+}
+
+function setAllManagerTasksHidden(isHidden) {
+  const targetTabs = routineManagerTab === 'all'
+    ? ROUTINE_TABS_META.map(t => t.key)
+    : [routineManagerTab];
+
+  targetTabs.forEach(tabKey => {
+    (state.routines[tabKey] || []).forEach(t => {
+      t.hidden = !!isHidden;
+    });
+  });
+
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+  showToast(isHidden ? '선택한 시간대 할 일을 모두 숨겼습니다' : '선택한 시간대 할 일을 모두 표시합니다');
+}
+
+function moveRoutineTaskOrder(tabKey, index, delta) {
+  const list = state.routines[tabKey] || [];
+  const nextIndex = index + delta;
+  if (nextIndex < 0 || nextIndex >= list.length) return;
+  const [moved] = list.splice(index, 1);
+  list.splice(nextIndex, 0, moved);
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+}
+
+function deleteRoutineTaskFromManager(tabKey, taskId) {
+  state.routines[tabKey] = (state.routines[tabKey] || []).filter(t => t.id !== taskId);
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+  showToast('할 일이 삭제되었습니다');
+}
+
+function addTaskFromRoutineManager() {
+  const tabSel = document.getElementById('managerNewTabSelect');
+  const iconSel = document.getElementById('managerNewIconSelect');
+  const repSel = document.getElementById('managerNewRepeatSelect');
+  const titleInp = document.getElementById('managerNewTitleInput');
+
+  const title = titleInp ? titleInp.value.trim() : '';
+  if (!title) {
+    showToast('할 일 내용을 입력해 주세요');
+    return;
+  }
+  const targetTab = (tabSel && tabSel.value) ? tabSel.value : (routineManagerTab === 'all' ? activeRoutineTab : routineManagerTab);
+  const icon = iconSel ? iconSel.value : 'star';
+  const repeat = repSel ? repSel.value : 'daily';
+  const grad = ICON_DEFAULT_GRAD[icon] || 'grad-purple-blue';
+
+  if (!state.routines[targetTab]) state.routines[targetTab] = [];
+  state.routines[targetTab].push({
+    id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    icon,
+    grad,
+    title,
+    repeat,
+    done: false,
+    hidden: false,
+    highlight: 0
+  });
+
+  if (titleInp) titleInp.value = '';
+  activeRoutineTab = targetTab;
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+  showToast('새 할 일이 추가되었습니다');
+}
+
+function addPresetFromRoutineManager(presetIdx) {
+  const p = FREQUENT_TASK_PRESETS[presetIdx];
+  if (!p) return;
+  const tabSel = document.getElementById('managerNewTabSelect');
+  const repSel = document.getElementById('managerNewRepeatSelect');
+  const targetTab = (tabSel && tabSel.value) ? tabSel.value : (routineManagerTab === 'all' ? activeRoutineTab : routineManagerTab);
+  const repeat = repSel ? repSel.value : 'daily';
+
+  if (!state.routines[targetTab]) state.routines[targetTab] = [];
+  state.routines[targetTab].push({
+    id: 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+    icon: p.icon,
+    grad: p.grad,
+    title: p.title,
+    repeat,
+    done: false,
+    hidden: false,
+    highlight: 0
+  });
+
+  activeRoutineTab = targetTab;
+  saveState();
+  renderRoutineSection();
+  renderRoutineManagerModal();
+  showToast(`'${p.title}' 할 일이 추가되었습니다`);
 }
 
 function openSettingsModal(initialTab = 'timetable') {
@@ -4355,75 +5319,27 @@ function renderStudentCheckGrid() {
 }
 
 function renderHeroActivityCheckPanel() {
-  const panel = document.getElementById('heroActivityCheckPanel');
-  if (!panel) return;
   ensureActiveCheckCategoryValid();
 
-  // 1. Render pills
-  const pillsEl = document.getElementById('heroCheckCategoryPills');
-  const categories = state.checkCategories || [];
-  if (pillsEl) {
-    pillsEl.innerHTML = categories.map(c => {
-      const isSel = c.id === activeStudentCheckCategory;
-      return `
-        <button onclick="switchCheckCategory('${c.id}')"
-          class="px-2 py-0.5 rounded-lg text-xs font-black transition cursor-pointer whitespace-nowrap ${
-            isSel
-              ? 'bg-indigo-600 text-white shadow-2xs'
-              : 'bg-slate-100 hover:bg-slate-200 text-slate-600'
-          }">
-          <span>${c.icon ? c.icon + ' ' : ''}${escapeHtml(c.label)}</span>
-        </button>
-      `;
-    }).join('');
-  }
-
-  // 2. Calculate incomplete students
   const students = state.students || [];
   const checks = (state.studentChecks && state.studentChecks[activeStudentCheckCategory]) || {};
   const incompleteList = students.filter(s => (checks[s.id] || 0) !== 1);
   const total = students.length;
 
-  // 3. Update count badge
-  const badgeEl = document.getElementById('heroIncompleteCountBadge');
-  if (badgeEl) {
+  // Update live badge in clock hamburger menu
+  const menuBadge = document.getElementById('menuCheckIncompleteBadge');
+  if (menuBadge) {
     if (incompleteList.length === 0 && total > 0) {
-      badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap';
-      badgeEl.textContent = `전원 완료! (${total}명)`;
+      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-700 border border-emerald-200 whitespace-nowrap';
+      menuBadge.textContent = '전원 완료!';
     } else {
-      badgeEl.className = 'px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-rose-50 text-rose-600 border border-rose-200 whitespace-nowrap';
-      badgeEl.textContent = `미완료 ${incompleteList.length}명 / ${total}명`;
+      menuBadge.className = 'px-2 py-0.5 rounded-full text-[10px] font-black bg-rose-50 text-rose-600 border border-rose-200 whitespace-nowrap';
+      menuBadge.textContent = `미완료 ${incompleteList.length}명`;
     }
   }
 
-  // 4. Update incomplete student badge list (max 20 students in 10-col grid)
-  const listEl = document.getElementById('heroIncompleteStudentsList');
-  if (listEl) {
-    if (incompleteList.length === 0 && total > 0) {
-      listEl.innerHTML = `
-        <div class="col-span-full py-1.5 px-3 rounded-xl bg-blue-50/90 border border-blue-200 text-center text-xs md:text-sm font-extrabold text-blue-700 whitespace-nowrap">
-          🎉 모든 친구들이 활동을 완료했어요! 참 잘했어요!
-        </div>
-      `;
-    } else if (total === 0) {
-      listEl.innerHTML = `
-        <div class="col-span-full py-1 text-center text-xs font-bold text-slate-400 whitespace-nowrap">
-          등록된 학생이 없습니다
-        </div>
-      `;
-    } else {
-      const displayList = incompleteList.slice(0, 20);
-      listEl.innerHTML = displayList.map(s => `
-        <button onclick="quickCompleteStudentFromHero('${s.id}')"
-          title="${s.num}번 ${escapeHtml(s.name)} — 클릭 시 완료 처리"
-          class="w-full py-1 px-1 rounded-lg bg-slate-50 hover:bg-blue-50 border border-slate-200 hover:border-blue-300 text-xs font-black text-slate-800 hover:text-blue-700 cursor-pointer transition flex items-center justify-center gap-0.5 whitespace-nowrap truncate shadow-2xs">
-          <span class="text-[10px] font-extrabold text-blue-600 flex-shrink-0">${s.num}.</span>
-          <span class="truncate">${escapeHtml(s.name)}</span>
-        </button>
-      `).join('');
-    }
-  }
-  requestAnimationFrame(() => fitAllTextsWithoutTruncation());
+  const panel = document.getElementById('heroActivityCheckPanel');
+  if (!panel) return;
 }
 
 function renderRosterIndividualList() {
@@ -5286,6 +6202,147 @@ function initTimerWindowDragAndResize() {
   }
 }
 
+function initStudentCheckWindowDragAndResize() {
+  const win = document.getElementById('studentCheckWindow');
+  const dragHeader = document.getElementById('studentCheckDragHeader');
+  const resizeHandle = document.getElementById('studentCheckResizeHandle');
+
+  if (dragHeader && win) {
+    let isDragging = false;
+    let startX = 0;
+    let startY = 0;
+    let initialLeft = 0;
+    let initialTop = 0;
+
+    const onDragStart = (e) => {
+      if (e.target.closest('button') || e.target.closest('input')) return;
+      isDragging = true;
+      const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+      const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+      startX = clientX;
+      startY = clientY;
+
+      const rect = win.getBoundingClientRect();
+      win.style.transform = 'none';
+      win.style.left = `${rect.left}px`;
+      win.style.top = `${rect.top}px`;
+      initialLeft = rect.left;
+      initialTop = rect.top;
+
+      document.addEventListener('mousemove', onDragMove);
+      document.addEventListener('mouseup', onDragEnd);
+      document.addEventListener('touchmove', onDragMove, { passive: false });
+      document.addEventListener('touchend', onDragEnd);
+      if (e.cancelable) e.preventDefault();
+    };
+
+    const onDragMove = (e) => {
+      if (!isDragging) return;
+      const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+      const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+      const dx = clientX - startX;
+      const dy = clientY - startY;
+
+      const maxLeft = Math.max(10, window.innerWidth - win.offsetWidth - 10);
+      const maxTop = Math.max(10, window.innerHeight - win.offsetHeight - 10);
+
+      win.style.left = `${Math.max(10, Math.min(maxLeft, initialLeft + dx))}px`;
+      win.style.top = `${Math.max(10, Math.min(maxTop, initialTop + dy))}px`;
+      if (e.cancelable) e.preventDefault();
+    };
+
+    const onDragEnd = () => {
+      isDragging = false;
+      document.removeEventListener('mousemove', onDragMove);
+      document.removeEventListener('mouseup', onDragEnd);
+      document.removeEventListener('touchmove', onDragMove);
+      document.removeEventListener('touchend', onDragEnd);
+    };
+
+    dragHeader.addEventListener('mousedown', onDragStart);
+    dragHeader.addEventListener('touchstart', onDragStart, { passive: false });
+  }
+
+  if (resizeHandle && win) {
+    let isResizing = false;
+    let startX = 0;
+    let startY = 0;
+    let initialW = 0;
+    let initialH = 0;
+
+    const onResizeStart = (e) => {
+      isResizing = true;
+      const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+      const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+      startX = clientX;
+      startY = clientY;
+
+      const rect = win.getBoundingClientRect();
+      if (win.style.transform && win.style.transform !== 'none') {
+        win.style.transform = 'none';
+        win.style.left = `${rect.left}px`;
+        win.style.top = `${rect.top}px`;
+      }
+      initialW = win.offsetWidth;
+      initialH = win.offsetHeight;
+
+      document.addEventListener('mousemove', onResizeMove);
+      document.addEventListener('mouseup', onResizeEnd);
+      document.addEventListener('touchmove', onResizeMove, { passive: false });
+      document.addEventListener('touchend', onResizeEnd);
+      if (e.cancelable) e.preventDefault();
+    };
+
+    const onResizeMove = (e) => {
+      if (!isResizing) return;
+      const clientX = e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX;
+      const clientY = e.type.startsWith('touch') ? e.touches[0].clientY : e.clientY;
+      const dw = clientX - startX;
+      const dh = clientY - startY;
+
+      const minW = 360;
+      const maxW = Math.round(window.innerWidth * 0.96);
+      const minH = 360;
+      const maxH = Math.round(window.innerHeight * 0.92);
+
+      win.style.width = `${Math.max(minW, Math.min(maxW, initialW + dw))}px`;
+      win.style.height = `${Math.max(minH, Math.min(maxH, initialH + dh))}px`;
+      if (e.cancelable) e.preventDefault();
+    };
+
+    const onResizeEnd = () => {
+      isResizing = false;
+      document.removeEventListener('mousemove', onResizeMove);
+      document.removeEventListener('mouseup', onResizeEnd);
+      document.removeEventListener('touchmove', onResizeMove);
+      document.removeEventListener('touchend', onResizeEnd);
+    };
+
+    resizeHandle.addEventListener('mousedown', onResizeStart);
+    resizeHandle.addEventListener('touchstart', onResizeStart, { passive: false });
+  }
+
+  // Backdrop click to close routine manager popup
+  const routineModal = document.getElementById('routineManagerModal');
+  if (routineModal) {
+    routineModal.addEventListener('click', (e) => {
+      if (e.target === routineModal) {
+        closeRoutineManagerModal();
+      }
+    });
+  }
+
+  // Backdrop click to close timetable manager popup
+  const timetableModal = document.getElementById('timetableManagerModal');
+  if (timetableModal) {
+    timetableModal.addEventListener('click', (e) => {
+      if (e.target === timetableModal) {
+        closeTimetableManagerModal();
+      }
+    });
+  }
+}
+
 function initBoard() {
   initAudioUnlock();
   renderStaticIcons();
@@ -5293,6 +6350,8 @@ function initBoard() {
   activeRoutineTab = initialSlot.routineTab;
   renderAll();
   initTimerWindowDragAndResize();
+  initStudentCheckWindowDragAndResize();
+  initClockHamburgerMenu();
   window.addEventListener('resize', () => {
     requestAnimationFrame(() => fitAllTextsWithoutTruncation());
   });
